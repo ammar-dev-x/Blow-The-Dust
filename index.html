@@ -20,7 +20,6 @@
 body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
 .page{position:relative;max-width:1200px;margin:0 auto;padding:28px 20px 96px;}
 
-/* PALESTINE FLAG BADGE & BANNER */
 .ps-flag{width:34px;height:22px;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,0.22);display:inline-flex;flex-direction:column;position:relative;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.4);}
 .ps-flag .s-blk{flex:1;background:#000000;}
 .ps-flag .s-wht{flex:1;background:#ffffff;}
@@ -29,7 +28,6 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min
 
 .ps-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28);color:#d1fae5;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;}
 
-/* STATIC PROFESSIONAL LOGIN SCREEN */
 #login{position:fixed;inset:0;z-index:999;background:#050811;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .45s ease,visibility .45s;}
 #login.out{opacity:0;visibility:hidden;}
 .auth-card{width:100%;max-width:460px;background:var(--bg2);border:1px solid var(--border2);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.65);}
@@ -51,7 +49,6 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min
 @keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .auth-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);}
 
-/* TOPBAR & HEADER */
 #app{opacity:0;transition:opacity .45s ease;}
 #app.show{opacity:1;}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:10px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;direction:ltr;}
@@ -77,7 +74,6 @@ header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2
 .author a{display:inline-flex;align-items:center;gap:6px;font:11.5px 'JetBrains Mono',monospace;color:var(--cmd);text-decoration:none;background:var(--bg3);border:1px solid var(--border);padding:6px 12px;border-radius:8px;direction:ltr;}
 .author a:hover{border-color:var(--blue);color:var(--blue);}
 
-/* TOOLBAR */
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;}
 .search-box{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border2);border-radius:9px;padding:9px 13px;color:#fff;font:12.5px 'JetBrains Mono',monospace;outline:none;direction:ltr;text-align:left;}
 .search-box:focus{border-color:var(--blue);}
@@ -85,7 +81,6 @@ header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2
 .fbtn{background:var(--bg3);color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;}
 .fbtn.active,.fbtn:hover{background:rgba(56,189,248,0.14);color:var(--blue);border-color:var(--blue);}
 
-/* VIEWS BAR */
 .views-bar{display:flex;gap:0;margin-bottom:28px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
 .view-item{flex:1;padding:14px 10px;text-align:center;border-left:1px solid var(--border);}
 .view-item:last-child{border-left:none;}
@@ -97,7 +92,6 @@ header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2
 .v3 .view-prompt{color:var(--yellow);}
 .v4 .view-prompt{color:var(--purple);}
 
-/* SECTIONS & COMMAND TABLES */
 .section-block{margin-bottom:34px;}
 .sec-label{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
 .sec-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);}
@@ -129,7 +123,6 @@ header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2
 .dc strong{color:var(--text);font-weight:700;display:block;margin-bottom:2px;}
 .ti{display:inline-block;font-size:10px;background:rgba(56,189,248,0.1);color:var(--blue);border:1px solid rgba(56,189,248,0.22);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-top:4px;direction:ltr;}
 
-/* SCENARIO & HELPDESK BUILDER */
 .scenario{background:var(--bg2);border:1px solid var(--border);border-right:3px solid var(--blue);border-radius:14px;padding:16px;margin-bottom:16px;}
 .scenario-title{font-size:13px;font-weight:800;color:var(--blue);margin-bottom:8px;}
 .code-block{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--cmd);line-height:1.9;overflow-x:auto;direction:ltr;text-align:left;white-space:pre;}
@@ -143,7 +136,6 @@ header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2
 .btn-sec{background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;}
 .hd-out{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--cmd);white-space:pre-wrap;line-height:1.8;}
 
-/* PERSONAL ASSISTANT CHAT */
 .ai-box{background:var(--bg2);border:1px solid var(--border2);border-right:3px solid var(--green);border-radius:16px;padding:18px;margin-bottom:28px;}
 .ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
 .ai-title{font-size:14.5px;font-weight:900;color:var(--green);}
@@ -153,7 +145,7 @@ header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2
 .ai-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
 .ai-qbtn{background:var(--bg3);color:var(--cmd);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;}
 .ai-qbtn:hover{border-color:var(--green);color:var(--green);}
-.ai-log{max-height:320px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
+.ai-log{max-height:340px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
 .ai-msg{padding:10px 13px;border-radius:10px;font-size:12.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;}
 .ai-msg.user{background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.25);color:#e0f2fe;align-self:flex-start;max-width:92%;}
 .ai-msg.bot{background:var(--bg3);border:1px solid var(--border);color:var(--text);align-self:stretch;}
@@ -645,12 +637,19 @@ document.getElementById("hdCopyBtn").addEventListener("click", () => copyText(hd
 document.getElementById("hdShareBtn").addEventListener("click", () => shareText(hdOut.textContent));
 buildHdTicket();
 
-// Personal Assistant Chat
+// Personal Assistant Chat with multi-model fallback & chat history
 const AI_KEY_STORAGE = "ammar_dev_x_gemini_key_session";
 const aiKeyInput = document.getElementById("aiKeyInput");
 const aiLog = document.getElementById("aiLog");
 const aiPromptInput = document.getElementById("aiPromptInput");
 const aiSendBtn = document.getElementById("aiSendBtn");
+const chatHistory = [];
+const MODEL_CANDIDATES = [
+  "gemini-2.5-flash-lite",
+  "gemini-2.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-flash-latest"
+];
 
 const savedKey = sessionStorage.getItem(AI_KEY_STORAGE);
 if (savedKey) aiKeyInput.value = savedKey;
@@ -663,4 +662,103 @@ document.getElementById("aiSaveKeyBtn").addEventListener("click", () => {
 });
 
 function appendAiMsg(role, text) {
-  const div = document.
+  const div = document.createElement("div");
+  div.className = `ai-msg ${role}`;
+  div.textContent = text;
+  aiLog.appendChild(div);
+  aiLog.scrollTop = aiLog.scrollHeight;
+  return div;
+}
+
+async function callGeminiWithFallback(apiKey, contentsPayload) {
+  let lastError = "";
+  for (const model of MODEL_CANDIDATES) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text: "أنت مساعد شخصي ذكي وشامل لعمار. أجب على أي سؤال في أي مجال سواء كان تقنياً أو برمجياً أو عاماً أو حياتياً أو إبداعياً، بوضوح ودقة وأسلوب عملي ومفيد باللغة العربية."
+              }]
+            },
+            contents: contentsPayload
+          })
+        }
+      );
+      const data = await res.json();
+      if (res.ok) {
+        const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
+        if (reply) return { ok: true, reply, model };
+        lastError = `النموذج (${model}) رجّع رداً فارغاً.`;
+      } else {
+        const msg = data.error?.message || `HTTP ${res.status}`;
+        lastError = `${model}: ${msg}`;
+        if (res.status === 400 && msg.toLowerCase().includes("api key")) {
+          return { ok: false, error: "المفتاح غير صحيح أو غير مفعل. تأكد من نسخ مفتاح Gemini API الصحيح." };
+        }
+      }
+    } catch (e) {
+      lastError = `${model}: خطأ في الاتصال بالشبكة أو حظر الطلب من المتصفح.`;
+    }
+  }
+  return { ok: false, error: lastError || "تعذر الاتصال بأي نموذج متاح." };
+}
+
+async function askPersonalAssistant(promptText) {
+  const q = (promptText || "").trim();
+  if (!q) return;
+  const apiKey = (aiKeyInput.value || sessionStorage.getItem(AI_KEY_STORAGE) || "").trim();
+  if (!apiKey) {
+    appendAiMsg("bot", "من فضلك أدخل مفتاح Gemini API في الخانة بالأعلى واضغط (حفظ المفتاح للجلسة) عشان أقدر أتصل بالنموذج وأرد عليك.");
+    return;
+  }
+
+  appendAiMsg("user", q);
+  aiPromptInput.value = "";
+  aiSendBtn.disabled = true;
+  const thinkingMsg = appendAiMsg("bot", "جاري التحليل والرد...");
+
+  const nextHistory = [...chatHistory.slice(-8), { role: "user", parts: [{ text: q }] }];
+  const result = await callGeminiWithFallback(apiKey, nextHistory);
+
+  if (result.ok) {
+    chatHistory.push({ role: "user", parts: [{ text: q }] });
+    chatHistory.push({ role: "model", parts: [{ text: result.reply }] });
+    thinkingMsg.textContent = result.reply;
+  } else {
+    thinkingMsg.textContent = "تعذر الحصول على رد:\n" + result.error;
+  }
+
+  aiSendBtn.disabled = false;
+  aiLog.scrollTop = aiLog.scrollHeight;
+}
+
+aiSendBtn.addEventListener("click", () => askPersonalAssistant(aiPromptInput.value));
+aiPromptInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    askPersonalAssistant(aiPromptInput.value);
+  }
+});
+
+document.querySelectorAll("#personalAssistant .ai-qbtn").forEach((btn) => {
+  btn.addEventListener("click", () => askPersonalAssistant(btn.dataset.q));
+});
+
+document.getElementById("aiSendTicketBtn").addEventListener("click", () => {
+  const ticketText = document.getElementById("hdOut")?.textContent?.trim() || "";
+  if (!ticketText) return;
+  askPersonalAssistant("راجع بلاغ الهيلب ديسك التالي واقترح خطوات فحص سريعة وصياغة تصعيد واضحة:\n" + ticketText);
+});
+
+document.getElementById("aiClearBtn").addEventListener("click", () => {
+  chatHistory.length = 0;
+  aiLog.innerHTML = '<div class="ai-msg bot">تم مسح المحادثة. كيف أساعدك الآن؟</div>';
+});
+</script>
+</body>
+</html>
