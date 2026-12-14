@@ -33,8 +33,8 @@ class _WebViewScreenState extends State<WebViewScreen> {
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFF05080F))
-      ..loadRequest(Uri.parse(
-          'https://ammarsobhy791-wq.github.io/huawei-vrp-cheat-sheet/huawei-vrp-hub.html'));
+      ..loadRequest(
+          Uri.parse('https://ammar-dev-x.github.io/Blow-The-Dust/'));
   }
 
   @override
