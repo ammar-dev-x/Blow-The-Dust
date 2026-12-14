@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blow-The-Dust | Mubarak Edu Ops, Sec & DevOps</title>
+  <title>Blow-The-Dust | عمار صبحي</title>
   <style>
     :root {
       --bg: #050912;
@@ -27,15 +27,44 @@
       font-family: system-ui, -apple-system, sans-serif;
       padding-bottom: 86px;
     }
-    .header {
+    .hero-banner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(8, 47, 73, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
       margin-bottom: 10px;
     }
-    .title { font-size: 16px; font-weight: 800; }
-    .sub { font-size: 11px; color: var(--muted); }
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #04070d;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .app-tag {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+      font-weight: 600;
+    }
     .badge {
       font-size: 10px;
       padding: 4px 8px;
@@ -286,12 +315,21 @@
   </style>
 </head>
 <body>
-  <div class="header">
-    <div>
-      <div class="title">Blow-The-Dust · مدينة مبارك التعليمية</div>
-      <div class="sub">الشبكات، الهلب ديسك، التطوير، السكيورتي، و DevOps</div>
+  <div class="hero-banner">
+    <div class="hero-left">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="20.5" cy="12.5" r="2" fill="#38bdf8"/>
+        </svg>
+      </div>
+      <div>
+        <div class="author-name">عمار صبحي</div>
+        <div class="app-tag">Blow The Dust · مدينة مبارك التعليمية</div>
+      </div>
     </div>
-    <span class="badge">SEC + DEVOPS</span>
+    <span class="badge">OPS SUITE</span>
   </div>
 
   <div class="quick-bar" id="quickBar"></div>
@@ -327,7 +365,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
 
     <div class="card">
       <div class="cmd-title" style="margin-bottom:6px;">مولد تصعيد سكيورتي / DevOps</div>
-      <input id="sdSvc" type="text" placeholder="الخدمة أو السيرفر أو النظام (مثال: Auth-API / FW-Edge / Web-App)" />
+      <input id="sdSvc" type="text" placeholder="الخدمة أو السيرفر أو النظام" />
       <div class="grid-2">
         <select id="sdSev">
           <option value="SEV1 - Critical">SEV1 - Critical</option>
@@ -339,7 +377,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
           <option value="ops">عطل خدمة / نشر / إتاحة DevOps</option>
         </select>
       </div>
-      <input id="sdAct" type="text" placeholder="الإجراء الفوري أو الفحص الأولي (مثال: عزل البورت/الحساب وفحص Logs)" />
+      <input id="sdAct" type="text" placeholder="الإجراء الفوري أو الفحص الأولي" />
       <div class="grid-3">
         <button class="btn" id="genSdBtn">توليد</button>
         <button class="btn-ghost" id="copySdBtn">نسخ</button>
@@ -352,7 +390,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
 
     <div class="card">
       <div class="cmd-title" style="margin-bottom:6px;">مولد Secret / كلمة مرور عشوائية (محلي)</div>
-      <div class="cmd-desc">يتم التوليد محلياً داخل متصفحك فقط دون إرسال أي بيانات.</div>
       <div class="grid-2">
         <input id="secLen" type="number" min="8" max="64" value="20" placeholder="الطول (8-64)" />
         <button class="btn" id="genSecretBtn">توليد Secret</button>
@@ -577,7 +614,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
 
     document.querySelectorAll(".copy-raw").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.c)));
 
-    // سكيورتي و DevOps: تصعيد
     const sdOut = document.getElementById("sdOut");
     function genSd() {
       const svc = document.getElementById("sdSvc").value.trim() || "غير محدد";
@@ -595,7 +631,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     document.getElementById("shareSdBtn").addEventListener("click", () => shareText(sdOut.textContent));
     genSd();
 
-    // مولد Secret محلي
     const secretVal = document.getElementById("secretVal");
     const secretStr = document.getElementById("secretStr");
     function genSecret() {
@@ -614,7 +649,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     genSecret();
 
-    // الروابط السريعة
     const QUICK_KEY = "btd_mubarak_quick_v1";
     const quickBar = document.getElementById("quickBar");
     function getQuick() { try { return JSON.parse(localStorage.getItem(QUICK_KEY) || "[]"); } catch { return []; } }
@@ -642,7 +676,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     renderQuick();
 
-    // المعامل
     const LAB_KEY = "btd_mubarak_labs_v2";
     const labList = document.getElementById("labList");
     const labSearch = document.getElementById("labSearch");
@@ -710,7 +743,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     labSearch.addEventListener("input", renderLabs);
     renderLabs();
 
-    // الجاهزية
     const readyChks = document.querySelectorAll(".ready-chk");
     const readyPctText = document.getElementById("readyPctText");
     function updateReady() {
@@ -726,7 +758,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     updateReady();
 
-    // بلاغات
     const eduOutput = document.getElementById("eduOutput");
     function genEdu() {
       const loc = document.getElementById("eduLoc").value.trim() || "غير محدد";
@@ -746,7 +777,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     document.getElementById("shareEduBtn").addEventListener("click", () => shareText(eduOutput.textContent));
     genEdu();
 
-    // التطوير
     const DEV_KEY = "btd_mubarak_dev_v1";
     const devList = document.getElementById("devList");
     let devFilter = "all";
@@ -809,7 +839,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     renderDevs();
 
-    // معايير القسم
     const STD_KEY = "btd_mubarak_standards_v1";
     const stdList = document.getElementById("stdList");
     function getStds() { try { return JSON.parse(localStorage.getItem(STD_KEY) || "[]"); } catch { return []; } }
@@ -845,7 +874,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     renderStds();
 
-    // أعطال
     const INC_KEY = "btd_mubarak_inc_v1";
     const incList = document.getElementById("incList");
     let incFilter = "all";
@@ -892,7 +920,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     renderIncs();
 
-    // فحص مباشر + حاسبة + تقرير شامل
     function runProbe() {
       document.getElementById("probeNet").textContent = navigator.onLine ? "ONLINE" : "OFFLINE";
       document.getElementById("probeScr").textContent = `${window.innerWidth}x${window.innerHeight}`;
@@ -933,7 +960,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
       const devs = getDevs();
       const incs = getIncs();
       const parts = [
-        `تقرير قطاع التطوير — مدينة مبارك التعليمية`,
+        `تقرير قطاع التطوير — مدينة مبارك التعليمية (عمار صبحي)`,
         `المعامل: ${labs.length} | التطوير: ${devs.length} | الأعطال: ${incs.length}`
       ];
       if (labs.length) {
