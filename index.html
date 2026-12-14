@@ -5,19 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blow-The-Dust · عمار صبحي</title>
   <style>
-    :root {
-      --bg: #11100f;
-      --card: #1b1917;
-      --card-2: #24211e;
-      --border: #332e29;
-      --accent: #e07a38;
-      --accent-soft: rgba(224, 122, 56, 0.15);
-      --ok: #6b9e5a;
-      --warn: #d99b26;
-      --danger: #c94a38;
-      --text: #f3efe9;
-      --muted: #a69e94;
+    :root,
+    [data-theme="blend"] {
+      --bg: #F5F1E8;
+      --surface: #FAF8F3;
+      --card: #FFFFFF;
+      --card-2: #EAE4D7;
+      --border: #1A3C34;
+      --text: #111111;
+      --muted: #3D4E49;
+      --secondary: #1A3C34;
+      --secondary-soft: rgba(26, 60, 52, 0.12);
+      --accent: #FF6B00;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(255, 107, 0, 0.14);
+      --ok: #1A3C34;
+      --warn: #B45309;
+      --danger: #B91C1C;
+      --code-bg: #0F0F1A;
+      --code-text: #FFFFFF;
+      --code-border: #7C5CFF;
+      --hero-bg: #1A3C34;
+      --hero-text: #F5F1E8;
     }
+
+    [data-theme="violet"] {
+      --bg: #0F0F1A;
+      --surface: #161626;
+      --card: #1B1B2E;
+      --card-2: #24243D;
+      --border: #7C5CFF;
+      --text: #FFFFFF;
+      --muted: #C4C2D9;
+      --secondary: #7C5CFF;
+      --secondary-soft: rgba(124, 92, 255, 0.18);
+      --accent: #7C5CFF;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(124, 92, 255, 0.18);
+      --ok: #22C55E;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --code-bg: #090911;
+      --code-text: #FFFFFF;
+      --code-border: #7C5CFF;
+      --hero-bg: #18182B;
+      --hero-text: #FFFFFF;
+    }
+
+    [data-theme="orange"] {
+      --bg: #FFFFFF;
+      --surface: #FAFAFA;
+      --card: #FFFFFF;
+      --card-2: #F3F4F6;
+      --border: #111111;
+      --text: #111111;
+      --muted: #4B5563;
+      --secondary: #111111;
+      --secondary-soft: rgba(17, 17, 17, 0.08);
+      --accent: #FF6B00;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(255, 107, 0, 0.14);
+      --ok: #15803D;
+      --warn: #B45309;
+      --danger: #DC2626;
+      --code-bg: #111111;
+      --code-text: #FFFFFF;
+      --code-border: #FF6B00;
+      --hero-bg: #111111;
+      --hero-text: #FFFFFF;
+    }
+
+    [data-theme="beige"] {
+      --bg: #F5F1E8;
+      --surface: #FBF9F4;
+      --card: #FBF9F4;
+      --card-2: #EAE4D7;
+      --border: #1A3C34;
+      --text: #1A3C34;
+      --muted: #3B524B;
+      --secondary: #1A3C34;
+      --secondary-soft: rgba(26, 60, 52, 0.12);
+      --accent: #1A3C34;
+      --accent-ink: #F5F1E8;
+      --accent-soft: rgba(26, 60, 52, 0.14);
+      --ok: #1A3C34;
+      --warn: #92400E;
+      --danger: #991B1B;
+      --code-bg: #1A3C34;
+      --code-text: #F5F1E8;
+      --code-border: #1A3C34;
+      --hero-bg: #1A3C34;
+      --hero-text: #F5F1E8;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
@@ -26,9 +106,9 @@
       color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
       padding-bottom: 86px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* شاشة تسجيل الدخول */
     .login-wrap {
       min-height: 88vh;
       display: flex;
@@ -40,7 +120,7 @@
       width: 100%;
       max-width: 390px;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 18px;
       padding: 20px 16px;
     }
@@ -51,9 +131,8 @@
       margin-bottom: 16px;
     }
     .login-err {
-      color: #f08a7a;
-      background: rgba(201, 74, 56, 0.14);
-      border: 1px solid rgba(201, 74, 56, 0.35);
+      color: #FFFFFF;
+      background: var(--danger);
       border-radius: 9px;
       padding: 8px 10px;
       font-size: 12px;
@@ -69,11 +148,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(135deg, #1d1a17, #292019);
-      border: 1px solid rgba(224, 122, 56, 0.35);
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .hero-left {
       display: flex;
@@ -84,8 +164,8 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: #141210;
-      border: 1px solid rgba(224, 122, 56, 0.45);
+      background: var(--bg);
+      border: 1.5px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -94,34 +174,62 @@
     .author-name {
       font-size: 16px;
       font-weight: 800;
-      color: var(--text);
+      color: inherit;
     }
     .app-tag {
       font-size: 11px;
       color: var(--accent);
       margin-top: 2px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .hero-actions {
       display: flex;
       align-items: center;
       gap: 6px;
     }
+
+    .theme-switcher {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+    .theme-pill {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
     .badge {
       font-size: 10px;
       padding: 4px 8px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--secondary-soft);
+      color: var(--text);
       font-weight: 700;
-      border: 1px solid rgba(224, 122, 56, 0.3);
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
-    .badge.ok { background: rgba(107, 158, 90, 0.18); color: #a8d49a; border-color: rgba(107, 158, 90, 0.35); }
-    .badge.warn { background: rgba(217, 155, 38, 0.18); color: #ecc168; border-color: rgba(217, 155, 38, 0.35); }
-    .badge.high { background: rgba(201, 74, 56, 0.18); color: #f29b8e; border-color: rgba(201, 74, 56, 0.35); }
-    .badge.med { background: rgba(217, 155, 38, 0.18); color: #ecc168; border-color: rgba(217, 155, 38, 0.35); }
-    .badge.low { background: rgba(107, 158, 90, 0.18); color: #a8d49a; border-color: rgba(107, 158, 90, 0.35); }
+    .badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .badge.ok { background: rgba(26, 60, 52, 0.16); color: var(--ok); border-color: var(--ok); }
+    .badge.warn { background: rgba(180, 83, 9, 0.16); color: var(--warn); border-color: var(--warn); }
+    .badge.high { background: rgba(185, 28, 28, 0.16); color: var(--danger); border-color: var(--danger); }
 
     .quick-bar {
       display: flex;
@@ -131,7 +239,7 @@
       margin-bottom: 10px;
     }
     .q-link {
-      background: var(--card-2);
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -144,7 +252,7 @@
       align-items: center;
       gap: 6px;
     }
-    .q-del { color: #f29b8e; cursor: pointer; font-weight: 800; }
+    .q-del { color: var(--danger); cursor: pointer; font-weight: 800; }
 
     .tabs {
       display: grid;
@@ -154,7 +262,7 @@
     }
     .tab-btn {
       background: var(--card);
-      color: var(--muted);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 8px 4px;
@@ -163,16 +271,16 @@
       cursor: pointer;
     }
     .tab-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent);
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
     }
     .panel { display: none; }
     .panel.active { display: block; }
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.2px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 10px;
@@ -184,15 +292,15 @@
       gap: 8px;
       margin-bottom: 6px;
     }
-    .cmd-title { font-weight: 700; font-size: 14px; }
+    .cmd-title { font-weight: 800; font-size: 14px; }
     .cmd-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
     pre {
-      margin: 0;
+      margin: 0 0 8px;
       padding: 10px;
       border-radius: 10px;
-      background: #12100e;
-      border: 1px solid #2b2622;
-      color: #efeae2;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      color: var(--code-text);
       font-size: 12px;
       line-height: 1.55;
       overflow-x: auto;
@@ -215,22 +323,22 @@
     }
     .chip {
       background: var(--card);
-      color: var(--muted);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 5px 10px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
     .chip.active {
       background: var(--accent);
-      color: #16110c;
+      color: var(--accent-ink);
       border-color: var(--accent);
     }
     button.btn {
       background: var(--accent);
-      color: #16110c;
+      color: var(--accent-ink);
       border: none;
       border-radius: 8px;
       padding: 8px 12px;
@@ -245,21 +353,22 @@
       border-radius: 8px;
       padding: 6px 10px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
     button.btn-del {
-      background: rgba(201, 74, 56, 0.15);
-      color: #f29b8e;
-      border: 1px solid rgba(201, 74, 56, 0.35);
+      background: rgba(185, 28, 28, 0.12);
+      color: var(--danger);
+      border: 1px solid var(--danger);
       border-radius: 8px;
       padding: 5px 9px;
       font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
     }
     input, textarea, select {
       width: 100%;
-      background: #12100e;
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -283,7 +392,7 @@
     }
     .meta-line {
       font-size: 12px;
-      color: #d6cfc5;
+      color: var(--muted);
       margin-top: 4px;
       line-height: 1.5;
     }
@@ -295,13 +404,13 @@
       margin-top: 8px;
       padding: 8px 10px;
       border-radius: 10px;
-      background: #12100e;
-      border: 1px solid #29241f;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       font-size: 12px;
     }
     .cnt-controls { display: inline-flex; align-items: center; gap: 5px; }
     .cnt-btn {
-      background: var(--card-2);
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -318,8 +427,8 @@
       gap: 8px;
       padding: 8px 10px;
       border-radius: 9px;
-      background: #12100e;
-      border: 1px solid #29241f;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       margin-bottom: 6px;
       font-size: 12px;
     }
@@ -329,8 +438,8 @@
       gap: 8px;
       padding: 8px 10px;
       border-radius: 9px;
-      background: #12100e;
-      border: 1px solid #29241f;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       margin-bottom: 6px;
       font-size: 12px;
       line-height: 1.45;
@@ -345,8 +454,8 @@
       bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--ok);
-      color: #131c10;
+      background: var(--accent);
+      color: var(--accent-ink);
       font-weight: 800;
       font-size: 13px;
       padding: 8px 16px;
@@ -359,16 +468,16 @@
     .toast.show { opacity: 1; }
   </style>
 </head>
-<body>
+<body data-theme="blend">
   <!-- شاشة تسجيل الدخول -->
   <div class="login-wrap" id="loginScreen">
     <div class="login-card">
       <div class="login-head">
         <div class="logo-box" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#e07a38" stroke-width="2"/>
-            <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#6b9e5a" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="20.5" cy="12.5" r="2" fill="#e07a38"/>
+            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#FF6B00" stroke-width="2"/>
+            <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#1A3C34" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20.5" cy="12.5" r="2" fill="#FF6B00"/>
           </svg>
         </div>
         <div>
@@ -390,56 +499,99 @@
       <div class="hero-left">
         <div class="logo-box" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#e07a38" stroke-width="2"/>
-            <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#6b9e5a" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="20.5" cy="12.5" r="2" fill="#e07a38"/>
+            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#FF6B00" stroke-width="2"/>
+            <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#F5F1E8" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20.5" cy="12.5" r="2" fill="#FF6B00"/>
           </svg>
         </div>
         <div>
           <div class="author-name">عمار صبحي</div>
-          <div class="app-tag">Blow The Dust · عمليات الشبكات والتطوير</div>
+          <div class="app-tag">Blow The Dust · الشبكات والتطوير التعليمي</div>
         </div>
       </div>
       <div class="hero-actions">
-        <span class="badge">FIELD OPS</span>
         <button class="btn-ghost" id="logoutBtn">خروج</button>
       </div>
+    </div>
+
+    <div class="theme-switcher" id="themeSwitcher">
+      <button class="theme-pill active" data-th="blend">دمج 60-30-10</button>
+      <button class="theme-pill" data-th="violet">أسود + بنفسجي</button>
+      <button class="theme-pill" data-th="orange">أبيض + أسود + أورانج</button>
+      <button class="theme-pill" data-th="beige">بيج + أخضر غامق</button>
     </div>
 
     <div class="quick-bar" id="quickBar"></div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="secops">سكيورتي/DevOps</button>
-      <button class="tab-btn" data-tab="labs">المواقع</button>
+      <button class="tab-btn active" data-tab="netedu">شبكات/تعليم</button>
+      <button class="tab-btn" data-tab="secops">سكيورتي/DevOps</button>
+      <button class="tab-btn" data-tab="labs">المعامل</button>
       <button class="tab-btn" data-tab="ready">جاهزية</button>
       <button class="tab-btn" data-tab="tpl">بلاغات</button>
       <button class="tab-btn" data-tab="dev">التطوير</button>
-      <button class="tab-btn" data-tab="std">المعايير</button>
       <button class="tab-btn" data-tab="inc">أعطال</button>
-      <button class="tab-btn" data-tab="cli">أوامر/أدوات</button>
+      <button class="tab-btn" data-tab="cli">أدوات</button>
+    </div>
+
+    <!-- تبويب أوامر الشبكات وقطاع التطوير التعليمي -->
+    <div class="panel active" id="tab-netedu">
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:6px;">أوامر الشبكات الأساسية والتشخيص</div>
+        <div class="cmd-desc">أوامر فورية لفحص الاتصال، العناوين، التوجيه، DNS، المنافذ، وMAC.</div>
+
+        <div class="item-top"><span class="badge accent">Connectivity & Route</span><button class="btn copy-raw" data-c="ping -n 4 8.8.8.8&#10;tracert 8.8.8.8">نسخ</button></div>
+        <pre>ping -n 4 8.8.8.8
+tracert 8.8.8.8</pre>
+
+        <div class="item-top"><span class="badge accent">IP & Interfaces</span><button class="btn copy-raw" data-c="ipconfig /all&#10;ip addr show && ip route show">نسخ</button></div>
+        <pre>ipconfig /all
+ip addr show && ip route show</pre>
+
+        <div class="item-top"><span class="badge accent">DNS & ARP</span><button class="btn copy-raw" data-c="nslookup google.com&#10;dig +short google.com&#10;arp -a">نسخ</button></div>
+        <pre>nslookup google.com
+dig +short google.com
+arp -a</pre>
+
+        <div class="item-top"><span class="badge accent">Sockets & MAC</span><button class="btn copy-raw" data-c="netstat -ano&#10;ss -tulpn&#10;getmac /v">نسخ</button></div>
+        <pre>netstat -ano
+ss -tulpn
+getmac /v</pre>
+      </div>
+
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:6px;">أوامر وإجراءات قطاع التطوير التعليمي</div>
+        <div class="cmd-desc">فحص جاهزية المعامل والقاعات، التحقق من بوابات المنصات التعليمية، وتوثيق التحديثات الدورية.</div>
+
+        <div class="item-top"><span class="badge">Edu Labs · Gateway & DNS</span><button class="btn copy-raw" data-c="ping -n 3 192.168.1.1&#10;nslookup LMS-Portal-Domain">نسخ</button></div>
+        <pre>ping -n 3 192.168.1.1
+nslookup LMS-Portal-Domain</pre>
+
+        <div class="item-top"><span class="badge">Edu Ops · Endpoint & Updates</span><button class="btn copy-raw" data-c="systeminfo | findstr /B /C:&quot;OS Name&quot; /C:&quot;System Boot Time&quot;&#10;gpresult /r">نسخ</button></div>
+        <pre>systeminfo | findstr /B /C:"OS Name" /C:"System Boot Time"
+gpresult /r</pre>
+      </div>
     </div>
 
     <!-- تبويب السكيورتي و DevOps -->
-    <div class="panel active" id="tab-secops">
+    <div class="panel" id="tab-secops">
       <div class="card">
         <div class="cmd-title" style="margin-bottom:6px;">أوامر فحص DevOps و Security</div>
-        <div class="cmd-desc">أوامر سريعة لمراقبة الخدمات، الحاويات، الموارد، الشهادات، والاتصالات.</div>
-
-        <div class="item-top"><span class="badge">DevOps · System & Disk</span><button class="btn copy-raw" data-c="df -h && free -m && uptime">نسخ</button></div>
+        <div class="item-top"><span class="badge accent">DevOps · System & Disk</span><button class="btn copy-raw" data-c="df -h && free -m && uptime">نسخ</button></div>
         <pre>df -h && free -m && uptime</pre>
 
-        <div class="item-top" style="margin-top:10px;"><span class="badge">DevOps · Services & Containers</span><button class="btn copy-raw" data-c="systemctl --failed&#10;docker ps -a">نسخ</button></div>
+        <div class="item-top"><span class="badge accent">DevOps · Services & Containers</span><button class="btn copy-raw" data-c="systemctl --failed&#10;docker ps -a">نسخ</button></div>
         <pre>systemctl --failed
 docker ps -a</pre>
 
-        <div class="item-top" style="margin-top:10px;"><span class="badge">Security · Ports & TLS</span><button class="btn copy-raw" data-c="ss -tulpn&#10;openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates">نسخ</button></div>
+        <div class="item-top"><span class="badge accent">Security · Ports & TLS</span><button class="btn copy-raw" data-c="ss -tulpn&#10;openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates">نسخ</button></div>
         <pre>ss -tulpn
 openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates</pre>
       </div>
 
       <div class="card">
         <div class="cmd-title" style="margin-bottom:6px;">مولد تصعيد سكيورتي / DevOps</div>
-        <input id="sdSvc" type="text" placeholder="الخدمة أو السيرفر أو النظام" />
+        <input id="sdSvc" type="text" placeholder="الخدمة أو السيرفر أو المعمل" />
         <div class="grid-2">
           <select id="sdSev">
             <option value="SEV1 - Critical">SEV1 - Critical</option>
@@ -457,9 +609,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
           <button class="btn-ghost" id="copySdBtn">نسخ</button>
           <button class="btn-ghost" id="shareSdBtn">مشاركة</button>
         </div>
-        <div style="margin-top:10px;">
-          <pre class="tpl-box" id="sdOut"></pre>
-        </div>
+        <div style="margin-top:10px;"><pre class="tpl-box" id="sdOut"></pre></div>
       </div>
 
       <div class="card">
@@ -474,629 +624,12 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
         </div>
         <div class="ref-row"><span>تقييم القوة</span><span class="mono" id="secretStr">--</span></div>
       </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">استجابة سريعة لحوادث السكيورتي (IR Checklist)</div>
-        <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>تحديد النطاق المتأثر (الأجهزة، الحسابات، الـ IP، أو الخدمات) وتوثيق وقت البداية.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>عزل أو إيقاف المسار/الحساب المشبوه مؤقتاً للحد من الانتشار.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>حفظ نسخ من السجلات (Logs) والاتصالات والعمليات قبل أي تعديل جذري.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>تصعيد التفاصيل الكاملة لفريق السكيورتي / الأنظمة وتوثيق خطوات المعالجة.</span></div>
-      </div>
     </div>
 
-    <!-- 1. دليل المواقع -->
+    <!-- المعامل -->
     <div class="panel" id="tab-labs">
       <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">إضافة موقع / غرفة / قسم</div>
-        <input id="labName" type="text" placeholder="اسم الموقع أو الغرفة أو القسم" />
+        <div class="cmd-title" style="margin-bottom:8px;">إضافة معمل / قاعة / موقع</div>
+        <input id="labName" type="text" placeholder="اسم المعمل أو القاعة أو المبنى" />
         <div class="grid-2">
-          <input id="labDev" type="text" placeholder="Switch / AP / Rack" />
-          <input id="labVlan" type="text" placeholder="VLAN / Subnet" />
-        </div>
-        <div class="grid-2">
-          <input id="labTotal" type="number" min="0" value="20" placeholder="إجمالي الأجهزة" />
-          <input id="labDown" type="number" min="0" value="0" placeholder="أجهزة فيها عطل" />
-        </div>
-        <input id="labNote" type="text" placeholder="ملاحظات تشغيلية..." />
-        <button class="btn" id="saveLabBtn">حفظ الموقع</button>
-      </div>
-      <input id="labSearch" type="text" placeholder="ابحث في المواقع..." />
-      <div id="labList"></div>
-    </div>
-
-    <!-- 2. الجاهزية -->
-    <div class="panel" id="tab-ready">
-      <div class="card">
-        <div class="item-top">
-          <div>
-            <div class="cmd-title">جاهزية المواقع والغرف قبل التشغيل</div>
-            <div class="cmd-desc" id="readyPctText">نسبة الجاهزية: 0%</div>
-          </div>
-          <button class="btn-ghost" id="resetReadyBtn">إعادة ضبط</button>
-        </div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>سلامة الشبكة والـ Gateway و DNS على الأجهزة.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>عمل منافذ الشبكة والـ Switch والـ Wi-Fi وتوزيع الـ IP تلقائياً.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>جاهزية الطابعات الشبكية وأجهزة العرض والأنظمة المطلوبة.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>صحة حسابات الدخول والصلاحيات للمستخدمين.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>عدم وجود أخطاء أو تحذيرات ظاهرة قبل بدء التشغيل.</span></div>
-      </div>
-    </div>
-
-    <!-- 3. بلاغات -->
-    <div class="panel" id="tab-tpl">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">قوالب بلاغات وتطوير التشغيل</div>
-        <input id="eduLoc" type="text" placeholder="الموقع / الغرفة / القسم" />
-        <input id="eduImpact" type="text" placeholder="الأثر أو الحالة" />
-        <input id="eduAction" type="text" placeholder="الإجراء أو التطوير المنفذ" />
-        <select id="eduType">
-          <option value="lab_inc">بلاغ عطل في موقع أو غرفة أثناء التشغيل</option>
-          <option value="prep_req">طلب تجهيز شبكة أو منفذ أو اتصال</option>
-          <option value="dev_prog">تقرير متابعة تطوير أو صيانة دورية</option>
-        </select>
-        <div class="grid-3">
-          <button class="btn" id="genEduBtn">توليد النص</button>
-          <button class="btn-ghost" id="copyEduBtn">نسخ</button>
-          <button class="btn-ghost" id="shareEduBtn">مشاركة</button>
-        </div>
-        <div style="margin-top:10px;"><pre class="tpl-box" id="eduOutput"></pre></div>
-      </div>
-    </div>
-
-    <!-- 4. التطوير -->
-    <div class="panel" id="tab-dev">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">إضافة مهمة تطوير أو تجهيز أو ترقية</div>
-        <input id="devTitle" type="text" placeholder="اسم المهمة" />
-        <div class="grid-2">
-          <select id="devStatus">
-            <option value="doing">قيد التنفيذ</option>
-            <option value="hold">معلق على طرف آخر</option>
-            <option value="done">مكتمل</option>
-          </select>
-          <input id="devOwner" type="text" placeholder="الموقع أو المسؤول" />
-        </div>
-        <textarea id="devDesc" rows="2" placeholder="تفاصيل التنفيذ..."></textarea>
-        <div class="grid-2">
-          <button class="btn" id="saveDevBtn">إضافة للسجل</button>
-          <button class="btn-del" id="clearDevBtn">مسح الكل</button>
-        </div>
-      </div>
-      <div class="filters" id="devFilters">
-        <button class="chip active" data-df="all">الكل</button>
-        <button class="chip" data-df="doing">قيد التنفيذ</button>
-        <button class="chip" data-df="hold">معلق</button>
-        <button class="chip" data-df="done">مكتمل</button>
-      </div>
-      <div id="devList"></div>
-    </div>
-
-    <!-- 5. المعايير -->
-    <div class="panel" id="tab-std">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">معايير واتفاقات العمل</div>
-        <input id="stdTitle" type="text" placeholder="عنوان المعيار" />
-        <textarea id="stdBody" rows="2" placeholder="تفاصيل القاعدة أو المعيار..."></textarea>
-        <button class="btn" id="saveStdBtn">حفظ المعيار</button>
-      </div>
-      <div id="stdList"></div>
-    </div>
-
-    <!-- 6. أعطال -->
-    <div class="panel" id="tab-inc">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">تسجيل عطل سريع</div>
-        <input id="incTitle" type="text" placeholder="العطل / الموقع / IP..." />
-        <select id="incPrio">
-          <option value="high">عالية (High)</option>
-          <option value="med" selected>متوسطة (Medium)</option>
-          <option value="low">منخفضة (Low)</option>
-        </select>
-        <textarea id="incNote" rows="2" placeholder="تفاصيل الفحص والحالة..."></textarea>
-        <div class="grid-2">
-          <button class="btn" id="saveIncBtn">حفظ العطل</button>
-          <button class="btn-del" id="clearIncBtn">مسح الكل</button>
-        </div>
-      </div>
-      <div class="filters" id="incFilters">
-        <button class="chip active" data-if="all">الكل</button>
-        <button class="chip" data-if="high">عالية (High)</button>
-        <button class="chip" data-if="med">متوسطة (Med)</button>
-        <button class="chip" data-if="low">منخفضة (Low)</button>
-      </div>
-      <div id="incList"></div>
-    </div>
-
-    <!-- 7. أوامر وأدوات -->
-    <div class="panel" id="tab-cli">
-      <div class="card">
-        <div class="item-top">
-          <div class="cmd-title">فحص مباشر للشبكة والـ WebView</div>
-          <button class="btn-ghost" id="probeBtn">إعادة قياس</button>
-        </div>
-        <div class="ref-row"><span>حالة الاتصال</span><span class="mono" id="probeNet">--</span></div>
-        <div class="ref-row"><span>زمن الاستجابة</span><span class="mono" id="probeLat">--</span></div>
-        <div class="ref-row"><span>أبعاد الشاشة</span><span class="mono" id="probeScr">--</span></div>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">حاسبة Subnet السريعة</div>
-        <div class="grid-2">
-          <input id="cIp" type="text" value="192.168.10.1" />
-          <input id="cMask" type="number" min="1" max="32" value="24" />
-        </div>
-        <button class="btn" id="cBtn">احسب</button>
-        <div id="cOut" style="margin-top:10px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">إضافة اختصار رابط سريع</div>
-        <div class="grid-2">
-          <input id="qTitle" type="text" placeholder="اسم الرابط" />
-          <input id="qUrl" type="text" placeholder="https://..." />
-        </div>
-        <button class="btn-ghost" id="saveQuickBtn">إضافة للشريط العلوي</button>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">تقرير شامل للنسخ والمشاركة</div>
-        <div class="grid-3">
-          <button class="btn" id="genFullRepBtn">توليد</button>
-          <button class="btn-ghost" id="copyFullRepBtn">نسخ</button>
-          <button class="btn-ghost" id="shareFullRepBtn">مشاركة</button>
-        </div>
-        <div style="margin-top:10px;"><pre class="tpl-box" id="fullRepOut">اضغط "توليد" لتجميع المواقع والتطوير والأعطال.</pre></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">تم النسخ</div>
-
-  <script>
-    // تسجيل الدخول
-    const AUTH_KEY = "btd_auth_session_v1";
-    const loginScreen = document.getElementById("loginScreen");
-    const mainApp = document.getElementById("mainApp");
-    const loginUser = document.getElementById("loginUser");
-    const loginPass = document.getElementById("loginPass");
-    const loginErr = document.getElementById("loginErr");
-
-    function unlockApp() {
-      sessionStorage.setItem(AUTH_KEY, "1");
-      loginScreen.style.display = "none";
-      mainApp.classList.add("unlocked");
-      loginErr.style.display = "none";
-    }
-
-    function attemptLogin() {
-      const u = loginUser.value.trim();
-      const p = loginPass.value;
-      if (u === "admin" && p === "error404") {
-        unlockApp();
-      } else {
-        loginErr.style.display = "block";
-      }
-    }
-
-    document.getElementById("loginBtn").addEventListener("click", attemptLogin);
-    [loginUser, loginPass].forEach((el) => {
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") attemptLogin();
-      });
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem(AUTH_KEY);
-      mainApp.classList.remove("unlocked");
-      loginScreen.style.display = "flex";
-      loginPass.value = "";
-    });
-
-    if (sessionStorage.getItem(AUTH_KEY) === "1") {
-      unlockApp();
-    }
-
-    const toast = document.getElementById("toast");
-    function showToast(msg = "تم النسخ") {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1500);
-    }
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("تم النسخ")).catch(() => fallbackCopy(text));
-      } else fallbackCopy(text);
-    }
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("تم النسخ");
-    }
-    function shareText(text) {
-      if (navigator.share) navigator.share({ text }).catch(() => {});
-      else copyText(text);
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    document.querySelectorAll(".copy-raw").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.c)));
-
-    const sdOut = document.getElementById("sdOut");
-    function genSd() {
-      const svc = document.getElementById("sdSvc").value.trim() || "غير محدد";
-      const sev = document.getElementById("sdSev").value;
-      const act = document.getElementById("sdAct").value.trim() || "فحص السجلات والحالة الفورية";
-      const kind = document.getElementById("sdKind").value;
-      if (kind === "sec") {
-        sdOut.textContent = `تصعيد حادث أمني [${sev}]\nالنظام/الموقع: ${svc}\nالإجراء الفوري: ${act}\nالمطلوب: مراجعة السجلات والاتصالات وتأكيد الاحتواء.`;
-      } else {
-        sdOut.textContent = `تصعيد تشغيلي DevOps [${sev}]\nالخدمة/البيئة: ${svc}\nالفحص المنفذ: ${act}\nالمطلوب: متابعة الخدمة/النشر وتأكيد الاستقرار.`;
-      }
-    }
-    document.getElementById("genSdBtn").addEventListener("click", genSd);
-    document.getElementById("copySdBtn").addEventListener("click", () => copyText(sdOut.textContent));
-    document.getElementById("shareSdBtn").addEventListener("click", () => shareText(sdOut.textContent));
-    genSd();
-
-    const secretVal = document.getElementById("secretVal");
-    const secretStr = document.getElementById("secretStr");
-    function genSecret() {
-      const len = Math.max(8, Math.min(64, Number(document.getElementById("secLen").value) || 20));
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=";
-      const arr = new Uint32Array(len);
-      crypto.getRandomValues(arr);
-      let out = "";
-      for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
-      secretVal.textContent = out;
-      secretStr.textContent = len >= 16 ? "STRONG" : "MEDIUM";
-    }
-    document.getElementById("genSecretBtn").addEventListener("click", genSecret);
-    document.getElementById("copySecretBtn").addEventListener("click", () => {
-      if (secretVal.textContent !== "--") copyText(secretVal.textContent);
-    });
-    genSecret();
-
-    const QUICK_KEY = "btd_ops_quick_v2";
-    const quickBar = document.getElementById("quickBar");
-    function getQuick() { try { return JSON.parse(localStorage.getItem(QUICK_KEY) || "[]"); } catch { return []; } }
-    function setQuick(v) { localStorage.setItem(QUICK_KEY, JSON.stringify(v)); renderQuick(); }
-    function renderQuick() {
-      const list = getQuick();
-      quickBar.innerHTML = "";
-      list.forEach((item, idx) => {
-        const wrap = document.createElement("span");
-        wrap.className = "q-link";
-        wrap.innerHTML = `<a href="${item.url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${item.title}</a><span class="q-del" title="حذف">×</span>`;
-        wrap.querySelector(".q-del").addEventListener("click", () => setQuick(list.filter((_, i) => i !== idx)));
-        quickBar.appendChild(wrap);
-      });
-    }
-    document.getElementById("saveQuickBtn").addEventListener("click", () => {
-      const title = document.getElementById("qTitle").value.trim();
-      let url = document.getElementById("qUrl").value.trim();
-      if (!title || !url) return;
-      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
-      setQuick([...getQuick(), { title, url }]);
-      document.getElementById("qTitle").value = "";
-      document.getElementById("qUrl").value = "";
-      showToast("تمت إضافة الرابط");
-    });
-    renderQuick();
-
-    const LAB_KEY = "btd_ops_labs_v2";
-    const labList = document.getElementById("labList");
-    const labSearch = document.getElementById("labSearch");
-    function getLabs() { try { return JSON.parse(localStorage.getItem(LAB_KEY) || "[]"); } catch { return []; } }
-    function setLabs(v) { localStorage.setItem(LAB_KEY, JSON.stringify(v)); renderLabs(); }
-    function renderLabs() {
-      const q = labSearch.value.trim().toLowerCase();
-      const all = getLabs();
-      const list = all.filter((x) => !q || `${x.name} ${x.dev} ${x.vlan} ${x.note}`.toLowerCase().includes(q));
-      labList.innerHTML = "";
-      list.forEach((x) => {
-        const realIdx = all.indexOf(x);
-        const total = Math.max(0, Number(x.total || 0));
-        const down = Math.min(total, Math.max(0, Number(x.down || 0)));
-        const healthy = Math.max(0, total - down);
-        const card = document.createElement("div");
-        card.className = "card";
-        const txt = `${x.name} | ${x.dev} | ${x.vlan} | سليم: ${healthy}/${total} (أعطال: ${down})${x.note ? " | " + x.note : ""}`;
-        card.innerHTML = `
-          <div class="item-top">
-            <strong>${x.name}</strong>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-ghost c-btn">نسخ</button>
-              <button class="btn-del d-btn">حذف</button>
-            </div>
-          </div>
-          <div class="meta-line">الجهاز: <span class="mono">${x.dev || "-"}</span> · الشبكة: <span class="mono">${x.vlan || "-"}</span></div>
-          ${x.note ? `<div class="cmd-desc" style="margin:6px 0 0;">${x.note}</div>` : ""}
-          <div class="counter-bar">
-            <span>سليم: <strong style="color:#a8d49a;">${healthy}</strong> / إجمالي: <strong>${total}</strong> · أعطال: <strong style="color:#f29b8e;">${down}</strong></span>
-            <span class="cnt-controls">
-              <button class="cnt-btn minus-down">- عطل</button>
-              <button class="cnt-btn plus-down">+ عطل</button>
-            </span>
-          </div>
-        `;
-        card.querySelector(".c-btn").addEventListener("click", () => copyText(txt));
-        card.querySelector(".d-btn").addEventListener("click", () => setLabs(all.filter((_, i) => i !== realIdx)));
-        card.querySelector(".minus-down").addEventListener("click", () => {
-          const copy = [...all];
-          copy[realIdx] = { ...x, down: Math.max(0, down - 1) };
-          setLabs(copy);
-        });
-        card.querySelector(".plus-down").addEventListener("click", () => {
-          const copy = [...all];
-          copy[realIdx] = { ...x, down: Math.min(total || 999, down + 1) };
-          setLabs(copy);
-        });
-        labList.appendChild(card);
-      });
-    }
-    document.getElementById("saveLabBtn").addEventListener("click", () => {
-      const name = document.getElementById("labName").value.trim();
-      if (!name) return;
-      setLabs([{
-        name,
-        dev: document.getElementById("labDev").value.trim(),
-        vlan: document.getElementById("labVlan").value.trim(),
-        total: Number(document.getElementById("labTotal").value || 0),
-        down: Number(document.getElementById("labDown").value || 0),
-        note: document.getElementById("labNote").value.trim()
-      }, ...getLabs()]);
-      ["labName", "labDev", "labVlan", "labNote"].forEach((id) => (document.getElementById(id).value = ""));
-    });
-    labSearch.addEventListener("input", renderLabs);
-    renderLabs();
-
-    const readyChks = document.querySelectorAll(".ready-chk");
-    const readyPctText = document.getElementById("readyPctText");
-    function updateReady() {
-      const checked = [...readyChks].filter((c) => c.checked).length;
-      const pct = Math.round((checked / readyChks.length) * 100);
-      readyPctText.textContent = `نسبة الجاهزية: ${pct}% (${checked}/${readyChks.length})`;
-    }
-    readyChks.forEach((c) => c.addEventListener("change", updateReady));
-    document.getElementById("resetReadyBtn").addEventListener("click", () => {
-      readyChks.forEach((c) => (c.checked = false));
-      updateReady();
-      showToast("تمت إعادة الضبط");
-    });
-    updateReady();
-
-    const eduOutput = document.getElementById("eduOutput");
-    function genEdu() {
-      const loc = document.getElementById("eduLoc").value.trim() || "غير محدد";
-      const imp = document.getElementById("eduImpact").value.trim() || "غير محدد";
-      const act = document.getElementById("eduAction").value.trim() || "جاري الفحص والمتابعة";
-      const t = document.getElementById("eduType").value;
-      if (t === "lab_inc") {
-        eduOutput.textContent = `بلاغ عطل تشغيل\nالموقع/الغرفة: ${loc}\nالأثر والحالة: ${imp}\nالإجراء الحالي: ${act}`;
-      } else if (t === "prep_req") {
-        eduOutput.textContent = `طلب تجهيز فني وشبكي\nالموقع/الغرفة: ${loc}\nالمتطلبات/الاستخدام: ${imp}\nالتفاصيل: ${act}`;
-      } else {
-        eduOutput.textContent = `تقرير متابعة تطوير / صيانة\nالنطاق/الموقع: ${loc}\nالحالة/الأثر: ${imp}\nما تم إنجازه: ${act}`;
-      }
-    }
-    document.getElementById("genEduBtn").addEventListener("click", genEdu);
-    document.getElementById("copyEduBtn").addEventListener("click", () => copyText(eduOutput.textContent));
-    document.getElementById("shareEduBtn").addEventListener("click", () => shareText(eduOutput.textContent));
-    genEdu();
-
-    const DEV_KEY = "btd_ops_dev_v2";
-    const devList = document.getElementById("devList");
-    let devFilter = "all";
-    function getDevs() { try { return JSON.parse(localStorage.getItem(DEV_KEY) || "[]"); } catch { return []; } }
-    function setDevs(v) { localStorage.setItem(DEV_KEY, JSON.stringify(v)); renderDevs(); }
-    const stMap = { doing: ["قيد التنفيذ", "warn"], hold: ["معلق", "high"], done: ["مكتمل", "ok"] };
-    function renderDevs() {
-      const all = getDevs();
-      const list = all.filter((d) => devFilter === "all" || d.status === devFilter);
-      devList.innerHTML = "";
-      list.forEach((d) => {
-        const realIdx = all.indexOf(d);
-        const [lbl, cls] = stMap[d.status] || ["قيد التنفيذ", "warn"];
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="item-top">
-            <span class="badge ${cls}">${lbl}</span>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-ghost next-st">تبديل الحالة</button>
-              <button class="btn-del del-d">حذف</button>
-            </div>
-          </div>
-          <div class="cmd-title">${d.title}</div>
-          ${d.owner ? `<div class="meta-line">الموقع/المسؤول: ${d.owner}</div>` : ""}
-          ${d.desc ? `<div class="cmd-desc" style="margin:6px 0 0;">${d.desc}</div>` : ""}
-        `;
-        const order = ["doing", "hold", "done"];
-        card.querySelector(".next-st").addEventListener("click", () => {
-          const next = order[(order.indexOf(d.status) + 1) % order.length];
-          const copy = [...all];
-          copy[realIdx] = { ...d, status: next };
-          setDevs(copy);
-        });
-        card.querySelector(".del-d").addEventListener("click", () => setDevs(all.filter((_, i) => i !== realIdx)));
-        devList.appendChild(card);
-      });
-    }
-    document.querySelectorAll("#devFilters .chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#devFilters .chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        devFilter = chip.dataset.df;
-        renderDevs();
-      });
-    });
-    document.getElementById("saveDevBtn").addEventListener("click", () => {
-      const title = document.getElementById("devTitle").value.trim();
-      if (!title) return;
-      setDevs([{
-        title,
-        status: document.getElementById("devStatus").value,
-        owner: document.getElementById("devOwner").value.trim(),
-        desc: document.getElementById("devDesc").value.trim()
-      }, ...getDevs()]);
-      ["devTitle", "devOwner", "devDesc"].forEach((id) => (document.getElementById(id).value = ""));
-    });
-    document.getElementById("clearDevBtn").addEventListener("click", () => {
-      if (confirm("هل تريد مسح جميع مهام التطوير المسجلة؟")) { setDevs([]); showToast("تم المسح"); }
-    });
-    renderDevs();
-
-    const STD_KEY = "btd_ops_standards_v2";
-    const stdList = document.getElementById("stdList");
-    function getStds() { try { return JSON.parse(localStorage.getItem(STD_KEY) || "[]"); } catch { return []; } }
-    function setStds(v) { localStorage.setItem(STD_KEY, JSON.stringify(v)); renderStds(); }
-    function renderStds() {
-      const list = getStds();
-      stdList.innerHTML = "";
-      list.forEach((s, idx) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="item-top">
-            <strong>${s.title}</strong>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-ghost c-s">نسخ</button>
-              <button class="btn-del d-s">حذف</button>
-            </div>
-          </div>
-          <div class="cmd-desc" style="margin:0;white-space:pre-wrap;">${s.body}</div>
-        `;
-        card.querySelector(".c-s").addEventListener("click", () => copyText(`${s.title}\n${s.body}`));
-        card.querySelector(".d-s").addEventListener("click", () => setStds(list.filter((_, i) => i !== idx)));
-        stdList.appendChild(card);
-      });
-    }
-    document.getElementById("saveStdBtn").addEventListener("click", () => {
-      const title = document.getElementById("stdTitle").value.trim();
-      const body = document.getElementById("stdBody").value.trim();
-      if (!title && !body) return;
-      setStds([{ title: title || "معيار العمل", body }, ...getStds()]);
-      document.getElementById("stdTitle").value = "";
-      document.getElementById("stdBody").value = "";
-    });
-    renderStds();
-
-    const INC_KEY = "btd_ops_inc_v2";
-    const incList = document.getElementById("incList");
-    let incFilter = "all";
-    function getIncs() { try { return JSON.parse(localStorage.getItem(INC_KEY) || "[]"); } catch { return []; } }
-    function setIncs(v) { localStorage.setItem(INC_KEY, JSON.stringify(v)); renderIncs(); }
-    function renderIncs() {
-      const all = getIncs();
-      const list = all.filter((item) => incFilter === "all" || item.prio === incFilter);
-      incList.innerHTML = "";
-      list.forEach((item) => {
-        const realIdx = all.indexOf(item);
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="item-top">
-            <span class="badge ${item.prio}">${item.prio.toUpperCase()}</span>
-            <button class="btn-del">حذف</button>
-          </div>
-          <div class="cmd-title">${item.title}</div>
-          <div class="cmd-desc" style="margin:4px 0 0;white-space:pre-wrap;">${item.note}</div>
-        `;
-        card.querySelector(".btn-del").addEventListener("click", () => setIncs(all.filter((_, i) => i !== realIdx)));
-        incList.appendChild(card);
-      });
-    }
-    document.querySelectorAll("#incFilters .chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#incFilters .chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        incFilter = chip.dataset.if;
-        renderIncs();
-      });
-    });
-    document.getElementById("saveIncBtn").addEventListener("click", () => {
-      const title = document.getElementById("incTitle").value.trim();
-      const note = document.getElementById("incNote").value.trim();
-      if (!title && !note) return;
-      setIncs([{ title: title || "عطل", prio: document.getElementById("incPrio").value, note }, ...getIncs()]);
-      document.getElementById("incTitle").value = "";
-      document.getElementById("incNote").value = "";
-    });
-    document.getElementById("clearIncBtn").addEventListener("click", () => {
-      if (confirm("هل تريد مسح سجل الأعطال بالكامل؟")) { setIncs([]); showToast("تم المسح"); }
-    });
-    renderIncs();
-
-    function runProbe() {
-      document.getElementById("probeNet").textContent = navigator.onLine ? "ONLINE" : "OFFLINE";
-      document.getElementById("probeScr").textContent = `${window.innerWidth}x${window.innerHeight}`;
-      const start = performance.now();
-      fetch(location.href, { cache: "no-store" })
-        .then(() => { document.getElementById("probeLat").textContent = Math.round(performance.now() - start) + " ms"; })
-        .catch(() => { document.getElementById("probeLat").textContent = "LOCAL"; });
-    }
-    document.getElementById("probeBtn").addEventListener("click", runProbe);
-    runProbe();
-
-    function calcC() {
-      const parts = document.getElementById("cIp").value.trim().split(".");
-      const p = Number(document.getElementById("cMask").value);
-      if (parts.length !== 4 || isNaN(p) || p < 1 || p > 32) {
-        document.getElementById("cOut").innerHTML = `<div class="ref-row">تحقق من IP و Prefix</div>`;
-        return;
-      }
-      const ipInt = parts.reduce((acc, n) => ((acc << 8) + Number(n)) >>> 0, 0);
-      const maskInt = ((0xffffffff << (32 - p)) >>> 0);
-      const netInt = (ipInt & maskInt) >>> 0;
-      const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
-      const toIp = (x) => [(x >>> 24) & 255, (x >>> 16) & 255, (x >>> 8) & 255, x & 255].join(".");
-      const usable = p >= 31 ? Math.pow(2, 32 - p) : Math.max(0, Math.pow(2, 32 - p) - 2);
-      document.getElementById("cOut").innerHTML = `
-        <div class="ref-row"><span>Network</span><span class="mono">${toIp(netInt)}/${p}</span></div>
-        <div class="ref-row"><span>Mask</span><span class="mono">${toIp(maskInt)}</span></div>
-        <div class="ref-row"><span>Broadcast</span><span class="mono">${toIp(bcastInt)}</span></div>
-        <div class="ref-row"><span>Usable Hosts</span><span class="mono">${usable}</span></div>
-      `;
-    }
-    document.getElementById("cBtn").addEventListener("click", calcC);
-    calcC();
-
-    const fullRepOut = document.getElementById("fullRepOut");
-    document.getElementById("genFullRepBtn").addEventListener("click", () => {
-      const labs = getLabs();
-      const devs = getDevs();
-      const incs = getIncs();
-      const parts = [
-        `تقرير العمليات والتطوير — عمار صبحي`,
-        `المواقع: ${labs.length} | التطوير: ${devs.length} | الأعطال: ${incs.length}`
-      ];
-      if (labs.length) {
-        parts.push(`\n[المواقع]\n` + labs.map((x) => {
-          const t = Number(x.total || 0), d = Number(x.down || 0);
-          return `- ${x.name}: سليم ${Math.max(0, t - d)}/${t} (أعطال ${d})`;
-        }).join("\n"));
-      }
-      if (devs.length) {
-        parts.push(`\n[التطوير]\n` + devs.map((d) => `- (${stMap[d.status]?.[0] || d.status}) ${d.title}`).join("\n"));
-      }
-      if (incs.length) {
-        parts.push(`\n[الأعطال]\n` + incs.map((i) => `- [${i.prio.toUpperCase()}] ${i.title}${i.note ? ": " + i.note : ""}`).join("\n"));
-      }
-      fullRepOut.textContent = parts.join("\n");
-    });
-    document.getElementById("copyFullRepBtn").addEventListener("click", () => copyText(fullRepOut.textContent));
-    document.getElementById("shareFullRepBtn").addEventListener("click", () => shareText(fullRepOut.textContent));
-  </script>
-</body>
-</html>
+          <input
