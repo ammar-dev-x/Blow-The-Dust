@@ -464,7 +464,7 @@ footer{text-align:center;padding-top:28px;border-top:1px solid var(--border);fon
   <!-- PERSONAL ASSISTANT CHAT -->
   <div class="ai-box" id="personalAssistant">
     <div class="ai-head">
-      <div class="ai-title">🤖 المساعد الشخصي الذكي (Network · VRP · Servers · Security · Helpdesk)</div>
+      <div class="ai-title">🤖 المساعد الشخصي الذكي (أي سؤال · Network · VRP · Helpdesk)</div>
       <button class="btn-sec" id="aiClearBtn" type="button">مسح المحادثة</button>
     </div>
 
@@ -481,11 +481,11 @@ footer{text-align:center;padding-top:28px;border-top:1px solid var(--border);fon
     </div>
 
     <div class="ai-log" id="aiLog">
-      <div class="ai-msg bot">أهلاً يا عمار! أنا مساعدك الشخصي جوه الصفحة. اسألني في أوامر Huawei VRP (OSPF / BGP / ACL)، الشبكات، السيرفرات، الأمن السيبراني، أو صياغة ردود وتصعيدات الهيلب ديسك.</div>
+      <div class="ai-msg bot">أهلاً يا عمار! أنا مساعدك الشخصي جوه الصفحة. اسألني في أي موضوع تحبه — سواء داخل الأبلكيشن أو خارجه — وسأرد عليك بوضوح.</div>
     </div>
 
     <div class="ai-send-row">
-      <input id="aiPromptInput" class="ai-in" type="text" placeholder="اكتب سؤالك أو الأمر أو وصف البلاغ هنا..." />
+      <input id="aiPromptInput" class="ai-in" type="text" placeholder="اكتب أي سؤال هنا..." />
       <button class="btn-ai" id="aiSendBtn" type="button">إرسال</button>
     </div>
   </div>
@@ -663,83 +663,4 @@ document.getElementById("aiSaveKeyBtn").addEventListener("click", () => {
 });
 
 function appendAiMsg(role, text) {
-  const div = document.createElement("div");
-  div.className = `ai-msg ${role}`;
-  div.textContent = text;
-  aiLog.appendChild(div);
-  aiLog.scrollTop = aiLog.scrollHeight;
-  return div;
-}
-
-async function askPersonalAssistant(promptText) {
-  const q = (promptText || "").trim();
-  if (!q) return;
-  const apiKey = (aiKeyInput.value || sessionStorage.getItem(AI_KEY_STORAGE) || "").trim();
-  if (!apiKey) {
-    appendAiMsg("bot", "من فضلك أدخل مفتاح Gemini API في الخانة بالأعلى واضغط (حفظ المفتاح للجلسة) عشان أقدر أتصل بالنموذج وأرد عليك.");
-    return;
-  }
-
-  appendAiMsg("user", q);
-  aiPromptInput.value = "";
-  aiSendBtn.disabled = true;
-  const thinkingMsg = appendAiMsg("bot", "جاري التحليل والرد...");
-
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{
-              text: "أنت مساعد شخصي تقني لعمار في مجالات الشبكات، السيرفرات، الأمن السيبراني، Huawei VRP (بما في ذلك OSPF و BGP و ACL)، ودعم الهيلب ديسك. قدّم إجابات عملية ومباشرة بالعربية، واذكر بدائل الأوامر عند الإمكان."
-            }]
-          },
-          contents: [{ role: "user", parts: [{ text: q }] }]
-        })
-      }
-    );
-
-    const data = await res.json();
-    if (!res.ok) {
-      thinkingMsg.textContent = "تعذر الحصول على رد: " + (data.error?.message || `HTTP ${res.status}`);
-    } else {
-      const reply =
-        data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() ||
-        "لم يظهر نص في الرد.";
-      thinkingMsg.textContent = reply;
-    }
-  } catch (err) {
-    thinkingMsg.textContent = "حدث خطأ في الاتصال بالشبكة أثناء مراسلة المساعد.";
-  } finally {
-    aiSendBtn.disabled = false;
-    aiLog.scrollTop = aiLog.scrollHeight;
-  }
-}
-
-aiSendBtn.addEventListener("click", () => askPersonalAssistant(aiPromptInput.value));
-aiPromptInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    askPersonalAssistant(aiPromptInput.value);
-  }
-});
-
-document.querySelectorAll("#personalAssistant .ai-qbtn").forEach((btn) => {
-  btn.addEventListener("click", () => askPersonalAssistant(btn.dataset.q));
-});
-
-document.getElementById("aiSendTicketBtn").addEventListener("click", () => {
-  const ticketText = document.getElementById("hdOut")?.textContent?.trim() || "";
-  if (!ticketText) return;
-  askPersonalAssistant("راجع بلاغ الهيلب ديسك التالي واقترح خطوات فحص سريعة وصياغة تصعيد واضحة:\n" + ticketText);
-});
-
-document.getElementById("aiClearBtn").addEventListener("click", () => {
-  aiLog.innerHTML = '<div class="ai-msg bot">تم مسح المحادثة. كيف أساعدك الآن؟</div>';
-});
-</script>
-</body>
-</html>
+  const div = document.
