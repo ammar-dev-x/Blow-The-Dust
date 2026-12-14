@@ -4,62 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Ammar Sobhy Fadel">
-<title>Ammar-dev-x · NetSec, Servers & Huawei VRP Hub</title>
+<title>Ammar-dev-x · NetSec, VRP &amp; Helpdesk</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05080f;--bg2:#090d1a;--bg3:#0d1220;--bg4:#111827;
-  --border:rgba(255,255,255,0.06);--border2:rgba(34,211,238,0.16);
-  --text:#e8ecf4;--muted:#7480a8;--dim:#434c70;
-  --red:#e8192c;--red2:#ff3347;--red-glow:rgba(232,25,44,0.15);--red-dim:rgba(232,25,44,0.08);
-  --green:#00c97a;--blue:#3d9eff;--yellow:#f5c518;
+  --bg:#060911;--bg2:#0b101d;--bg3:#101729;--bg4:#162038;
+  --border:rgba(255,255,255,0.08);--border2:rgba(56,189,248,0.22);
+  --text:#eef2f9;--muted:#8894b8;--dim:#4d587a;
+  --red:#e11d48;--red2:#fb7185;--red-dim:rgba(225,29,72,0.12);
+  --green:#10b981;--blue:#38bdf8;--yellow:#eab308;
   --purple:#a78bfa;--orange:#fb923c;--cyan:#22d3ee;
-  --cmd:#cbe1ff;--alt:#7ef9c8;--param:#fb923c;--comment:#525e8c;
-  --t:#00ff9c;--t2:#00c97a;
+  --cmd:#dbeafe;--alt:#6ee7b7;--param:#fdba74;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
-.page{position:relative;max-width:1180px;margin:0 auto;padding:28px 18px 96px;}
+.page{position:relative;max-width:1200px;margin:0 auto;padding:28px 20px 96px;}
 
-/* TOPBAR */
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);direction:ltr;flex-wrap:wrap;}
-.topbar .st{display:flex;align-items:center;gap:8px;color:var(--cyan);}
-.topbar .st::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
-.btn-out{background:var(--red-dim);color:var(--red2);border:1px solid rgba(232,25,44,0.35);border-radius:8px;padding:7px 15px;font:700 11.5px 'JetBrains Mono',monospace;cursor:pointer;transition:.2s;}
+/* PALESTINE FLAG BADGE & BANNER */
+.ps-flag{width:34px;height:22px;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,0.22);display:inline-flex;flex-direction:column;position:relative;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.4);}
+.ps-flag .s-blk{flex:1;background:#000000;}
+.ps-flag .s-wht{flex:1;background:#ffffff;}
+.ps-flag .s-grn{flex:1;background:#007a3d;}
+.ps-flag::before{content:'';position:absolute;inset:0 auto 0 0;width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:15px solid #ce1126;}
+
+.ps-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28);color:#d1fae5;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;}
+
+/* STATIC PROFESSIONAL LOGIN SCREEN */
+#login{position:fixed;inset:0;z-index:999;background:#050811;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .45s ease,visibility .45s;}
+#login.out{opacity:0;visibility:hidden;}
+.auth-card{width:100%;max-width:460px;background:var(--bg2);border:1px solid var(--border2);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.65);}
+.auth-cover{position:relative;height:148px;background:linear-gradient(135deg,#091326 0%,#0f2942 55%,#0b172a 100%);border-bottom:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;}
+.auth-cover-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.sys-chip{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue);background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);padding:4px 10px;border-radius:6px;direction:ltr;}
+.auth-cover-title h2{color:#fff;font-size:20px;font-weight:900;letter-spacing:.4px;}
+.auth-cover-title p{color:#9fb2d8;font-size:12px;}
+
+.auth-body{padding:22px;}
+.fld{margin-bottom:14px;}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;font-family:'JetBrains Mono',monospace;}
+.fld input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:#fff;font:13.5px 'JetBrains Mono',monospace;outline:none;direction:ltr;text-align:left;}
+.fld input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,189,248,0.14);}
+.btn-login{width:100%;padding:12px;background:var(--blue);color:#04101d;border:none;border-radius:10px;font:800 13.5px 'JetBrains Mono',monospace;letter-spacing:1px;cursor:pointer;transition:.2s;}
+.btn-login:hover{background:#7dd3fc;}
+#err{min-height:20px;margin-top:10px;font-size:12px;color:var(--red2);text-align:center;font-weight:700;}
+.auth-card.shake{animation:sh .32s;}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.auth-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);}
+
+/* TOPBAR & HEADER */
+#app{opacity:0;transition:opacity .45s ease;}
+#app.show{opacity:1;}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:10px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;direction:ltr;}
+.topbar .st{display:flex;align-items:center;gap:8px;color:var(--green);}
+.topbar .st::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);}
+.btn-out{background:var(--red-dim);color:var(--red2);border:1px solid rgba(225,29,72,0.35);border-radius:8px;padding:6px 14px;font:700 11.5px 'JetBrains Mono',monospace;cursor:pointer;}
 .btn-out:hover{background:var(--red);color:#fff;}
 
-/* HEADER */
-header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:28px 30px;background:var(--bg2);border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:18px;margin-bottom:24px;position:relative;overflow:hidden;}
-header::before{content:'';position:absolute;top:0;right:0;width:300px;height:100%;background:radial-gradient(ellipse at top right,rgba(34,211,238,0.08) 0%,transparent 70%);pointer-events:none;}
-.hw-logo{width:54px;height:54px;background:linear-gradient(135deg,#0c2233,#13364f);border:1.5px solid var(--cyan);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--cyan);font-family:'JetBrains Mono',monospace;flex-shrink:0;box-shadow:0 0 22px rgba(34,211,238,0.2);}
-.header-text h1{font-size:clamp(1.25rem,3vw,1.85rem);font-weight:900;color:#fff;line-height:1.25;margin-bottom:5px;}
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:26px 28px;background:var(--bg2);border:1px solid var(--border2);border-top:3px solid var(--blue);border-radius:18px;margin-bottom:24px;}
+.brand-box{width:54px;height:54px;border-radius:14px;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font:900 18px 'JetBrains Mono',monospace;color:var(--blue);flex-shrink:0;}
+.header-text h1{font-size:clamp(1.25rem,3vw,1.85rem);font-weight:900;color:#fff;margin-bottom:4px;}
 .header-text p{font-size:13px;color:var(--muted);}
 .header-meta{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0;}
-.mtag{font-size:10.5px;font-family:'JetBrains Mono',monospace;padding:3px 10px;border-radius:6px;white-space:nowrap;}
-.mt-c{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.24);}
-.mt-r{background:var(--red-dim);color:var(--red2);border:1px solid rgba(232,25,44,0.25);}
-.mt-g{background:rgba(255,255,255,0.04);color:var(--muted);border:1px solid var(--border);}
+.mtag{font-size:11px;font-family:'JetBrains Mono',monospace;padding:4px 10px;border-radius:6px;white-space:nowrap;}
+.mt-b{background:rgba(56,189,248,0.12);color:var(--blue);border:1px solid rgba(56,189,248,0.25);}
+.mt-r{background:var(--red-dim);color:var(--red2);border:1px solid rgba(225,29,72,0.25);}
+.mt-g{background:rgba(16,185,129,0.1);color:var(--green);border:1px solid rgba(16,185,129,0.25);}
 
-.author{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:18px;margin-top:4px;border-top:1px dashed var(--border);position:relative;}
-.author .nm{font-size:18px;font-weight:900;color:#fff;font-family:'JetBrains Mono',monospace;direction:ltr;}
-.author .role{font-size:12px;color:var(--green);font-family:'JetBrains Mono',monospace;direction:ltr;display:block;margin-top:2px;}
-.author .links{display:flex;flex-wrap:wrap;gap:8px;margin-right:auto;}
-.author a{display:inline-flex;align-items:center;gap:7px;font:12px 'JetBrains Mono',monospace;color:var(--cmd);text-decoration:none;background:var(--bg3);border:1px solid var(--border);padding:7px 12px;border-radius:8px;direction:ltr;transition:.2s;}
-.author a:hover{border-color:var(--cyan);color:var(--cyan);}
+.author{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:16px;margin-top:4px;border-top:1px dashed var(--border);}
+.author .nm{font-size:16px;font-weight:900;color:#fff;font-family:'JetBrains Mono',monospace;direction:ltr;}
+.author .role{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;direction:ltr;display:block;}
+.author .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-right:auto;}
+.author a{display:inline-flex;align-items:center;gap:6px;font:11.5px 'JetBrains Mono',monospace;color:var(--cmd);text-decoration:none;background:var(--bg3);border:1px solid var(--border);padding:6px 12px;border-radius:8px;direction:ltr;}
+.author a:hover{border-color:var(--blue);color:var(--blue);}
 
-/* SEARCH & FILTER BAR */
-.ctrl-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;background:var(--bg2);padding:12px;border-radius:14px;border:1px solid var(--border);}
-.search-in{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border2);color:#fff;border-radius:10px;padding:10px 14px;font:13px 'JetBrains Mono',monospace;outline:none;direction:ltr;text-align:left;}
-.search-in:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,0.12);}
-.filter-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
-.fpill{background:var(--bg3);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.15s;}
-.fpill.active,.fpill:hover{background:rgba(34,211,238,0.14);color:var(--cyan);border-color:var(--cyan);}
+/* TOOLBAR */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;}
+.search-box{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border2);border-radius:9px;padding:9px 13px;color:#fff;font:12.5px 'JetBrains Mono',monospace;outline:none;direction:ltr;text-align:left;}
+.search-box:focus{border-color:var(--blue);}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap;}
+.fbtn{background:var(--bg3);color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+.fbtn.active,.fbtn:hover{background:rgba(56,189,248,0.14);color:var(--blue);border-color:var(--blue);}
 
 /* VIEWS BAR */
 .views-bar{display:flex;gap:0;margin-bottom:28px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
-.view-item{flex:1;padding:15px 10px;text-align:center;border-left:1px solid var(--border);}
+.view-item{flex:1;padding:14px 10px;text-align:center;border-left:1px solid var(--border);}
 .view-item:last-child{border-left:none;}
-.view-prompt{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;margin-bottom:4px;direction:ltr;}
+.view-prompt{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;margin-bottom:3px;direction:ltr;}
 .view-name{font-size:11.5px;color:var(--text);font-weight:700;}
 .view-cmd{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px;direction:ltr;}
 .v1 .view-prompt{color:var(--green);}
@@ -67,17 +97,21 @@ header::before{content:'';position:absolute;top:0;right:0;width:300px;height:100
 .v3 .view-prompt{color:var(--yellow);}
 .v4 .view-prompt{color:var(--purple);}
 
-/* SECTION */
-.sec-label{display:flex;align-items:center;gap:14px;margin:26px 0 14px;}
+/* SECTIONS & COMMAND TABLES */
+.section-block{margin-bottom:34px;}
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
 .sec-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);}
-.sec-title{font-size:14px;font-weight:800;letter-spacing:.3px;}
-.sec-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.sec-title{font-size:14.5px;font-weight:800;}
+.sec-sub{font-size:11.5px;color:var(--muted);}
 .sec-line{flex:1;height:1px;background:var(--border);}
 
-/* CMD BLOCK */
-.cmd-block{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px;overflow-x:auto;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.g2>*{min-width:0;}
+@media(max-width:900px){.g2{grid-template-columns:1fr;}}
+
+.cmd-block{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;overflow-x:auto;}
 .cmd-block-title{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg3);border-bottom:1px solid var(--border);}
-.cmd-block-title span{font-size:10.5px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.9px;color:var(--cyan);}
+.cmd-block-title span{font-size:10.5px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.8px;color:var(--blue);}
 .dot-row{display:flex;gap:5px;}
 .dot{width:9px;height:9px;border-radius:50%;}
 .d1{background:#ff5f57;}.d2{background:#febc2e;}.d3{background:#28c840;}
@@ -85,150 +119,339 @@ header::before{content:'';position:absolute;top:0;right:0;width:300px;height:100
 .cmd-table{width:100%;border-collapse:collapse;}
 .cmd-table tr{border-bottom:1px solid var(--border);}
 .cmd-table tr:last-child{border-bottom:none;}
-.cmd-table tr:hover{background:rgba(34,211,238,0.025);}
+.cmd-table tr:hover{background:rgba(255,255,255,0.02);}
 .cmd-table td{padding:10px 15px;vertical-align:top;}
-
-.cc{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cmd);font-weight:600;min-width:260px;direction:ltr;text-align:left;cursor:copy;transition:.15s;}
-.cc:active{background:rgba(0,201,122,0.12);}
-.alt-line{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,0.08);font-size:11px;color:var(--alt);font-weight:400;}
-.alt-tag{color:var(--yellow);font-weight:700;margin-right:4px;}
-
+.cc{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cmd);font-weight:600;min-width:250px;direction:ltr;text-align:left;cursor:copy;}
+.cc:active{background:rgba(16,185,129,0.14);}
+.alt-box{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,0.08);font-size:11px;color:var(--alt);font-weight:400;}
+.alt-lbl{color:var(--yellow);font-weight:700;margin-right:4px;}
 .dc{font-size:12.5px;color:var(--muted);}
 .dc strong{color:var(--text);font-weight:700;display:block;margin-bottom:2px;}
-.ti{display:inline-block;font-size:10px;background:rgba(34,211,238,0.09);color:var(--cyan);border:1px solid rgba(34,211,238,0.2);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-top:4px;direction:ltr;}
-.tp{display:inline-block;font-size:10px;background:rgba(0,201,122,0.08);color:var(--green);border:1px solid rgba(0,201,122,0.2);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-right:3px;}
-.tw{display:inline-block;font-size:10px;background:rgba(245,197,24,0.08);color:var(--yellow);border:1px solid rgba(245,197,24,0.2);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-right:3px;}
+.ti{display:inline-block;font-size:10px;background:rgba(56,189,248,0.1);color:var(--blue);border:1px solid rgba(56,189,248,0.22);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-top:4px;direction:ltr;}
 
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
-.g2>*{min-width:0;}
-@media(max-width:900px){.g2{grid-template-columns:1fr;}}
-
-/* SCENARIO */
-.scenario{background:var(--bg2);border:1px solid var(--border);border-right:3px solid var(--cyan);border-radius:14px;padding:16px;margin-bottom:16px;}
-.scenario-title{font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:8px;}
+/* SCENARIO & HELPDESK BUILDER */
+.scenario{background:var(--bg2);border:1px solid var(--border);border-right:3px solid var(--blue);border-radius:14px;padding:16px;margin-bottom:16px;}
+.scenario-title{font-size:13px;font-weight:800;color:var(--blue);margin-bottom:8px;}
 .code-block{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--cmd);line-height:1.9;overflow-x:auto;direction:ltr;text-align:left;white-space:pre;}
 
-/* LOGIN TERMINAL */
-#login{position:fixed;inset:0;z-index:999;background:#02060a;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .7s ease,visibility .7s;overflow:hidden;font-family:'JetBrains Mono',monospace;direction:ltr;}
-#login.out{opacity:0;visibility:hidden;}
-#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.28;}
-#login::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none;}
-.term{position:relative;z-index:2;width:100%;max-width:460px;background:rgba(3,10,14,.93);border:1px solid rgba(0,255,156,.35);border-radius:12px;box-shadow:0 0 50px rgba(0,255,156,.12),inset 0 0 30px rgba(0,255,156,.03);overflow:hidden;}
-.term-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#06141a;border-bottom:1px solid rgba(0,255,156,.2);font-size:11px;color:#3f8f72;}
-.term-bar b{margin-left:auto;font-weight:400;}
-.term-body{padding:22px 22px 24px;}
-.boot{font-size:11.5px;color:#3f8f72;line-height:1.8;margin-bottom:16px;min-height:72px;}
-.boot .ok{color:var(--t);}
-.term h2{color:var(--t);font-size:20px;letter-spacing:2px;margin-bottom:4px;text-shadow:0 0 12px rgba(0,255,156,.5);}
-.term .sub{color:#3f8f72;font-size:11px;margin-bottom:18px;}
-.fld{margin-bottom:14px;}
-.fld label{display:block;font-size:11px;color:var(--t2);margin-bottom:5px;}
-.fld .in{display:flex;align-items:center;gap:8px;background:#010609;border:1px solid rgba(0,255,156,.25);border-radius:7px;padding:0 12px;}
-.fld .in:focus-within{border-color:var(--t);box-shadow:0 0 0 3px rgba(0,255,156,.12);}
-.fld .in span{color:var(--t);font-size:13px;}
-.fld input{flex:1;background:none;border:0;outline:0;color:#d8fff0;font:14px 'JetBrains Mono',monospace;padding:12px 0;min-width:0;}
-.btn-login{width:100%;margin-top:6px;padding:13px;background:rgba(0,255,156,.1);color:var(--t);border:1px solid var(--t);border-radius:7px;font:700 13px 'JetBrains Mono',monospace;letter-spacing:2px;cursor:pointer;transition:.2s;}
-.btn-login:hover{background:var(--t);color:#02060a;box-shadow:0 0 22px rgba(0,255,156,.5);}
-#err{min-height:18px;margin-top:12px;font-size:11.5px;color:#ff4d5e;text-align:center;}
-.term.shake{animation:sh .35s;}
-@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.warn{margin-top:14px;font-size:10px;color:#2f6f58;text-align:center;}
-.cur{display:inline-block;width:8px;height:14px;background:var(--t);vertical-align:middle;animation:bl 1s steps(2) infinite;}
-@keyframes bl{50%{opacity:0}}
+.hd-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+@media(max-width:700px){.hd-form{grid-template-columns:1fr;}}
+.hd-in,.hd-sel,.hd-ta{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:9px 12px;color:#fff;font-size:12.5px;outline:none;font-family:'Tajawal',sans-serif;}
+.hd-in:focus,.hd-sel:focus,.hd-ta:focus{border-color:var(--orange);}
+.hd-btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.btn-act{background:var(--orange);color:#080c16;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;}
+.btn-sec{background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+.hd-out{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--cmd);white-space:pre-wrap;line-height:1.8;}
 
-#app{opacity:0;transition:opacity .7s ease;}
-#app.show{opacity:1;}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#02110b;font:700 12px 'JetBrains Mono',monospace;padding:9px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:60;}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--green);color:#03150e;font:700 12px 'JetBrains Mono',monospace;padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:60;}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
-footer{text-align:center;padding-top:32px;margin-top:24px;border-top:1px solid var(--border);font-size:12px;color:var(--dim);}
+footer{text-align:center;padding-top:28px;border-top:1px solid var(--border);font-size:12px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:10px;}
 
 @media(max-width:900px){header{grid-template-columns:auto 1fr}.header-meta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:flex-start}}
 @media(max-width:700px){
-  .page{padding:18px 12px 72px}
-  header{padding:20px 14px;gap:14px}
+  .page{padding:18px 12px 76px}
+  header{padding:18px 14px;gap:14px}
   .views-bar{flex-wrap:wrap}.view-item{flex:1 1 50%;border-bottom:1px solid var(--border)}
   .cmd-table,.cmd-table tbody,.cmd-table tr,.cmd-table td{display:block;width:100%}
   .cc{min-width:0;white-space:pre-wrap;word-break:break-word;padding:10px 12px 4px !important}
   .dc{padding:0 12px 10px !important}
   .author .links{margin-right:0}
 }
-@media print{#login,.btn-out,.topbar{display:none!important}#app{opacity:1!important}}
 </style>
 </head>
 <body>
+
 <div id="login">
-  <canvas id="rain"></canvas>
-  <form class="term" id="lf" autocomplete="off" action="javascript:void(0)" onsubmit="return false">
-    <div class="term-bar"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><b>root@ammar-dev-x:~# ssh netsec-vrp</b></div>
-    <div class="term-body">
-      <div class="boot" id="boot"></div>
-      <h2>&gt; AMMAR-DEV-X HUB<span class="cur"></span></h2>
-      <div class="sub">Networks · Servers · Security · Huawei VRP</div>
-      <div class="fld"><label for="u">USERNAME</label><div class="in"><span>$</span><input id="u" type="text" placeholder="admin" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
-      <div class="fld"><label for="p">PASSWORD</label><div class="in"><span>#</span><input id="p" type="password" placeholder="••••••••" autocomplete="off"></div></div>
-      <button class="btn-login" type="submit">[ LOGIN ]</button>
+  <form class="auth-card" id="lf" autocomplete="off" action="javascript:void(0)" onsubmit="return false">
+    <div class="auth-cover">
+      <div class="auth-cover-top">
+        <span class="sys-chip">NETSEC · VRP · HELPDESK</span>
+        <span class="ps-pill">
+          <span class="ps-flag" aria-label="علم فلسطين"><span class="s-blk"></span><span class="s-wht"></span><span class="s-grn"></span></span>
+          <span>فلسطين حرة</span>
+        </span>
+      </div>
+      <div class="auth-cover-title">
+        <h2>Ammar-dev-x Console</h2>
+        <p>بوابة إدارة الشبكات، السيرفرات، الأمن السيبراني، والدعم الفني</p>
+      </div>
+    </div>
+
+    <div class="auth-body">
+      <div class="fld"><label for="u">USERNAME</label><input id="u" type="text" placeholder="admin" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="fld"><label for="p">PASSWORD</label><input id="p" type="password" placeholder="••••••••" autocomplete="off"></div>
+      <button class="btn-login" type="submit">LOGIN</button>
       <div id="err"></div>
-      <div id="jsw" style="margin-top:12px;font-size:11px;color:#ff4d5e;text-align:center">⚠ JavaScript failed to load — re-upload the full file</div>
-      <div class="warn">⚠ اضغط على أي أمر داخل المنصة لنسخه فوراً</div>
+      <div class="auth-foot">
+        <span>اضغط على أي أمر داخل المنصة لنسخه</span>
+        <span class="ps-pill" style="padding:3px 9px;font-size:11px;">
+          <span class="ps-flag" style="width:22px;height:14px;"><span class="s-blk"></span><span class="s-wht"></span><span class="s-grn"></span></span>
+          <span>دعم فلسطين</span>
+        </span>
+      </div>
     </div>
   </form>
 </div>
 
 <div class="page" id="app" hidden>
   <div class="topbar">
-    <span class="st">SESSION: AUTHENTICATED · Ammar-dev-x</span>
-    <button class="btn-out" id="logout" type="button">⏻ LOGOUT</button>
+    <span class="st">SESSION: ACTIVE · Ammar-dev-x</span>
+    <span class="ps-pill" style="padding:3px 10px;font-size:11px;">
+      <span class="ps-flag" style="width:22px;height:14px;"><span class="s-blk"></span><span class="s-wht"></span><span class="s-grn"></span></span>
+      <span>فلسطين</span>
+    </span>
+    <button class="btn-out" id="logout" type="button">LOGOUT</button>
   </div>
 
   <header>
-    <div class="hw-logo">X-SEC</div>
+    <div class="brand-box">SEC</div>
     <div class="header-text">
-      <h1>Ammar-dev-x — Networks, Servers, Security &amp; Huawei VRP</h1>
-      <p>دمج كامل لمرجع Huawei VRP مع أوامر الشبكات، السيرفرات، والأمن السيبراني وبدائل كل أمر</p>
+      <h1>Ammar-dev-x — Networks, Servers, Security &amp; Helpdesk</h1>
+      <p>مرجع عملي لـ Huawei VRP و OSPF/BGP/ACL والشبكات والسيرفرات والأمن السيبراني وأدوات الهيلب ديسك</p>
     </div>
     <div class="header-meta">
-      <span class="mtag mt-c">NetSec &amp; Servers</span>
-      <span class="mtag mt-r">Huawei VRP</span>
-      <span class="mtag mt-g">Fallback Ready</span>
+      <span class="mtag mt-b">VRP · OSPF/BGP/ACL</span>
+      <span class="mtag mt-r">Security &amp; Servers</span>
+      <span class="mtag mt-g">Helpdesk Ready</span>
     </div>
     <div class="author">
-      <div><div class="nm">Ammar-dev-x</div><span class="role">Ammar Sobhy Fadel · Network, Servers, Security &amp; Mobile</span></div>
+      <div><div class="nm">Ammar-dev-x (Ammar Sobhy Fadel)</div><span class="role">Network · Servers · Security · Helpdesk</span></div>
       <div class="links">
-        <a href="mailto:ammarsobhy791@gmail.com">✉ ammarsobhy791@gmail.com</a>
-        <a href="https://github.com/ammarsobhy791" target="_blank" rel="noopener">⌥ GitHub: ammarsobhy791</a>
+        <span class="ps-pill">
+          <span class="ps-flag" style="width:22px;height:14px;"><span class="s-blk"></span><span class="s-wht"></span><span class="s-grn"></span></span>
+          <span>مع فلسطين</span>
+        </span>
+        <a href="mailto:ammarsobhy791@gmail.com">ammarsobhy791@gmail.com</a>
+        <a href="https://github.com/ammarsobhy791" target="_blank" rel="noopener">GitHub: ammarsobhy791</a>
       </div>
     </div>
   </header>
 
-  <div class="ctrl-bar">
-    <input id="cmdSearch" class="search-in" type="text" placeholder="Search commands: ping, ip, ss, vlan, ospf, ufw, openssl, system-view..." />
-    <div class="filter-pills" id="catPills">
-      <button class="fpill active" data-cat="all">الكل</button>
-      <button class="fpill" data-cat="vrp">Huawei VRP</button>
-      <button class="fpill" data-cat="net">الشبكات</button>
-      <button class="fpill" data-cat="srv">السيرفرات</button>
-      <button class="fpill" data-cat="sec">السكيورتي</button>
+  <div class="toolbar">
+    <input id="searchBox" class="search-box" type="text" placeholder="Search: ospf, bgp, acl, system-view, ping, ss, ufw, helpdesk..." />
+    <div class="filter-group" id="filterGroup">
+      <button class="fbtn active" data-cat="all">الكل</button>
+      <button class="fbtn" data-cat="vrp">Huawei VRP</button>
+      <button class="fbtn" data-cat="routing">OSPF / BGP / ACL</button>
+      <button class="fbtn" data-cat="net">الشبكات</button>
+      <button class="fbtn" data-cat="srv">السيرفرات</button>
+      <button class="fbtn" data-cat="sec">السكيورتي</button>
+      <button class="fbtn" data-cat="hd">هيلب ديسك</button>
     </div>
   </div>
 
-  <div class="views-bar">
+  <div class="views-bar" data-cat="vrp">
     <div class="view-item v1"><div class="view-prompt">&lt;Huawei&gt;</div><div class="view-name">User View</div><div class="view-cmd">عرض فقط</div></div>
     <div class="view-item v2"><div class="view-prompt">[Huawei]</div><div class="view-name">System View</div><div class="view-cmd">system-view</div></div>
     <div class="view-item v3"><div class="view-prompt">[Huawei-GE0/0/0]</div><div class="view-name">Interface View</div><div class="view-cmd">interface GE0/0/0</div></div>
-    <div class="view-item v4"><div class="view-prompt">[Huawei-ospf-1]</div><div class="view-name">Protocol / Shell</div><div class="view-cmd">ospf 1 / vlan 10 / ssh</div></div>
+    <div class="view-item v4"><div class="view-prompt">[Huawei-ospf-1]</div><div class="view-name">Protocol View</div><div class="view-cmd">ospf 1 / bgp / acl</div></div>
   </div>
 
-  <div id="mergedSections"></div>
-
-  <div class="sec-label">
-    <div class="sec-icon">⚡</div>
-    <div><div class="sec-title" style="color:var(--cyan)">سيناريوهات تطبيقية مدمجة (VRP + Servers + Security)</div><div class="sec-sub">إعدادات سريعة قابلة للنسخ</div></div>
-    <div class="sec-line"></div>
+  <!-- VRP BASIC -->
+  <div class="section-block" data-cat="vrp">
+    <div class="sec-label">
+      <div class="sec-icon">⚙️</div>
+      <div><div class="sec-title" style="color:var(--blue)">Huawei VRP — الأوامر الأساسية وبدائلها</div><div class="sec-sub">التنقل، الحفظ، العرض، وفحص الواجهات والـ VLANs</div></div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="g2">
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>NAVIGATION &amp; SAVE</span></div>
+        <table class="cmd-table">
+          <tr data-search="system-view sys دخول"><td class="cc" data-copy="system-view">system-view<span class="alt-box"><span class="alt-lbl">بديل:</span>sys</span></td><td class="dc"><strong>دخول System View</strong><span class="ti">VRP Mode</span></td></tr>
+          <tr data-search="quit return ctrl+z خروج"><td class="cc" data-copy="return">return<span class="alt-box"><span class="alt-lbl">بديل:</span>quit (مستوى واحد)  |  Ctrl+Z</span></td><td class="dc"><strong>العودة لـ User View</strong><span class="ti">Navigation</span></td></tr>
+          <tr data-search="undo no إلغاء أمر"><td class="cc" data-copy="undo ">undo [command]<span class="alt-box"><span class="alt-lbl">مقابل Cisco:</span>no [command]</span></td><td class="dc"><strong>إلغاء أي إعداد</strong><span class="ti">Undo</span></td></tr>
+          <tr data-search="save حفظ إعدادات"><td class="cc" data-copy="save">save<span class="alt-box"><span class="alt-lbl">بديل:</span>save force</span></td><td class="dc"><strong>حفظ الإعدادات الدائمة</strong><span class="ti">Persist</span></td></tr>
+        </table>
+      </div>
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>DISPLAY &amp; VERIFY</span></div>
+        <table class="cmd-table">
+          <tr data-search="display current-configuration dis cur"><td class="cc" data-copy="display current-configuration">display current-configuration<span class="alt-box"><span class="alt-lbl">بديل:</span>dis cur  |  dis cur | include vlan</span></td><td class="dc"><strong>عرض الإعدادات الحالية</strong><span class="ti">Running Config</span></td></tr>
+          <tr data-search="display ip interface brief dis ip int b"><td class="cc" data-copy="display ip interface brief">display ip interface brief<span class="alt-box"><span class="alt-lbl">بديل:</span>dis ip int b  |  dis interface brief</span></td><td class="dc"><strong>حالة المنافذ و IP</strong><span class="ti">Interfaces</span></td></tr>
+          <tr data-search="display vlan brief dis vlan"><td class="cc" data-copy="display vlan brief">display vlan brief<span class="alt-box"><span class="alt-lbl">بديل:</span>dis vlan  |  dis stp brief</span></td><td class="dc"><strong>حالة VLANs و STP</strong><span class="ti">Switching</span></td></tr>
+          <tr data-search="display logbuffer سجلات"><td class="cc" data-copy="display logbuffer">display logbuffer<span class="alt-box"><span class="alt-lbl">بديل:</span>dis trapbuffer  |  dis alarm all</span></td><td class="dc"><strong>سجل الأحداث والتنبيهات</strong><span class="ti">Logs</span></td></tr>
+        </table>
+      </div>
+    </div>
   </div>
-  <div class="g2">
-    <div class="scenario">
-      <div class="scenario-title">Huawei VRP — تهيئة Switch وحفظ الإعدادات</div>
-      <div class="code-block">system-view
+
+  <!-- OSPF / BGP / ACL -->
+  <div class="section-block" data-cat="routing">
+    <div class="sec-label">
+      <div class="sec-icon">🧭</div>
+      <div><div class="sec-title" style="color:var(--yellow)">OSPF, BGP &amp; ACL + Alternatives</div><div class="sec-sub">التوجيه الديناميكي وقوائم التحكم على VRP مع بدائل الفحص والتهيئة</div></div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="g2">
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>OSPF &amp; BGP</span></div>
+        <table class="cmd-table">
+          <tr data-search="ospf peer brief neighbor"><td class="cc" data-copy="display ospf peer brief">display ospf peer brief<span class="alt-box"><span class="alt-lbl">بديل:</span>dis ospf peer  |  dis ip routing-table protocol ospf</span></td><td class="dc"><strong>حالة جيران ومسارات OSPF</strong><span class="ti">OSPF</span></td></tr>
+          <tr data-search="ospf 1 area network"><td class="cc" data-copy="ospf 1&#10; area 0&#10;  network 10.0.0.0 0.0.0.255">ospf 1 -> area 0 -> network 10.0.0.0 0.0.0.255<span class="alt-box"><span class="alt-lbl">بديل على واجهة:</span>ospf enable 1 area 0</span></td><td class="dc"><strong>إعداد OSPF</strong> على الشبكة أو المنفذ<span class="ti">Routing</span></td></tr>
+          <tr data-search="bgp peer summary"><td class="cc" data-copy="display bgp peer">display bgp peer<span class="alt-box"><span class="alt-lbl">بديل:</span>dis bgp routing-table peer  |  dis bgp routing-table</span></td><td class="dc"><strong>حالة جلسات ومسارات BGP</strong><span class="ti">BGP</span></td></tr>
+          <tr data-search="bgp as peer reset"><td class="cc" data-copy="bgp 65001&#10; peer 10.1.1.2 as-number 65002">bgp 65001 -> peer 10.1.1.2 as-number 65002<span class="alt-box"><span class="alt-lbl">بديل تحديث:</span>refresh bgp all external  |  reset bgp all</span></td><td class="dc"><strong>إعداد جار BGP</strong> أو تحديث الجلسات<span class="ti">BGP Peering</span></td></tr>
+        </table>
+      </div>
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>ACL &amp; TRAFFIC FILTER</span></div>
+        <table class="cmd-table">
+          <tr data-search="acl 2000 3000 rule"><td class="cc" data-copy="acl 2000&#10; rule 5 permit source 192.168.10.0 0.0.0.255">acl 2000 -> rule 5 permit source 192.168.10.0 0.0.0.255<span class="alt-box"><span class="alt-lbl">بديل متقدم:</span>acl 3000 -> rule 10 deny tcp source any destination 10.0.0.5 0 destination-port eq 23</span></td><td class="dc"><strong>إنشاء قاعدة ACL</strong> أساسية أو متقدمة<span class="ti">ACL</span></td></tr>
+          <tr data-search="traffic-filter inbound outbound acl"><td class="cc" data-copy="traffic-filter inbound acl 2000">traffic-filter inbound acl 2000<span class="alt-box"><span class="alt-lbl">بديل للخارج:</span>traffic-filter outbound acl 3000</span></td><td class="dc"><strong>تطبيق ACL</strong> على واجهة<span class="ti">Filter</span></td></tr>
+          <tr data-search="display acl all"><td class="cc" data-copy="display acl all">display acl all<span class="alt-box"><span class="alt-lbl">بديل:</span>dis acl 3000  |  dis traffic-filter applied-record</span></td><td class="dc"><strong>عرض قواعد ACL وعداداتها</strong><span class="ti">Audit</span></td></tr>
+          <tr data-search="reset acl counter"><td class="cc" data-copy="reset acl counter all">reset acl counter all<span class="alt-box"><span class="alt-lbl">بديل:</span>undo rule 5 (داخل ACL View)</span></td><td class="dc"><strong>تصفير عدادات ACL</strong> أو حذف قاعدة<span class="ti">Reset</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- NETWORKS, SERVERS & SECURITY -->
+  <div class="section-block" data-cat="net">
+    <div class="sec-label">
+      <div class="sec-icon">🌐</div>
+      <div><div class="sec-title" style="color:var(--cyan)">Networks &amp; Diagnostics + Alternatives</div><div class="sec-sub">فحص الاتصال، التوجيه، DNS، المنافذ، والتقاط الحزم</div></div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="g2">
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>CONNECTIVITY &amp; ROUTING</span></div>
+        <table class="cmd-table">
+          <tr data-search="ping fping"><td class="cc" data-copy="ping -c 4 8.8.8.8">ping -c 4 8.8.8.8<span class="alt-box"><span class="alt-lbl">بديل:</span>ping -n 4 8.8.8.8  |  fping -a 192.168.1.0/24</span></td><td class="dc"><strong>اختبار الوصول والـ Latency</strong><span class="ti">ICMP</span></td></tr>
+          <tr data-search="ip a ip r ifconfig route"><td class="cc" data-copy="ip a && ip r">ip a &amp;&amp; ip r<span class="alt-box"><span class="alt-lbl">بديل:</span>ifconfig -a && route -n  |  ipconfig /all</span></td><td class="dc"><strong>الـ IP والواجهات وجدول التوجيه</strong><span class="ti">IP/Route</span></td></tr>
+          <tr data-search="traceroute mtr tracert"><td class="cc" data-copy="traceroute -n 8.8.8.8">traceroute -n 8.8.8.8<span class="alt-box"><span class="alt-lbl">بديل:</span>mtr -rwzc 5 8.8.8.8  |  tracert -d 8.8.8.8</span></td><td class="dc"><strong>تتبع المسار</strong> عبر القفزات<span class="ti">Trace</span></td></tr>
+          <tr data-search="ip neigh arp"><td class="cc" data-copy="ip neigh show">ip neigh show<span class="alt-box"><span class="alt-lbl">بديل:</span>arp -a  |  arp -an</span></td><td class="dc"><strong>جدول ARP وعناوين MAC</strong><span class="ti">ARP</span></td></tr>
+        </table>
+      </div>
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>DNS, PORTS &amp; PCAP</span></div>
+        <table class="cmd-table">
+          <tr data-search="dig nslookup dns"><td class="cc" data-copy="dig +short example.com A">dig +short example.com A<span class="alt-box"><span class="alt-lbl">بديل:</span>nslookup example.com  |  host example.com</span></td><td class="dc"><strong>استعلام DNS</strong><span class="ti">DNS</span></td></tr>
+          <tr data-search="ss netstat lsof ports"><td class="cc" data-copy="ss -tulpn">ss -tulpn<span class="alt-box"><span class="alt-lbl">بديل:</span>netstat -tulnp  |  lsof -i -P -n | grep LISTEN</span></td><td class="dc"><strong>المنافذ المفتوحة والعمليات</strong><span class="ti">Sockets</span></td></tr>
+          <tr data-search="nc test-netconnection port"><td class="cc" data-copy="nc -zv 10.0.0.1 443">nc -zv 10.0.0.1 443<span class="alt-box"><span class="alt-lbl">بديل:</span>timeout 3 bash -c '&lt;/dev/tcp/10.0.0.1/443'  |  Test-NetConnection 10.0.0.1 -Port 443</span></td><td class="dc"><strong>فحص فتح منفذ TCP</strong><span class="ti">Port Probe</span></td></tr>
+          <tr data-search="tcpdump tshark"><td class="cc" data-copy="tcpdump -i eth0 -nn port 53">tcpdump -i eth0 -nn port 53<span class="alt-box"><span class="alt-lbl">بديل:</span>tshark -i eth0 -f 'port 53'  |  tcpdump -i any -c 30</span></td><td class="dc"><strong>التقاط حزم الشبكة</strong><span class="ti">PCAP</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block" data-cat="srv">
+    <div class="sec-label">
+      <div class="sec-icon">🖧</div>
+      <div><div class="sec-title" style="color:var(--green)">Servers &amp; System Ops + Alternatives</div><div class="sec-sub">الموارد، العمليات، الأقراص، الخدمات، والسجلات</div></div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="g2">
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>RESOURCES &amp; DISK</span></div>
+        <table class="cmd-table">
+          <tr data-search="uptime free df"><td class="cc" data-copy="uptime && free -h && df -hT">uptime &amp;&amp; free -h &amp;&amp; df -hT<span class="alt-box"><span class="alt-lbl">بديل:</span>top -bn1 | head -n 15  |  vmstat 1 3</span></td><td class="dc"><strong>الحالة والذاكرة والأقراص</strong><span class="ti">Health</span></td></tr>
+          <tr data-search="ps top htop"><td class="cc" data-copy="ps aux --sort=-%mem | head -n 15">ps aux --sort=-%mem | head -n 15<span class="alt-box"><span class="alt-lbl">بديل:</span>top -o %MEM  |  htop</span></td><td class="dc"><strong>أعلى العمليات استهلاكاً</strong><span class="ti">Process</span></td></tr>
+          <tr data-search="lsblk iostat fdisk"><td class="cc" data-copy="lsblk -f && iostat -xz 1 3">lsblk -f &amp;&amp; iostat -xz 1 3<span class="alt-box"><span class="alt-lbl">بديل:</span>fdisk -l  |  blkid  |  df -h</span></td><td class="dc"><strong>الأقراص و I/O</strong><span class="ti">Storage</span></td></tr>
+          <tr data-search="last who lastlog"><td class="cc" data-copy="last -n 15 && who -a">last -n 15 &amp;&amp; who -a<span class="alt-box"><span class="alt-lbl">بديل:</span>lastlog  |  w</span></td><td class="dc"><strong>سجل الدخول والمستخدمون</strong><span class="ti">Users</span></td></tr>
+        </table>
+      </div>
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>SERVICES &amp; LOGS</span></div>
+        <table class="cmd-table">
+          <tr data-search="systemctl service status"><td class="cc" data-copy="systemctl status nginx --no-pager">systemctl status nginx --no-pager<span class="alt-box"><span class="alt-lbl">بديل:</span>service nginx status  |  systemctl is-active nginx</span></td><td class="dc"><strong>فحص حالة خدمة</strong><span class="ti">Service</span></td></tr>
+          <tr data-search="systemctl restart reload"><td class="cc" data-copy="systemctl restart nginx">systemctl restart nginx<span class="alt-box"><span class="alt-lbl">بديل:</span>systemctl reload nginx  |  service nginx restart</span></td><td class="dc"><strong>إعادة تشغيل أو تحميل خدمة</strong><span class="ti">Control</span></td></tr>
+          <tr data-search="journalctl auth.log logs"><td class="cc" data-copy="journalctl -u ssh -n 60 --no-pager">journalctl -u ssh -n 60 --no-pager<span class="alt-box"><span class="alt-lbl">بديل:</span>tail -n 60 /var/log/auth.log  |  tail -n 60 /var/log/secure</span></td><td class="dc"><strong>سجلات النظام والخدمة</strong><span class="ti">Logs</span></td></tr>
+          <tr data-search="find du ls files"><td class="cc" data-copy="find /var/log -type f -mtime -1">find /var/log -type f -mtime -1<span class="alt-box"><span class="alt-lbl">بديل:</span>ls -lt /var/log | head -n 20  |  du -sh /var/* 2&gt;/dev/null</span></td><td class="dc"><strong>الملفات الحديثة أو الكبيرة</strong><span class="ti">Files</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block" data-cat="sec">
+    <div class="sec-label">
+      <div class="sec-icon">🛡️</div>
+      <div><div class="sec-title" style="color:var(--purple)">Security &amp; SOC + Alternatives</div><div class="sec-sub">الجدران النارية، SSH، TLS، فحص الصلاحيات، والسلامة</div></div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="g2">
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>FIREWALL &amp; SSH</span></div>
+        <table class="cmd-table">
+          <tr data-search="ufw iptables nft firewalld"><td class="cc" data-copy="ufw status numbered">ufw status numbered<span class="alt-box"><span class="alt-lbl">بديل:</span>iptables -L -n --line-numbers  |  nft list ruleset  |  firewall-cmd --list-all</span></td><td class="dc"><strong>عرض قواعد الجدار الناري</strong><span class="ti">Firewall</span></td></tr>
+          <tr data-search="ufw allow iptables rule"><td class="cc" data-copy="ufw allow 22/tcp && ufw enable">ufw allow 22/tcp &amp;&amp; ufw enable<span class="alt-box"><span class="alt-lbl">بديل:</span>iptables -A INPUT -p tcp --dport 22 -j ACCEPT  |  firewall-cmd --add-port=22/tcp --permanent</span></td><td class="dc"><strong>سماح منفذ في الجدار الناري</strong><span class="ti">Policy</span></td></tr>
+          <tr data-search="failed password auth log"><td class="cc" data-copy="grep -E 'Failed password|Invalid user' /var/log/auth.log | tail -n 20">grep -E 'Failed password|Invalid user' ...<span class="alt-box"><span class="alt-lbl">بديل:</span>journalctl _SYSTEMD_UNIT=ssh.service | grep -i fail  |  ausearch -m USER_LOGIN -sv no</span></td><td class="dc"><strong>رصد محاولات الدخول الفاشلة</strong><span class="ti">SOC</span></td></tr>
+          <tr data-search="fail2ban ssh lastb"><td class="cc" data-copy="fail2ban-client status sshd">fail2ban-client status sshd<span class="alt-box"><span class="alt-lbl">بديل:</span>ss -tn state established '( dport = :22 or sport = :22 )'  |  lastb -n 20</span></td><td class="dc"><strong>مراقبة SSH والحظر</strong><span class="ti">SSH</span></td></tr>
+        </table>
+      </div>
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>TLS, INTEGRITY &amp; SCANNING</span></div>
+        <table class="cmd-table">
+          <tr data-search="openssl ssl tls certificate"><td class="cc" data-copy="openssl s_client -connect example.com:443 -servername example.com &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -dates -subject">openssl s_client -connect example.com:443 ...<span class="alt-box"><span class="alt-lbl">بديل:</span>curl -vI https://example.com 2&gt;&amp;1 | grep -iE 'expire|issuer|ssl'  |  nmap --script ssl-cert -p 443 example.com</span></td><td class="dc"><strong>فحص شهادة SSL/TLS</strong><span class="ti">TLS</span></td></tr>
+          <tr data-search="suid getcap hardening"><td class="cc" data-copy="find / -perm -4000 -type f 2&gt;/dev/null">find / -perm -4000 -type f 2&gt;/dev/null<span class="alt-box"><span class="alt-lbl">بديل:</span>find / -perm -2000 -type f 2&gt;/dev/null  |  getcap -r / 2&gt;/dev/null</span></td><td class="dc"><strong>فحص ملفات SUID و Capabilities</strong><span class="ti">Hardening</span></td></tr>
+          <tr data-search="sha256sum md5sum hash"><td class="cc" data-copy="sha256sum file.iso">sha256sum file.iso<span class="alt-box"><span class="alt-lbl">بديل:</span>md5sum file.iso  |  b2sum file.iso</span></td><td class="dc"><strong>التحقق من سلامة الملفات</strong><span class="ti">Hash</span></td></tr>
+          <tr data-search="nmap masscan scan"><td class="cc" data-copy="nmap -sV -T4 192.168.1.0/24">nmap -sV -T4 192.168.1.0/24<span class="alt-box"><span class="alt-lbl">بديل:</span>masscan 192.168.1.0/24 -p 80,443,22 --rate=1000  |  nmap -sn 192.168.1.0/24</span></td><td class="dc"><strong>فحص الشبكة والخدمات</strong><span class="ti">Audit</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELPDESK -->
+  <div class="section-block" data-cat="hd">
+    <div class="sec-label">
+      <div class="sec-icon">🎧</div>
+      <div><div class="sec-title" style="color:var(--orange)">Helpdesk Triage, Commands, Templates &amp; Builder</div><div class="sec-sub">أدوات سريعة لفرز البلاغات، قوالب الرد والتصعيد، ومولّد التذاكر</div></div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="g2">
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>HELPDESK QUICK CHECKS</span></div>
+        <table class="cmd-table">
+          <tr data-search="helpdesk hostname whoami ip"><td class="cc" data-copy="hostname && whoami && ip a">hostname &amp;&amp; whoami &amp;&amp; ip a<span class="alt-box"><span class="alt-lbl">بديل:</span>hostname &amp;&amp; ipconfig /all</span></td><td class="dc"><strong>تحديد الجهاز والمستخدم و IP</strong><span class="ti">Triage</span></td></tr>
+          <tr data-search="helpdesk ping dns"><td class="cc" data-copy="ping -c 3 8.8.8.8 && nslookup google.com">ping -c 3 8.8.8.8 &amp;&amp; nslookup google.com<span class="alt-box"><span class="alt-lbl">بديل:</span>ping -n 3 8.8.8.8 &amp;&amp; dig +short google.com</span></td><td class="dc"><strong>فحص مبدئي للاتصال و DNS</strong><span class="ti">Network</span></td></tr>
+          <tr data-search="helpdesk df free disk memory"><td class="cc" data-copy="df -h && free -h">df -h &amp;&amp; free -h<span class="alt-box"><span class="alt-lbl">بديل:</span>wmic logicaldisk get size,freespace,caption</span></td><td class="dc"><strong>فحص المساحة والذاكرة</strong><span class="ti">System</span></td></tr>
+          <tr data-search="helpdesk curl https"><td class="cc" data-copy="curl -I https://example.com">curl -I https://example.com<span class="alt-box"><span class="alt-lbl">بديل:</span>nc -zv example.com 443</span></td><td class="dc"><strong>فحص استجابة موقع أو بوابة</strong><span class="ti">Endpoint</span></td></tr>
+        </table>
+      </div>
+
+      <div class="cmd-block">
+        <div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>REPLY &amp; ESCALATION TEMPLATES</span></div>
+        <table class="cmd-table">
+          <tr data-search="قالب طلب بيانات مستخدم"><td class="cc" data-copy="مرحباً، يرجى تزويدنا باسم الجهاز/المستخدم، وقت حدوث المشكلة، ولقطة شاشة للرسالة الظاهرة لمتابعة التذكرة فوراً.">طلب بيانات ناقصة<span class="alt-box"><span class="alt-lbl">اضغط لنسخ الرد الجاهز</span></span></td><td class="dc"><strong>استكمال بيانات البلاغ</strong><span class="ti">User Reply</span></td></tr>
+          <tr data-search="قالب تصعيد l2 network security"><td class="cc" data-copy="[Escalation - P2] البلاغ: [وصف مختصر] | الجهاز/IP: [...] | الفحص المنفذ: [تم التحقق من IP/DNS/Port] | المطلوب: متابعة المستوى الثاني.">تصعيد إلى L2 / NetSec<span class="alt-box"><span class="alt-lbl">اضغط لنسخ قالب التصعيد</span></span></td><td class="dc"><strong>تصعيد منظم مع الفحوصات</strong><span class="ti">Escalation</span></td></tr>
+          <tr data-search="قالب إشعار صيانة أو إعادة تشغيل"><td class="cc" data-copy="تنويه: تتطلب هذه الخطوة إعادة تشغيل الخدمة/الجهاز لفترة وجيزة. يرجى حفظ أي عمل مفتوح وإبلاغنا بالجاهزية.">تنبيه إعادة تشغيل / صيانة<span class="alt-box"><span class="alt-lbl">اضغط لنسخ التنبيه</span></span></td><td class="dc"><strong>إشعار قبل إعادة التشغيل</strong><span class="ti">Maintenance</span></td></tr>
+          <tr data-search="قالب إغلاق تذكرة"><td class="cc" data-copy="تمت معالجة المشكلة والتأكد من عمل الخدمة بنجاح. يرجى تأكيد إغلاق التذكرة أو إبلاغنا في حال استمرار أي ملاحظة.">تأكيد الحل والإغلاق<span class="alt-box"><span class="alt-lbl">اضغط لنسخ رسالة الإغلاق</span></span></td><td class="dc"><strong>تأكيد الحل قبل الإغلاق</strong><span class="ti">Resolution</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="scenario" style="border-right-color:var(--orange);">
+      <div class="scenario-title" style="color:var(--orange);">مولّد تذكرة وتصعيد سريع للهيلب ديسك</div>
+      <div class="hd-form">
+        <input id="hdTicket" class="hd-in" type="text" placeholder="رقم التذكرة أو اسم المعمل/المستخدم (مثال: TKT-1042)" />
+        <select id="hdPrio" class="hd-sel">
+          <option value="P1 - Critical">P1 - Critical (توقف خدمة/شبكة)</option>
+          <option value="P2 - High" selected>P2 - High (تعطل مستخدم/قسم)</option>
+          <option value="P3 - Medium">P3 - Medium (استفسار/إعداد)</option>
+        </select>
+        <input id="hdTarget" class="hd-in" type="text" placeholder="الجهاز / IP / VLAN / الخدمة" />
+        <input id="hdCheck" class="hd-in" type="text" placeholder="الفحص المنفذ (مثال: Ping/DNS/Port/VRP OK)" />
+      </div>
+      <textarea id="hdNotes" class="hd-ta" rows="2" placeholder="وصف المشكلة أو المطلوب من فريق الشبكات / السيرفرات / السكيورتي..."></textarea>
+      <div class="hd-btns">
+        <button class="btn-act" id="hdGenBtn" type="button">توليد نص التذكرة</button>
+        <button class="btn-sec" id="hdCopyBtn" type="button">نسخ النص</button>
+        <button class="btn-sec" id="hdShareBtn" type="button">مشاركة</button>
+      </div>
+      <div class="hd-out" id="hdOut"></div>
+    </div>
+  </div>
+
+  <!-- SCENARIOS -->
+  <div class="section-block" data-cat="all">
+    <div class="sec-label">
+      <div class="sec-icon">⚡</div>
+      <div><div class="sec-title" style="color:var(--blue)">Quick Execution Scenarios</div><div class="sec-sub">سيناريوهات جاهزة لـ VRP و Linux/Security</div></div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="g2">
+      <div class="scenario">
+        <div class="scenario-title">Huawei VRP — تهيئة Switch وحفظ الإعدادات</div>
+        <div class="code-block">system-view
 sysname SW-CORE-01
 vlan batch 10 20
 interface GigabitEthernet0/0/1
@@ -237,67 +460,54 @@ interface GigabitEthernet0/0/1
 quit
 return
 save</div>
-    </div>
-    <div class="scenario">
-      <div class="scenario-title">Server &amp; Security — فحص المنافذ والخدمات والسجلات والبدائل</div>
-      <div class="code-block">ss -tulpn || netstat -tulnp
+      </div>
+      <div class="scenario">
+        <div class="scenario-title">Server &amp; Security — فحص سريع مع بدائل</div>
+        <div class="code-block">ss -tulpn || netstat -tulnp
 systemctl --failed || service --status-all
 journalctl -n 50 --no-pager || tail -n 50 /var/log/syslog
 ufw status verbose || iptables -L -n -v</div>
+      </div>
     </div>
   </div>
 
-  <footer>Ammar-dev-x · Full Merged Networks, Servers, Security &amp; Huawei VRP Hub</footer>
+  <footer>
+    <span class="ps-pill">
+      <span class="ps-flag" style="width:22px;height:14px;"><span class="s-blk"></span><span class="s-wht"></span><span class="s-grn"></span></span>
+      <span>دعم فلسطين · Ammar-dev-x</span>
+    </span>
+    <div>Ammar-dev-x · Networks, Servers, Security, VRP &amp; Helpdesk</div>
+  </footer>
 </div>
 
 <div class="toast" id="toast">COPIED</div>
 
 <script>
-document.getElementById("jsw").style.display = "none";
-
-const AUTH_KEY = "ammar_dev_x_merged_auth_v1";
+const AUTH_KEY = "btd_auth_session_v1";
 const loginEl = document.getElementById("login");
 const appEl = document.getElementById("app");
 const uIn = document.getElementById("u");
 const pIn = document.getElementById("p");
 const errEl = document.getElementById("err");
-const termCard = document.querySelector(".term");
+const authCard = document.querySelector(".auth-card");
 
-const bootSeq = [
-  "[OK] Booting Ammar-dev-x Merged Console...",
-  "[OK] Mounting VRP & NetSec Command Tables...",
-  "[READY] Authenticate to continue."
-];
-let bStep = 0;
-const bootBox = document.getElementById("boot");
-function runBoot() {
-  if (bStep < bootSeq.length) {
-    const line = document.createElement("div");
-    line.innerHTML = bootSeq[bStep].replace("[OK]", '<span class="ok">[OK]</span>').replace("[READY]", '<span class="ok">[READY]</span>');
-    bootBox.appendChild(line);
-    bStep++;
-    setTimeout(runBoot, 200);
-  }
-}
-runBoot();
-
-function unlockConsole() {
+function unlockApp() {
   sessionStorage.setItem(AUTH_KEY, "1");
   loginEl.classList.add("out");
   appEl.hidden = false;
   requestAnimationFrame(() => appEl.classList.add("show"));
-  setTimeout(() => { loginEl.style.display = "none"; }, 650);
+  setTimeout(() => { loginEl.style.display = "none"; }, 450);
 }
 
 document.getElementById("lf").addEventListener("submit", () => {
   if (uIn.value.trim() === "admin" && pIn.value === "error404") {
     errEl.textContent = "";
-    unlockConsole();
+    unlockApp();
   } else {
-    errEl.textContent = "ACCESS DENIED: Invalid credentials";
-    termCard.classList.remove("shake");
-    void termCard.offsetWidth;
-    termCard.classList.add("shake");
+    errEl.textContent = "بيانات الدخول غير صحيحة";
+    authCard.classList.remove("shake");
+    void authCard.offsetWidth;
+    authCard.classList.add("shake");
   }
 });
 
@@ -306,231 +516,85 @@ document.getElementById("logout").addEventListener("click", () => {
   location.reload();
 });
 
-if (sessionStorage.getItem(AUTH_KEY) === "1") unlockConsole();
+if (sessionStorage.getItem(AUTH_KEY) === "1") unlockApp();
 
-// Matrix Rain
-const rainCanvas = document.getElementById("rain");
-const rCtx = rainCanvas.getContext("2d");
-let rainDrops = [];
-function resizeRain() {
-  rainCanvas.width = window.innerWidth;
-  rainCanvas.height = window.innerHeight;
-  rainDrops = Array(Math.floor(rainCanvas.width / 16)).fill(1);
+const toast = document.getElementById("toast");
+function showToast(msg) {
+  toast.textContent = "COPIED: " + msg;
+  toast.classList.add("on");
+  setTimeout(() => toast.classList.remove("on"), 1500);
 }
-resizeRain();
-window.addEventListener("resize", resizeRain);
-const glyphs = "01VRPSEC#$/+-*<>[]{}";
-setInterval(() => {
-  rCtx.fillStyle = "rgba(2, 6, 10, 0.08)";
-  rCtx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
-  rCtx.fillStyle = "#00ff9c";
-  rCtx.font = "13px 'JetBrains Mono', monospace";
-  for (let i = 0; i < rainDrops.length; i++) {
-    const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-    rCtx.fillText(ch, i * 16, rainDrops[i] * 16);
-    if (rainDrops[i] * 16 > rainCanvas.height && Math.random() > 0.975) rainDrops[i] = 0;
-    rainDrops[i]++;
-  }
-}, 45);
-
-// Copy & Toast
-const toastBox = document.getElementById("toast");
-function notifyCopy(msg) {
-  toastBox.textContent = "COPIED: " + msg;
-  toastBox.classList.add("on");
-  setTimeout(() => toastBox.classList.remove("on"), 1500);
-}
-function copyCommand(str) {
+function copyText(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(str).then(() => notifyCopy(str.split("\n")[0])).catch(() => fallbackCopyStr(str));
-  } else fallbackCopyStr(str);
+    navigator.clipboard.writeText(text).then(() => showToast(text)).catch(() => fallbackCopy(text));
+  } else fallbackCopy(text);
 }
-function fallbackCopyStr(str) {
+function fallbackCopy(text) {
   const ta = document.createElement("textarea");
-  ta.value = str;
+  ta.value = text;
   document.body.appendChild(ta);
   ta.select();
   document.execCommand("copy");
   document.body.removeChild(ta);
-  notifyCopy(str.split("\n")[0]);
+  showToast(text);
+}
+function shareText(text) {
+  if (navigator.share) navigator.share({ text }).catch(() => {});
+  else copyText(text);
 }
 
-const SECTIONS = [
-  {
-    cat: "vrp", icon: "🐉", title: "Huawei VRP — الأوامر الأساسية والتشخيص مع بدائلها", sub: "من كود VRP Hub مدمج مع البدائل المختصرة وصيغ العرض",
-    blocks: [
-      {
-        title: "VRP NAVIGATION, SAVE & SYSTEM",
-        rows: [
-          { cmd: "system-view", alt: "sys  |  quit (مستوى أعلى)  |  return (العودة لـ User View)", title: "الدخول إلى System View والخروج", desc: "الانتقال من User View إلى وضع الإعدادات.", badge: "VRP Core" },
-          { cmd: "sysname SW-CORE-01", alt: "undo sysname  |  display current-configuration | include sysname", title: "تعيين اسم الجهاز", desc: "تسمية الراوتر أو السويتش بوضوح.", badge: "VRP System" },
-          { cmd: "save", alt: "save force  |  display saved-configuration", title: "حفظ الإعدادات الدائمة", desc: "حفظ التعديلات في الذاكرة قبل إعادة التشغيل.", badge: "⭐ Save" },
-          { cmd: "undo [command]", alt: "reset saved-configuration (تحذير: مسح المحفوظ)  |  reboot", title: "إلغاء أمر أو إعادة ضبط/تشغيل", desc: "استخدام undo لإلغاء أي إعداد (مقابل no في Cisco).", badge: "VRP Control" }
-        ]
-      },
-      {
-        title: "VRP DISPLAY, INTERFACES & VLANs",
-        rows: [
-          { cmd: "display version", alt: "dis ver  |  display device", title: "إصدار VRP والعتاد", desc: "عرض نسخة النظام ومكونات الجهاز.", badge: "VRP Info" },
-          { cmd: "display current-configuration", alt: "dis cur  |  dis cur | include vlan  |  dis cur | section ospf", title: "عرض الإعدادات الحالية أو فلترتها", desc: "مراجعة الـ Running Config أو جزء محدد.", badge: "VRP Config" },
-          { cmd: "display ip interface brief", alt: "dis ip int b  |  dis interface brief", title: "حالة المنافذ وعناوين IP", desc: "فحص حالة الواجهات UP/DOWN بسرعة.", badge: "VRP Interfaces" },
-          { cmd: "display vlan brief", alt: "dis vlan  |  display stp brief  |  display logbuffer", title: "فحص VLANs و STP وسجل الأحداث", desc: "متابعة المنافذ وحلقات الشبكة والسجلات.", badge: "VRP L2/Logs" }
-        ]
-      }
-    ]
-  },
-  {
-    cat: "net", icon: "🌐", title: "أوامر الشبكات والتشخيص (Networks)", sub: "اتصال، توجيه، عناوين، DNS، ومنافذ مع بدائل لكل أمر",
-    blocks: [
-      {
-        title: "CONNECTIVITY, IP & ROUTES",
-        rows: [
-          { cmd: "ping -c 4 8.8.8.8", alt: "ping -n 4 8.8.8.8  |  fping -a 192.168.1.0/24", title: "اختبار الوصول والـ Latency", desc: "فحص استجابة العقدة أو البوابة.", badge: "ICMP" },
-          { cmd: "ip a && ip r", alt: "ifconfig -a && route -n  |  ipconfig /all && route print", title: "الـ IP والواجهات وجدول التوجيه", desc: "عرض العناوين والـ Default Gateway.", badge: "IP / Route" },
-          { cmd: "traceroute -n 8.8.8.8", alt: "mtr -rwzc 5 8.8.8.8  |  tracert -d 8.8.8.8", title: "تتبع مسار الحزم", desc: "رصد التأخير أو الفقدان بين القفزات.", badge: "Trace" },
-          { cmd: "ip neigh show", alt: "arp -a  |  arp -an", title: "جدول ARP و MAC", desc: "مطابقة عناوين IP مع عناوين MAC.", badge: "ARP / L2" }
-        ]
-      },
-      {
-        title: "DNS, SOCKETS & PACKETS",
-        rows: [
-          { cmd: "dig +short example.com A", alt: "nslookup example.com  |  host example.com  |  Resolve-DnsName example.com", title: "استعلام DNS", desc: "التحقق من سجلات النطاق وخادم DNS.", badge: "DNS" },
-          { cmd: "ss -tulpn", alt: "netstat -tulnp  |  lsof -i -P -n | grep LISTEN  |  netstat -ano", title: "المنافذ المفتوحة والعمليات", desc: "عرض البورتات المستمعة والعملية المرتبطة.", badge: "Sockets" },
-          { cmd: "nc -zv 10.0.0.1 443", alt: "timeout 3 bash -c '</dev/tcp/10.0.0.1/443'  |  Test-NetConnection 10.0.0.1 -Port 443", title: "فحص فتح منفذ على مضيف", desc: "التحقق من إمكانية الوصول لبورت محدد.", badge: "Port Check" },
-          { cmd: "tcpdump -i eth0 -nn port 53", alt: "tshark -i eth0 -f 'port 53'  |  tcpdump -i any -c 30", title: "التقاط حزم الشبكة", desc: "تحليل حركة البيانات على الواجهة.", badge: "PCAP" }
-        ]
-      }
-    ]
-  },
-  {
-    cat: "srv", icon: "🖧", title: "أوامر السيرفرات والأنظمة (Servers)", sub: "موارد، خدمات، أقراص، وسجلات مع بدائل لكل أمر",
-    blocks: [
-      {
-        title: "RESOURCES, PROCESSES & DISK",
-        rows: [
-          { cmd: "uptime && free -h && df -hT", alt: "top -bn1 | head -n 15  |  vmstat 1 3  |  Get-ComputerInfo", title: "الحالة العامة والذاكرة والمساحات", desc: "فحص الحمل والرام ومساحة الأقراص.", badge: "System" },
-          { cmd: "ps aux --sort=-%mem | head -n 15", alt: "top -o %MEM  |  htop  |  Get-Process | Sort-Object WorkingSet -Descending", title: "أعلى العمليات استهلاكاً للموارد", desc: "تحديد العمليات الأكثر استهلاكاً.", badge: "Processes" },
-          { cmd: "lsblk -f && iostat -xz 1 3", alt: "fdisk -l  |  blkid  |  df -h", title: "الأقراص ونقاط الربط و I/O", desc: "فحص وحدات التخزين ومعدل الإدخال/الإخراج.", badge: "Storage" },
-          { cmd: "last -n 15 && who -a", alt: "lastlog  |  w  |  Get-EventLog -LogName Security -Newest 15", title: "سجل الدخول والجلسات", desc: "مراجعة الدخول الأخير والمستخدمين.", badge: "Audit" }
-        ]
-      },
-      {
-        title: "SERVICES & LOGS",
-        rows: [
-          { cmd: "systemctl status nginx --no-pager", alt: "service nginx status  |  systemctl is-active nginx", title: "حالة الخدمة", desc: "التحقق من تشغيل أو توقف خدمة.", badge: "Service" },
-          { cmd: "systemctl restart nginx", alt: "systemctl reload nginx  |  service nginx restart", title: "إعادة تشغيل أو تحميل الخدمة", desc: "تطبيق التغييرات أو استعادة الخدمة.", badge: "Control" },
-          { cmd: "journalctl -u ssh -n 60 --no-pager", alt: "tail -n 60 /var/log/auth.log  |  tail -n 60 /var/log/secure", title: "قراءة سجلات النظام والخدمة", desc: "فحص الأخطاء وسجل الدخول.", badge: "Logs" },
-          { cmd: "find /var/log -type f -mtime -1", alt: "ls -lt /var/log | head -n 20  |  du -sh /var/* 2>/dev/null", title: "الملفات الحديثة أو المستهلكة للمساحة", desc: "تتبع التغييرات الأخيرة أو تضخم المساحة.", badge: "Files" }
-        ]
-      }
-    ]
-  },
-  {
-    cat: "sec", icon: "🛡️", title: "أوامر الأمن السيبراني والـ Hardening (Security)", sub: "جدران نارية، SSH، TLS، التحقق من السلامة والفحص مع بدائل",
-    blocks: [
-      {
-        title: "FIREWALL & ACCESS MONITORING",
-        rows: [
-          { cmd: "ufw status numbered", alt: "iptables -L -n --line-numbers  |  nft list ruleset  |  firewall-cmd --list-all", title: "عرض قواعد الجدار الناري", desc: "مراجعة السياسات والمنافذ المسموحة.", badge: "Firewall" },
-          { cmd: "ufw allow 22/tcp && ufw enable", alt: "iptables -A INPUT -p tcp --dport 22 -j ACCEPT  |  firewall-cmd --add-port=22/tcp --permanent", title: "تطبيق قاعدة جدار ناري", desc: "سماح أو تقييد منفذ محدد بدقة.", badge: "ACL / FW" },
-          { cmd: "grep -E 'Failed password|Invalid user' /var/log/auth.log | tail -n 20", alt: "journalctl _SYSTEMD_UNIT=ssh.service | grep -i fail  |  ausearch -m USER_LOGIN -sv no", title: "رصد محاولات الدخول الفاشلة", desc: "مراجعة محاولات المصادقة الفاشلة.", badge: "SOC / Auth" },
-          { cmd: "fail2ban-client status sshd", alt: "ss -tn state established '( dport = :22 or sport = :22 )'  |  lastb -n 20", title: "متابعة SSH والحظر", desc: "فحص جلسات SSH وحالة الحظر.", badge: "SSH" }
-        ]
-      },
-      {
-        title: "TLS, INTEGRITY & SCANNING",
-        rows: [
-          { cmd: "openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates -subject", alt: "curl -vI https://example.com 2>&1 | grep -iE 'expire|issuer|ssl'  |  nmap --script ssl-cert -p 443 example.com", title: "فحص شهادة SSL/TLS", desc: "التحقق من صلاحية الشهادة وتاريخ الانتهاء.", badge: "TLS / PKI" },
-          { cmd: "find / -perm -4000 -type f 2>/dev/null", alt: "find / -perm -2000 -type f 2>/dev/null  |  getcap -r / 2>/dev/null", title: "فحص ملفات SUID و Capabilities", desc: "تدقيق الصلاحيات الحساسة على النظام.", badge: "Hardening" },
-          { cmd: "sha256sum file.iso", alt: "md5sum file.iso  |  b2sum file.iso  |  Get-FileHash file.iso -Algorithm SHA256", title: "التحقق من سلامة الملفات (Hash)", desc: "مقارنة البصمة الرقمية للملفات.", badge: "Integrity" },
-          { cmd: "nmap -sV -T4 192.168.1.0/24", alt: "masscan 192.168.1.0/24 -p 80,443,22 --rate=1000  |  nmap -sn 192.168.1.0/24", title: "فحص الشبكة والخدمات", desc: "حصر المضيفات والخدمات (ضمن النطاق المصرح به).", badge: "Audit" }
-        ]
-      }
-    ]
-  }
-];
+document.querySelectorAll(".cc[data-copy]").forEach((cell) => {
+  cell.addEventListener("click", () => copyText(cell.dataset.copy));
+});
 
-const listContainer = document.getElementById("mergedSections");
-const searchBox = document.getElementById("cmdSearch");
-let selectedCat = "all";
+const searchBox = document.getElementById("searchBox");
+let activeCat = "all";
 
-function escHtml(val) {
-  return String(val).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-function drawSections() {
+function applyFilters() {
   const q = searchBox.value.trim().toLowerCase();
-  listContainer.innerHTML = "";
-  let visibleCount = 0;
-
-  SECTIONS.forEach((sec) => {
-    if (selectedCat !== "all" && sec.cat !== selectedCat) return;
-    const filteredBlocks = sec.blocks.map((blk) => {
-      const rows = blk.rows.filter((r) => {
-        if (!q) return true;
-        return `${r.cmd} ${r.alt} ${r.title} ${r.desc} ${r.badge}`.toLowerCase().includes(q);
-      });
-      return { ...blk, rows };
-    }).filter((blk) => blk.rows.length > 0);
-
-    if (!filteredBlocks.length) return;
-
-    const hdr = document.createElement("div");
-    hdr.className = "sec-label";
-    hdr.innerHTML = `<div class="sec-icon">${sec.icon}</div><div><div class="sec-title">${sec.title}</div><div class="sec-sub">${sec.sub}</div></div><div class="sec-line"></div>`;
-    listContainer.appendChild(hdr);
-
-    const grid = document.createElement("div");
-    grid.className = "g2";
-
-    filteredBlocks.forEach((blk) => {
-      const card = document.createElement("div");
-      card.className = "cmd-block";
-      card.innerHTML = `<div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>${blk.title}</span></div>`;
-      const tbl = document.createElement("table");
-      tbl.className = "cmd-table";
-
-      blk.rows.forEach((r) => {
-        visibleCount++;
-        const tr = document.createElement("tr");
-        const tdCmd = document.createElement("td");
-        tdCmd.className = "cc";
-        tdCmd.title = "اضغط لنسخ الأمر الأساسي";
-        tdCmd.innerHTML = `${escHtml(r.cmd)}<span class="alt-line"><span class="alt-tag">بديل:</span>${escHtml(r.alt)}</span>`;
-        tdCmd.addEventListener("click", () => copyCommand(r.cmd));
-
-        const tdDesc = document.createElement("td");
-        tdDesc.className = "dc";
-        tdDesc.innerHTML = `<strong>${escHtml(r.title)}</strong>${escHtml(r.desc)}<br><span class="ti">${escHtml(r.badge)}</span>`;
-
-        tr.appendChild(tdCmd);
-        tr.appendChild(tdDesc);
-        tbl.appendChild(tr);
-      });
-
-      card.appendChild(tbl);
-      grid.appendChild(card);
+  document.querySelectorAll(".section-block").forEach((sec) => {
+    const secCat = sec.dataset.cat;
+    const catMatch = activeCat === "all" || secCat === activeCat || secCat === "all";
+    const rows = sec.querySelectorAll(".cmd-table tr");
+    if (!rows.length) {
+      sec.style.display = catMatch ? "" : "none";
+      return;
+    }
+    let anyVisibleRow = false;
+    rows.forEach((tr) => {
+      const hay = `${tr.dataset.search || ""} ${tr.textContent || ""}`.toLowerCase();
+      const match = catMatch && (!q || hay.includes(q));
+      tr.style.display = match ? "" : "none";
+      if (match) anyVisibleRow = true;
     });
-
-    listContainer.appendChild(grid);
+    sec.style.display = anyVisibleRow ? "" : "none";
   });
-
-  if (visibleCount === 0) {
-    listContainer.innerHTML = `<div class="scenario"><div class="scenario-title">لا توجد نتائج مطابقة</div><div style="font-size:12.5px;color:var(--muted);">جرّب كلمة أخرى مثل: system-view, save, ping, ss, ufw, openssl, journalctl</div></div>`;
-  }
 }
 
-document.querySelectorAll("#catPills .fpill").forEach((btn) => {
+document.querySelectorAll("#filterGroup .fbtn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#catPills .fpill").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("#filterGroup .fbtn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    selectedCat = btn.dataset.cat;
-    drawSections();
+    activeCat = btn.dataset.cat;
+    applyFilters();
   });
 });
 
-searchBox.addEventListener("input", drawSections);
-drawSections();
+searchBox.addEventListener("input", applyFilters);
+
+const hdOut = document.getElementById("hdOut");
+function buildHdTicket() {
+  const tkt = document.getElementById("hdTicket").value.trim() || "غير محدد";
+  const prio = document.getElementById("hdPrio").value;
+  const target = document.getElementById("hdTarget").value.trim() || "غير محدد";
+  const check = document.getElementById("hdCheck").value.trim() || "جاري الفحص الأولي";
+  const notes = document.getElementById("hdNotes").value.trim() || "بلاغ دعم فني / شبكة / تشغيل";
+  hdOut.textContent = `[Helpdesk Ticket - ${prio}]\nالتذكرة/الموقع: ${tkt}\nالهدف (جهاز/IP/خدمة): ${target}\nالفحص المنفذ: ${check}\nالتفاصيل: ${notes}`;
+}
+document.getElementById("hdGenBtn").addEventListener("click", buildHdTicket);
+document.getElementById("hdCopyBtn").addEventListener("click", () => copyText(hdOut.textContent));
+document.getElementById("hdShareBtn").addEventListener("click", () => shareText(hdOut.textContent));
+buildHdTicket();
 </script>
 </body>
 </html>
