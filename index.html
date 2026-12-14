@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blow-The-Dust | عمار صبحي</title>
+  <title>Blow-The-Dust · عمار صبحي</title>
   <style>
     :root {
-      --bg: #050912;
-      --card: #0c1424;
-      --card-2: #111d33;
-      --border: #1b2b48;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #11100f;
+      --card: #1b1917;
+      --card-2: #24211e;
+      --border: #332e29;
+      --accent: #e07a38;
+      --accent-soft: rgba(224, 122, 56, 0.15);
+      --ok: #6b9e5a;
+      --warn: #d99b26;
+      --danger: #c94a38;
+      --text: #f3efe9;
+      --muted: #a69e94;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -27,13 +27,50 @@
       font-family: system-ui, -apple-system, sans-serif;
       padding-bottom: 86px;
     }
+
+    /* شاشة تسجيل الدخول */
+    .login-wrap {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+    }
+    .login-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+    .login-err {
+      color: #f08a7a;
+      background: rgba(201, 74, 56, 0.14);
+      border: 1px solid rgba(201, 74, 56, 0.35);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .app-shell { display: none; }
+    .app-shell.unlocked { display: block; }
+
     .hero-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(8, 47, 73, 0.65));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, #1d1a17, #292019);
+      border: 1px solid rgba(224, 122, 56, 0.35);
       border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 10px;
@@ -47,8 +84,8 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: #04070d;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: #141210;
+      border: 1px solid rgba(224, 122, 56, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -65,6 +102,11 @@
       margin-top: 2px;
       font-weight: 600;
     }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .badge {
       font-size: 10px;
       padding: 4px 8px;
@@ -72,14 +114,14 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 700;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(224, 122, 56, 0.3);
       white-space: nowrap;
     }
-    .badge.ok { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
-    .badge.warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
-    .badge.high { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
-    .badge.med { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
-    .badge.low { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .badge.ok { background: rgba(107, 158, 90, 0.18); color: #a8d49a; border-color: rgba(107, 158, 90, 0.35); }
+    .badge.warn { background: rgba(217, 155, 38, 0.18); color: #ecc168; border-color: rgba(217, 155, 38, 0.35); }
+    .badge.high { background: rgba(201, 74, 56, 0.18); color: #f29b8e; border-color: rgba(201, 74, 56, 0.35); }
+    .badge.med { background: rgba(217, 155, 38, 0.18); color: #ecc168; border-color: rgba(217, 155, 38, 0.35); }
+    .badge.low { background: rgba(107, 158, 90, 0.18); color: #a8d49a; border-color: rgba(107, 158, 90, 0.35); }
 
     .quick-bar {
       display: flex;
@@ -102,7 +144,7 @@
       align-items: center;
       gap: 6px;
     }
-    .q-del { color: #fca5a5; cursor: pointer; font-weight: 800; }
+    .q-del { color: #f29b8e; cursor: pointer; font-weight: 800; }
 
     .tabs {
       display: grid;
@@ -148,9 +190,9 @@
       margin: 0;
       padding: 10px;
       border-radius: 10px;
-      background: #04070d;
-      border: 1px solid #182338;
-      color: #e2e8f0;
+      background: #12100e;
+      border: 1px solid #2b2622;
+      color: #efeae2;
       font-size: 12px;
       line-height: 1.55;
       overflow-x: auto;
@@ -183,17 +225,17 @@
     }
     .chip.active {
       background: var(--accent);
-      color: #04101e;
+      color: #16110c;
       border-color: var(--accent);
     }
     button.btn {
       background: var(--accent);
-      color: #04101e;
+      color: #16110c;
       border: none;
       border-radius: 8px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
     button.btn-ghost {
@@ -207,9 +249,9 @@
       cursor: pointer;
     }
     button.btn-del {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(201, 74, 56, 0.15);
+      color: #f29b8e;
+      border: 1px solid rgba(201, 74, 56, 0.35);
       border-radius: 8px;
       padding: 5px 9px;
       font-size: 11px;
@@ -217,7 +259,7 @@
     }
     input, textarea, select {
       width: 100%;
-      background: #04070d;
+      background: #12100e;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -225,6 +267,9 @@
       font-size: 13px;
       margin-bottom: 8px;
       outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
     }
     .grid-2 {
       display: grid;
@@ -238,7 +283,7 @@
     }
     .meta-line {
       font-size: 12px;
-      color: #cbd5e1;
+      color: #d6cfc5;
       margin-top: 4px;
       line-height: 1.5;
     }
@@ -250,8 +295,8 @@
       margin-top: 8px;
       padding: 8px 10px;
       border-radius: 10px;
-      background: #04070d;
-      border: 1px solid #162033;
+      background: #12100e;
+      border: 1px solid #29241f;
       font-size: 12px;
     }
     .cnt-controls { display: inline-flex; align-items: center; gap: 5px; }
@@ -273,8 +318,8 @@
       gap: 8px;
       padding: 8px 10px;
       border-radius: 9px;
-      background: #04070d;
-      border: 1px solid #162033;
+      background: #12100e;
+      border: 1px solid #29241f;
       margin-bottom: 6px;
       font-size: 12px;
     }
@@ -284,8 +329,8 @@
       gap: 8px;
       padding: 8px 10px;
       border-radius: 9px;
-      background: #04070d;
-      border: 1px solid #162033;
+      background: #12100e;
+      border: 1px solid #29241f;
       margin-bottom: 6px;
       font-size: 12px;
       line-height: 1.45;
@@ -301,7 +346,7 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--ok);
-      color: #052e16;
+      color: #131c10;
       font-weight: 800;
       font-size: 13px;
       padding: 8px 16px;
@@ -315,269 +360,342 @@
   </style>
 </head>
 <body>
-  <div class="hero-banner">
-    <div class="hero-left">
-      <div class="logo-box" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-          <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#38bdf8" stroke-width="2"/>
-          <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="20.5" cy="12.5" r="2" fill="#38bdf8"/>
-        </svg>
+  <!-- شاشة تسجيل الدخول -->
+  <div class="login-wrap" id="loginScreen">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#e07a38" stroke-width="2"/>
+            <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#6b9e5a" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20.5" cy="12.5" r="2" fill="#e07a38"/>
+          </svg>
+        </div>
+        <div>
+          <div class="author-name">عمار صبحي</div>
+          <div class="app-tag">Blow The Dust · تسجيل الدخول</div>
+        </div>
       </div>
-      <div>
-        <div class="author-name">عمار صبحي</div>
-        <div class="app-tag">Blow The Dust · مدينة مبارك التعليمية</div>
+
+      <div class="login-err" id="loginErr">اسم المستخدم أو كلمة المرور غير صحيحة.</div>
+      <input id="loginUser" type="text" placeholder="Username" autocomplete="username" />
+      <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" />
+      <button class="btn" id="loginBtn" style="width:100%;">دخول</button>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي -->
+  <div class="app-shell" id="mainApp">
+    <div class="hero-banner">
+      <div class="hero-left">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#e07a38" stroke-width="2"/>
+            <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#6b9e5a" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20.5" cy="12.5" r="2" fill="#e07a38"/>
+          </svg>
+        </div>
+        <div>
+          <div class="author-name">عمار صبحي</div>
+          <div class="app-tag">Blow The Dust · عمليات الشبكات والتطوير</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <span class="badge">FIELD OPS</span>
+        <button class="btn-ghost" id="logoutBtn">خروج</button>
       </div>
     </div>
-    <span class="badge">OPS SUITE</span>
-  </div>
 
-  <div class="quick-bar" id="quickBar"></div>
+    <div class="quick-bar" id="quickBar"></div>
 
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="secops">سكيورتي/DevOps</button>
-    <button class="tab-btn" data-tab="labs">المعامل</button>
-    <button class="tab-btn" data-tab="ready">جاهزية</button>
-    <button class="tab-btn" data-tab="tpl">بلاغات</button>
-    <button class="tab-btn" data-tab="dev">التطوير</button>
-    <button class="tab-btn" data-tab="std">معايير القسم</button>
-    <button class="tab-btn" data-tab="inc">أعطال</button>
-    <button class="tab-btn" data-tab="cli">أوامر/أدوات</button>
-  </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="secops">سكيورتي/DevOps</button>
+      <button class="tab-btn" data-tab="labs">المواقع</button>
+      <button class="tab-btn" data-tab="ready">جاهزية</button>
+      <button class="tab-btn" data-tab="tpl">بلاغات</button>
+      <button class="tab-btn" data-tab="dev">التطوير</button>
+      <button class="tab-btn" data-tab="std">المعايير</button>
+      <button class="tab-btn" data-tab="inc">أعطال</button>
+      <button class="tab-btn" data-tab="cli">أوامر/أدوات</button>
+    </div>
 
-  <!-- تبويب السكيورتي و DevOps -->
-  <div class="panel active" id="tab-secops">
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:6px;">أوامر فحص DevOps و Security</div>
-      <div class="cmd-desc">أوامر سريعة لمراقبة الخدمات، الحاويات، الموارد، الشهادات، والاتصالات.</div>
+    <!-- تبويب السكيورتي و DevOps -->
+    <div class="panel active" id="tab-secops">
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:6px;">أوامر فحص DevOps و Security</div>
+        <div class="cmd-desc">أوامر سريعة لمراقبة الخدمات، الحاويات، الموارد، الشهادات، والاتصالات.</div>
 
-      <div class="item-top"><span class="badge">DevOps · System & Disk</span><button class="btn copy-raw" data-c="df -h && free -m && uptime">نسخ</button></div>
-      <pre>df -h && free -m && uptime</pre>
+        <div class="item-top"><span class="badge">DevOps · System & Disk</span><button class="btn copy-raw" data-c="df -h && free -m && uptime">نسخ</button></div>
+        <pre>df -h && free -m && uptime</pre>
 
-      <div class="item-top" style="margin-top:10px;"><span class="badge">DevOps · Services & Containers</span><button class="btn copy-raw" data-c="systemctl --failed&#10;docker ps -a">نسخ</button></div>
-      <pre>systemctl --failed
+        <div class="item-top" style="margin-top:10px;"><span class="badge">DevOps · Services & Containers</span><button class="btn copy-raw" data-c="systemctl --failed&#10;docker ps -a">نسخ</button></div>
+        <pre>systemctl --failed
 docker ps -a</pre>
 
-      <div class="item-top" style="margin-top:10px;"><span class="badge">Security · Ports & TLS</span><button class="btn copy-raw" data-c="ss -tulpn&#10;openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates">نسخ</button></div>
-      <pre>ss -tulpn
+        <div class="item-top" style="margin-top:10px;"><span class="badge">Security · Ports & TLS</span><button class="btn copy-raw" data-c="ss -tulpn&#10;openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates">نسخ</button></div>
+        <pre>ss -tulpn
 openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates</pre>
-    </div>
+      </div>
 
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:6px;">مولد تصعيد سكيورتي / DevOps</div>
-      <input id="sdSvc" type="text" placeholder="الخدمة أو السيرفر أو النظام" />
-      <div class="grid-2">
-        <select id="sdSev">
-          <option value="SEV1 - Critical">SEV1 - Critical</option>
-          <option value="SEV2 - High">SEV2 - High</option>
-          <option value="SEV3 - Medium">SEV3 - Medium</option>
-        </select>
-        <select id="sdKind">
-          <option value="sec">حادث أمني / اشتباه اختراق</option>
-          <option value="ops">عطل خدمة / نشر / إتاحة DevOps</option>
-        </select>
-      </div>
-      <input id="sdAct" type="text" placeholder="الإجراء الفوري أو الفحص الأولي" />
-      <div class="grid-3">
-        <button class="btn" id="genSdBtn">توليد</button>
-        <button class="btn-ghost" id="copySdBtn">نسخ</button>
-        <button class="btn-ghost" id="shareSdBtn">مشاركة</button>
-      </div>
-      <div style="margin-top:10px;">
-        <pre class="tpl-box" id="sdOut"></pre>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:6px;">مولد Secret / كلمة مرور عشوائية (محلي)</div>
-      <div class="grid-2">
-        <input id="secLen" type="number" min="8" max="64" value="20" placeholder="الطول (8-64)" />
-        <button class="btn" id="genSecretBtn">توليد Secret</button>
-      </div>
-      <div class="ref-row">
-        <span class="mono" id="secretVal" style="word-break:break-all;">--</span>
-        <button class="btn-ghost" id="copySecretBtn">نسخ</button>
-      </div>
-      <div class="ref-row"><span>تقييم القوة</span><span class="mono" id="secretStr">--</span></div>
-    </div>
-
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:6px;">استجابة سريعة لحوادث السكيورتي (IR Checklist)</div>
-      <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>تحديد النطاق المتأثر (الأجهزة، الحسابات، الـ IP، أو الخدمات) وتوثيق وقت البداية.</span></div>
-      <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>عزل أو إيقاف المسار/الحساب المشبوه مؤقتاً للحد من الانتشار.</span></div>
-      <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>حفظ نسخ من السجلات (Logs) والاتصالات والعمليات قبل أي تعديل جذري.</span></div>
-      <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>تصعيد التفاصيل الكاملة لفريق السكيورتي / الأنظمة وتوثيق خطوات المعالجة.</span></div>
-    </div>
-  </div>
-
-  <!-- 1. دليل المواقع والمعامل -->
-  <div class="panel" id="tab-labs">
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:8px;">إضافة موقع / معمل / قاعة</div>
-      <input id="labName" type="text" placeholder="اسم المبنى أو المعمل أو القاعة" />
-      <div class="grid-2">
-        <input id="labDev" type="text" placeholder="Switch / AP / Rack" />
-        <input id="labVlan" type="text" placeholder="VLAN / Subnet" />
-      </div>
-      <div class="grid-2">
-        <input id="labTotal" type="number" min="0" value="20" placeholder="إجمالي الأجهزة" />
-        <input id="labDown" type="number" min="0" value="0" placeholder="أجهزة فيها عطل" />
-      </div>
-      <input id="labNote" type="text" placeholder="ملاحظات تشغيلية..." />
-      <button class="btn" id="saveLabBtn">حفظ الموقع</button>
-    </div>
-    <input id="labSearch" type="text" placeholder="ابحث في المعامل..." />
-    <div id="labList"></div>
-  </div>
-
-  <!-- 2. جاهزية المعامل -->
-  <div class="panel" id="tab-ready">
-    <div class="card">
-      <div class="item-top">
-        <div>
-          <div class="cmd-title">جاهزية المعامل والقاعات قبل التشغيل</div>
-          <div class="cmd-desc" id="readyPctText">نسبة الجاهزية: 0%</div>
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:6px;">مولد تصعيد سكيورتي / DevOps</div>
+        <input id="sdSvc" type="text" placeholder="الخدمة أو السيرفر أو النظام" />
+        <div class="grid-2">
+          <select id="sdSev">
+            <option value="SEV1 - Critical">SEV1 - Critical</option>
+            <option value="SEV2 - High">SEV2 - High</option>
+            <option value="SEV3 - Medium">SEV3 - Medium</option>
+          </select>
+          <select id="sdKind">
+            <option value="sec">حادث أمني / اشتباه اختراق</option>
+            <option value="ops">عطل خدمة / نشر / إتاحة DevOps</option>
+          </select>
         </div>
-        <button class="btn-ghost" id="resetReadyBtn">إعادة ضبط</button>
+        <input id="sdAct" type="text" placeholder="الإجراء الفوري أو الفحص الأولي" />
+        <div class="grid-3">
+          <button class="btn" id="genSdBtn">توليد</button>
+          <button class="btn-ghost" id="copySdBtn">نسخ</button>
+          <button class="btn-ghost" id="shareSdBtn">مشاركة</button>
+        </div>
+        <div style="margin-top:10px;">
+          <pre class="tpl-box" id="sdOut"></pre>
+        </div>
       </div>
-      <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>سلامة الإنترنت والـ Gateway و DNS على أجهزة المعمل أو القاعة.</span></div>
-      <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>عمل منافذ الشبكة والـ Switch والـ Wi-Fi وتوزيع الـ IP تلقائياً.</span></div>
-      <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>جاهزية الطابعات الشبكية وأجهزة العرض / البروجكتور والأنظمة التعليمية.</span></div>
-      <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>صحة حسابات الدخول والصلاحيات للمتدربين أو الطلاب أو المدربين.</span></div>
-      <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>عدم وجود أخطاء أو تحذيرات ظاهرة على الأجهزة قبل بدء الجلسة/الاختبار.</span></div>
-    </div>
-  </div>
 
-  <!-- 3. بلاغات -->
-  <div class="panel" id="tab-tpl">
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:8px;">قوالب بلاغات وتطوير المدينة التعليمية</div>
-      <input id="eduLoc" type="text" placeholder="المبنى / المعمل / القاعة" />
-      <input id="eduImpact" type="text" placeholder="الأثر أو الحالة" />
-      <input id="eduAction" type="text" placeholder="الإجراء أو التطوير المنفذ" />
-      <select id="eduType">
-        <option value="lab_inc">بلاغ عطل في معمل أو قاعة أثناء التشغيل</option>
-        <option value="prep_req">طلب تجهيز شبكة أو منفذ أو اتصال لفعالية/ورشة</option>
-        <option value="dev_prog">تقرير متابعة تطوير أو صيانة دورية</option>
-      </select>
-      <div class="grid-3">
-        <button class="btn" id="genEduBtn">توليد النص</button>
-        <button class="btn-ghost" id="copyEduBtn">نسخ</button>
-        <button class="btn-ghost" id="shareEduBtn">مشاركة</button>
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:6px;">مولد Secret / كلمة مرور عشوائية (محلي)</div>
+        <div class="grid-2">
+          <input id="secLen" type="number" min="8" max="64" value="20" placeholder="الطول (8-64)" />
+          <button class="btn" id="genSecretBtn">توليد Secret</button>
+        </div>
+        <div class="ref-row">
+          <span class="mono" id="secretVal" style="word-break:break-all;">--</span>
+          <button class="btn-ghost" id="copySecretBtn">نسخ</button>
+        </div>
+        <div class="ref-row"><span>تقييم القوة</span><span class="mono" id="secretStr">--</span></div>
       </div>
-      <div style="margin-top:10px;"><pre class="tpl-box" id="eduOutput"></pre></div>
-    </div>
-  </div>
 
-  <!-- 4. التطوير -->
-  <div class="panel" id="tab-dev">
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:8px;">إضافة مهمة تطوير أو تجهيز أو ترقية</div>
-      <input id="devTitle" type="text" placeholder="اسم المهمة" />
-      <div class="grid-2">
-        <select id="devStatus">
-          <option value="doing">قيد التنفيذ</option>
-          <option value="hold">معلق على طرف آخر</option>
-          <option value="done">مكتمل</option>
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:6px;">استجابة سريعة لحوادث السكيورتي (IR Checklist)</div>
+        <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>تحديد النطاق المتأثر (الأجهزة، الحسابات، الـ IP، أو الخدمات) وتوثيق وقت البداية.</span></div>
+        <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>عزل أو إيقاف المسار/الحساب المشبوه مؤقتاً للحد من الانتشار.</span></div>
+        <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>حفظ نسخ من السجلات (Logs) والاتصالات والعمليات قبل أي تعديل جذري.</span></div>
+        <div class="chk-item"><input type="checkbox" class="ir-chk" /><span>تصعيد التفاصيل الكاملة لفريق السكيورتي / الأنظمة وتوثيق خطوات المعالجة.</span></div>
+      </div>
+    </div>
+
+    <!-- 1. دليل المواقع -->
+    <div class="panel" id="tab-labs">
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:8px;">إضافة موقع / غرفة / قسم</div>
+        <input id="labName" type="text" placeholder="اسم الموقع أو الغرفة أو القسم" />
+        <div class="grid-2">
+          <input id="labDev" type="text" placeholder="Switch / AP / Rack" />
+          <input id="labVlan" type="text" placeholder="VLAN / Subnet" />
+        </div>
+        <div class="grid-2">
+          <input id="labTotal" type="number" min="0" value="20" placeholder="إجمالي الأجهزة" />
+          <input id="labDown" type="number" min="0" value="0" placeholder="أجهزة فيها عطل" />
+        </div>
+        <input id="labNote" type="text" placeholder="ملاحظات تشغيلية..." />
+        <button class="btn" id="saveLabBtn">حفظ الموقع</button>
+      </div>
+      <input id="labSearch" type="text" placeholder="ابحث في المواقع..." />
+      <div id="labList"></div>
+    </div>
+
+    <!-- 2. الجاهزية -->
+    <div class="panel" id="tab-ready">
+      <div class="card">
+        <div class="item-top">
+          <div>
+            <div class="cmd-title">جاهزية المواقع والغرف قبل التشغيل</div>
+            <div class="cmd-desc" id="readyPctText">نسبة الجاهزية: 0%</div>
+          </div>
+          <button class="btn-ghost" id="resetReadyBtn">إعادة ضبط</button>
+        </div>
+        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>سلامة الشبكة والـ Gateway و DNS على الأجهزة.</span></div>
+        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>عمل منافذ الشبكة والـ Switch والـ Wi-Fi وتوزيع الـ IP تلقائياً.</span></div>
+        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>جاهزية الطابعات الشبكية وأجهزة العرض والأنظمة المطلوبة.</span></div>
+        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>صحة حسابات الدخول والصلاحيات للمستخدمين.</span></div>
+        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>عدم وجود أخطاء أو تحذيرات ظاهرة قبل بدء التشغيل.</span></div>
+      </div>
+    </div>
+
+    <!-- 3. بلاغات -->
+    <div class="panel" id="tab-tpl">
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:8px;">قوالب بلاغات وتطوير التشغيل</div>
+        <input id="eduLoc" type="text" placeholder="الموقع / الغرفة / القسم" />
+        <input id="eduImpact" type="text" placeholder="الأثر أو الحالة" />
+        <input id="eduAction" type="text" placeholder="الإجراء أو التطوير المنفذ" />
+        <select id="eduType">
+          <option value="lab_inc">بلاغ عطل في موقع أو غرفة أثناء التشغيل</option>
+          <option value="prep_req">طلب تجهيز شبكة أو منفذ أو اتصال</option>
+          <option value="dev_prog">تقرير متابعة تطوير أو صيانة دورية</option>
         </select>
-        <input id="devOwner" type="text" placeholder="الموقع أو المسؤول" />
+        <div class="grid-3">
+          <button class="btn" id="genEduBtn">توليد النص</button>
+          <button class="btn-ghost" id="copyEduBtn">نسخ</button>
+          <button class="btn-ghost" id="shareEduBtn">مشاركة</button>
+        </div>
+        <div style="margin-top:10px;"><pre class="tpl-box" id="eduOutput"></pre></div>
       </div>
-      <textarea id="devDesc" rows="2" placeholder="تفاصيل التنفيذ..."></textarea>
-      <div class="grid-2">
-        <button class="btn" id="saveDevBtn">إضافة للسجل</button>
-        <button class="btn-del" id="clearDevBtn">مسح الكل</button>
-      </div>
-    </div>
-    <div class="filters" id="devFilters">
-      <button class="chip active" data-df="all">الكل</button>
-      <button class="chip" data-df="doing">قيد التنفيذ</button>
-      <button class="chip" data-df="hold">معلق</button>
-      <button class="chip" data-df="done">مكتمل</button>
-    </div>
-    <div id="devList"></div>
-  </div>
-
-  <!-- 5. معايير القسم -->
-  <div class="panel" id="tab-std">
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:6px;">معايير واتفاقات قسم التطوير</div>
-      <input id="stdTitle" type="text" placeholder="عنوان المعيار" />
-      <textarea id="stdBody" rows="2" placeholder="تفاصيل القاعدة أو المعيار..."></textarea>
-      <button class="btn" id="saveStdBtn">حفظ المعيار</button>
-    </div>
-    <div id="stdList"></div>
-  </div>
-
-  <!-- 6. أعطال -->
-  <div class="panel" id="tab-inc">
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:8px;">تسجيل عطل سريع</div>
-      <input id="incTitle" type="text" placeholder="العطل / الموقع / IP..." />
-      <select id="incPrio">
-        <option value="high">عالية (High)</option>
-        <option value="med" selected>متوسطة (Medium)</option>
-        <option value="low">منخفضة (Low)</option>
-      </select>
-      <textarea id="incNote" rows="2" placeholder="تفاصيل الفحص والحالة..."></textarea>
-      <div class="grid-2">
-        <button class="btn" id="saveIncBtn">حفظ العطل</button>
-        <button class="btn-del" id="clearIncBtn">مسح الكل</button>
-      </div>
-    </div>
-    <div class="filters" id="incFilters">
-      <button class="chip active" data-if="all">الكل</button>
-      <button class="chip" data-if="high">عالية (High)</button>
-      <button class="chip" data-if="med">متوسطة (Med)</button>
-      <button class="chip" data-if="low">منخفضة (Low)</button>
-    </div>
-    <div id="incList"></div>
-  </div>
-
-  <!-- 7. أوامر وأدوات -->
-  <div class="panel" id="tab-cli">
-    <div class="card">
-      <div class="item-top">
-        <div class="cmd-title">فحص مباشر للشبكة والـ WebView</div>
-        <button class="btn-ghost" id="probeBtn">إعادة قياس</button>
-      </div>
-      <div class="ref-row"><span>حالة الاتصال</span><span class="mono" id="probeNet">--</span></div>
-      <div class="ref-row"><span>زمن الاستجابة</span><span class="mono" id="probeLat">--</span></div>
-      <div class="ref-row"><span>أبعاد الشاشة</span><span class="mono" id="probeScr">--</span></div>
     </div>
 
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:8px;">حاسبة Subnet السريعة</div>
-      <div class="grid-2">
-        <input id="cIp" type="text" value="192.168.10.1" />
-        <input id="cMask" type="number" min="1" max="32" value="24" />
+    <!-- 4. التطوير -->
+    <div class="panel" id="tab-dev">
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:8px;">إضافة مهمة تطوير أو تجهيز أو ترقية</div>
+        <input id="devTitle" type="text" placeholder="اسم المهمة" />
+        <div class="grid-2">
+          <select id="devStatus">
+            <option value="doing">قيد التنفيذ</option>
+            <option value="hold">معلق على طرف آخر</option>
+            <option value="done">مكتمل</option>
+          </select>
+          <input id="devOwner" type="text" placeholder="الموقع أو المسؤول" />
+        </div>
+        <textarea id="devDesc" rows="2" placeholder="تفاصيل التنفيذ..."></textarea>
+        <div class="grid-2">
+          <button class="btn" id="saveDevBtn">إضافة للسجل</button>
+          <button class="btn-del" id="clearDevBtn">مسح الكل</button>
+        </div>
       </div>
-      <button class="btn" id="cBtn">احسب</button>
-      <div id="cOut" style="margin-top:10px;"></div>
+      <div class="filters" id="devFilters">
+        <button class="chip active" data-df="all">الكل</button>
+        <button class="chip" data-df="doing">قيد التنفيذ</button>
+        <button class="chip" data-df="hold">معلق</button>
+        <button class="chip" data-df="done">مكتمل</button>
+      </div>
+      <div id="devList"></div>
     </div>
 
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:8px;">إضافة اختصار رابط سريع</div>
-      <div class="grid-2">
-        <input id="qTitle" type="text" placeholder="اسم الرابط" />
-        <input id="qUrl" type="text" placeholder="https://..." />
+    <!-- 5. المعايير -->
+    <div class="panel" id="tab-std">
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:6px;">معايير واتفاقات العمل</div>
+        <input id="stdTitle" type="text" placeholder="عنوان المعيار" />
+        <textarea id="stdBody" rows="2" placeholder="تفاصيل القاعدة أو المعيار..."></textarea>
+        <button class="btn" id="saveStdBtn">حفظ المعيار</button>
       </div>
-      <button class="btn-ghost" id="saveQuickBtn">إضافة للشريط العلوي</button>
+      <div id="stdList"></div>
     </div>
 
-    <div class="card">
-      <div class="cmd-title" style="margin-bottom:6px;">تقرير شامل للنسخ والمشاركة</div>
-      <div class="grid-3">
-        <button class="btn" id="genFullRepBtn">توليد</button>
-        <button class="btn-ghost" id="copyFullRepBtn">نسخ</button>
-        <button class="btn-ghost" id="shareFullRepBtn">مشاركة</button>
+    <!-- 6. أعطال -->
+    <div class="panel" id="tab-inc">
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:8px;">تسجيل عطل سريع</div>
+        <input id="incTitle" type="text" placeholder="العطل / الموقع / IP..." />
+        <select id="incPrio">
+          <option value="high">عالية (High)</option>
+          <option value="med" selected>متوسطة (Medium)</option>
+          <option value="low">منخفضة (Low)</option>
+        </select>
+        <textarea id="incNote" rows="2" placeholder="تفاصيل الفحص والحالة..."></textarea>
+        <div class="grid-2">
+          <button class="btn" id="saveIncBtn">حفظ العطل</button>
+          <button class="btn-del" id="clearIncBtn">مسح الكل</button>
+        </div>
       </div>
-      <div style="margin-top:10px;"><pre class="tpl-box" id="fullRepOut">اضغط "توليد" لتجميع المعامل والتطوير والأعطال.</pre></div>
+      <div class="filters" id="incFilters">
+        <button class="chip active" data-if="all">الكل</button>
+        <button class="chip" data-if="high">عالية (High)</button>
+        <button class="chip" data-if="med">متوسطة (Med)</button>
+        <button class="chip" data-if="low">منخفضة (Low)</button>
+      </div>
+      <div id="incList"></div>
+    </div>
+
+    <!-- 7. أوامر وأدوات -->
+    <div class="panel" id="tab-cli">
+      <div class="card">
+        <div class="item-top">
+          <div class="cmd-title">فحص مباشر للشبكة والـ WebView</div>
+          <button class="btn-ghost" id="probeBtn">إعادة قياس</button>
+        </div>
+        <div class="ref-row"><span>حالة الاتصال</span><span class="mono" id="probeNet">--</span></div>
+        <div class="ref-row"><span>زمن الاستجابة</span><span class="mono" id="probeLat">--</span></div>
+        <div class="ref-row"><span>أبعاد الشاشة</span><span class="mono" id="probeScr">--</span></div>
+      </div>
+
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:8px;">حاسبة Subnet السريعة</div>
+        <div class="grid-2">
+          <input id="cIp" type="text" value="192.168.10.1" />
+          <input id="cMask" type="number" min="1" max="32" value="24" />
+        </div>
+        <button class="btn" id="cBtn">احسب</button>
+        <div id="cOut" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:8px;">إضافة اختصار رابط سريع</div>
+        <div class="grid-2">
+          <input id="qTitle" type="text" placeholder="اسم الرابط" />
+          <input id="qUrl" type="text" placeholder="https://..." />
+        </div>
+        <button class="btn-ghost" id="saveQuickBtn">إضافة للشريط العلوي</button>
+      </div>
+
+      <div class="card">
+        <div class="cmd-title" style="margin-bottom:6px;">تقرير شامل للنسخ والمشاركة</div>
+        <div class="grid-3">
+          <button class="btn" id="genFullRepBtn">توليد</button>
+          <button class="btn-ghost" id="copyFullRepBtn">نسخ</button>
+          <button class="btn-ghost" id="shareFullRepBtn">مشاركة</button>
+        </div>
+        <div style="margin-top:10px;"><pre class="tpl-box" id="fullRepOut">اضغط "توليد" لتجميع المواقع والتطوير والأعطال.</pre></div>
+      </div>
     </div>
   </div>
 
   <div class="toast" id="toast">تم النسخ</div>
 
   <script>
+    // تسجيل الدخول
+    const AUTH_KEY = "btd_auth_session_v1";
+    const loginScreen = document.getElementById("loginScreen");
+    const mainApp = document.getElementById("mainApp");
+    const loginUser = document.getElementById("loginUser");
+    const loginPass = document.getElementById("loginPass");
+    const loginErr = document.getElementById("loginErr");
+
+    function unlockApp() {
+      sessionStorage.setItem(AUTH_KEY, "1");
+      loginScreen.style.display = "none";
+      mainApp.classList.add("unlocked");
+      loginErr.style.display = "none";
+    }
+
+    function attemptLogin() {
+      const u = loginUser.value.trim();
+      const p = loginPass.value;
+      if (u === "admin" && p === "error404") {
+        unlockApp();
+      } else {
+        loginErr.style.display = "block";
+      }
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", attemptLogin);
+    [loginUser, loginPass].forEach((el) => {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") attemptLogin();
+      });
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      mainApp.classList.remove("unlocked");
+      loginScreen.style.display = "flex";
+      loginPass.value = "";
+    });
+
+    if (sessionStorage.getItem(AUTH_KEY) === "1") {
+      unlockApp();
+    }
+
     const toast = document.getElementById("toast");
     function showToast(msg = "تم النسخ") {
       toast.textContent = msg;
@@ -649,7 +767,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     genSecret();
 
-    const QUICK_KEY = "btd_mubarak_quick_v1";
+    const QUICK_KEY = "btd_ops_quick_v2";
     const quickBar = document.getElementById("quickBar");
     function getQuick() { try { return JSON.parse(localStorage.getItem(QUICK_KEY) || "[]"); } catch { return []; } }
     function setQuick(v) { localStorage.setItem(QUICK_KEY, JSON.stringify(v)); renderQuick(); }
@@ -676,7 +794,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     renderQuick();
 
-    const LAB_KEY = "btd_mubarak_labs_v2";
+    const LAB_KEY = "btd_ops_labs_v2";
     const labList = document.getElementById("labList");
     const labSearch = document.getElementById("labSearch");
     function getLabs() { try { return JSON.parse(localStorage.getItem(LAB_KEY) || "[]"); } catch { return []; } }
@@ -705,7 +823,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
           <div class="meta-line">الجهاز: <span class="mono">${x.dev || "-"}</span> · الشبكة: <span class="mono">${x.vlan || "-"}</span></div>
           ${x.note ? `<div class="cmd-desc" style="margin:6px 0 0;">${x.note}</div>` : ""}
           <div class="counter-bar">
-            <span>سليم: <strong style="color:#86efac;">${healthy}</strong> / إجمالي: <strong>${total}</strong> · أعطال: <strong style="color:#fca5a5;">${down}</strong></span>
+            <span>سليم: <strong style="color:#a8d49a;">${healthy}</strong> / إجمالي: <strong>${total}</strong> · أعطال: <strong style="color:#f29b8e;">${down}</strong></span>
             <span class="cnt-controls">
               <button class="cnt-btn minus-down">- عطل</button>
               <button class="cnt-btn plus-down">+ عطل</button>
@@ -765,9 +883,9 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
       const act = document.getElementById("eduAction").value.trim() || "جاري الفحص والمتابعة";
       const t = document.getElementById("eduType").value;
       if (t === "lab_inc") {
-        eduOutput.textContent = `بلاغ عطل — مدينة مبارك التعليمية\nالموقع/المعمل: ${loc}\nالأثر والحالة: ${imp}\nالإجراء الحالي: ${act}`;
+        eduOutput.textContent = `بلاغ عطل تشغيل\nالموقع/الغرفة: ${loc}\nالأثر والحالة: ${imp}\nالإجراء الحالي: ${act}`;
       } else if (t === "prep_req") {
-        eduOutput.textContent = `طلب تجهيز فني وشبكي\nالموقع/القاعة: ${loc}\nالمتطلبات/الاستخدام: ${imp}\nالتفاصيل: ${act}`;
+        eduOutput.textContent = `طلب تجهيز فني وشبكي\nالموقع/الغرفة: ${loc}\nالمتطلبات/الاستخدام: ${imp}\nالتفاصيل: ${act}`;
       } else {
         eduOutput.textContent = `تقرير متابعة تطوير / صيانة\nالنطاق/الموقع: ${loc}\nالحالة/الأثر: ${imp}\nما تم إنجازه: ${act}`;
       }
@@ -777,7 +895,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     document.getElementById("shareEduBtn").addEventListener("click", () => shareText(eduOutput.textContent));
     genEdu();
 
-    const DEV_KEY = "btd_mubarak_dev_v1";
+    const DEV_KEY = "btd_ops_dev_v2";
     const devList = document.getElementById("devList");
     let devFilter = "all";
     function getDevs() { try { return JSON.parse(localStorage.getItem(DEV_KEY) || "[]"); } catch { return []; } }
@@ -839,7 +957,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
     });
     renderDevs();
 
-    const STD_KEY = "btd_mubarak_standards_v1";
+    const STD_KEY = "btd_ops_standards_v2";
     const stdList = document.getElementById("stdList");
     function getStds() { try { return JSON.parse(localStorage.getItem(STD_KEY) || "[]"); } catch { return []; } }
     function setStds(v) { localStorage.setItem(STD_KEY, JSON.stringify(v)); renderStds(); }
@@ -868,13 +986,13 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
       const title = document.getElementById("stdTitle").value.trim();
       const body = document.getElementById("stdBody").value.trim();
       if (!title && !body) return;
-      setStds([{ title: title || "معيار القسم", body }, ...getStds()]);
+      setStds([{ title: title || "معيار العمل", body }, ...getStds()]);
       document.getElementById("stdTitle").value = "";
       document.getElementById("stdBody").value = "";
     });
     renderStds();
 
-    const INC_KEY = "btd_mubarak_inc_v1";
+    const INC_KEY = "btd_ops_inc_v2";
     const incList = document.getElementById("incList");
     let incFilter = "all";
     function getIncs() { try { return JSON.parse(localStorage.getItem(INC_KEY) || "[]"); } catch { return []; } }
@@ -960,11 +1078,11 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
       const devs = getDevs();
       const incs = getIncs();
       const parts = [
-        `تقرير قطاع التطوير — مدينة مبارك التعليمية (عمار صبحي)`,
-        `المعامل: ${labs.length} | التطوير: ${devs.length} | الأعطال: ${incs.length}`
+        `تقرير العمليات والتطوير — عمار صبحي`,
+        `المواقع: ${labs.length} | التطوير: ${devs.length} | الأعطال: ${incs.length}`
       ];
       if (labs.length) {
-        parts.push(`\n[المعامل]\n` + labs.map((x) => {
+        parts.push(`\n[المواقع]\n` + labs.map((x) => {
           const t = Number(x.total || 0), d = Number(x.down || 0);
           return `- ${x.name}: سليم ${Math.max(0, t - d)}/${t} (أعطال ${d})`;
         }).join("\n"));
