@@ -1,1189 +1,536 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blow-The-Dust · Ammar-dev-x</title>
-  <style>
-    :root,
-    [data-theme="blend"] {
-      --bg: #F5F1E8;
-      --surface: #FAF8F3;
-      --card: #FFFFFF;
-      --card-2: #EAE4D7;
-      --border: #1A3C34;
-      --text: #111111;
-      --muted: #3D4E49;
-      --secondary: #1A3C34;
-      --secondary-soft: rgba(26, 60, 52, 0.12);
-      --accent: #FF6B00;
-      --accent-ink: #FFFFFF;
-      --accent-soft: rgba(255, 107, 0, 0.14);
-      --ok: #1A3C34;
-      --warn: #B45309;
-      --danger: #B91C1C;
-      --code-bg: #0F0F1A;
-      --code-text: #FFFFFF;
-      --code-border: #7C5CFF;
-      --hero-bg: #1A3C34;
-      --hero-text: #F5F1E8;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Ammar Sobhy Fadel">
+<title>Ammar-dev-x · NetSec, Servers & Huawei VRP Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080f;--bg2:#090d1a;--bg3:#0d1220;--bg4:#111827;
+  --border:rgba(255,255,255,0.06);--border2:rgba(34,211,238,0.16);
+  --text:#e8ecf4;--muted:#7480a8;--dim:#434c70;
+  --red:#e8192c;--red2:#ff3347;--red-glow:rgba(232,25,44,0.15);--red-dim:rgba(232,25,44,0.08);
+  --green:#00c97a;--blue:#3d9eff;--yellow:#f5c518;
+  --purple:#a78bfa;--orange:#fb923c;--cyan:#22d3ee;
+  --cmd:#cbe1ff;--alt:#7ef9c8;--param:#fb923c;--comment:#525e8c;
+  --t:#00ff9c;--t2:#00c97a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:28px 18px 96px;}
 
-    [data-theme="violet"] {
-      --bg: #0F0F1A;
-      --surface: #161626;
-      --card: #1B1B2E;
-      --card-2: #24243D;
-      --border: #7C5CFF;
-      --text: #FFFFFF;
-      --muted: #C4C2D9;
-      --secondary: #7C5CFF;
-      --secondary-soft: rgba(124, 92, 255, 0.18);
-      --accent: #7C5CFF;
-      --accent-ink: #FFFFFF;
-      --accent-soft: rgba(124, 92, 255, 0.18);
-      --ok: #22C55E;
-      --warn: #F59E0B;
-      --danger: #EF4444;
-      --code-bg: #090911;
-      --code-text: #FFFFFF;
-      --code-border: #7C5CFF;
-      --hero-bg: #18182B;
-      --hero-text: #FFFFFF;
-    }
+/* TOPBAR */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);direction:ltr;flex-wrap:wrap;}
+.topbar .st{display:flex;align-items:center;gap:8px;color:var(--cyan);}
+.topbar .st::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
+.btn-out{background:var(--red-dim);color:var(--red2);border:1px solid rgba(232,25,44,0.35);border-radius:8px;padding:7px 15px;font:700 11.5px 'JetBrains Mono',monospace;cursor:pointer;transition:.2s;}
+.btn-out:hover{background:var(--red);color:#fff;}
 
-    [data-theme="orange"] {
-      --bg: #FFFFFF;
-      --surface: #FAFAFA;
-      --card: #FFFFFF;
-      --card-2: #F3F4F6;
-      --border: #111111;
-      --text: #111111;
-      --muted: #4B5563;
-      --secondary: #111111;
-      --secondary-soft: rgba(17, 17, 17, 0.08);
-      --accent: #FF6B00;
-      --accent-ink: #FFFFFF;
-      --accent-soft: rgba(255, 107, 0, 0.14);
-      --ok: #15803D;
-      --warn: #B45309;
-      --danger: #DC2626;
-      --code-bg: #111111;
-      --code-text: #FFFFFF;
-      --code-border: #FF6B00;
-      --hero-bg: #111111;
-      --hero-text: #FFFFFF;
-    }
+/* HEADER */
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:28px 30px;background:var(--bg2);border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:18px;margin-bottom:24px;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;top:0;right:0;width:300px;height:100%;background:radial-gradient(ellipse at top right,rgba(34,211,238,0.08) 0%,transparent 70%);pointer-events:none;}
+.hw-logo{width:54px;height:54px;background:linear-gradient(135deg,#0c2233,#13364f);border:1.5px solid var(--cyan);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--cyan);font-family:'JetBrains Mono',monospace;flex-shrink:0;box-shadow:0 0 22px rgba(34,211,238,0.2);}
+.header-text h1{font-size:clamp(1.25rem,3vw,1.85rem);font-weight:900;color:#fff;line-height:1.25;margin-bottom:5px;}
+.header-text p{font-size:13px;color:var(--muted);}
+.header-meta{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0;}
+.mtag{font-size:10.5px;font-family:'JetBrains Mono',monospace;padding:3px 10px;border-radius:6px;white-space:nowrap;}
+.mt-c{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.24);}
+.mt-r{background:var(--red-dim);color:var(--red2);border:1px solid rgba(232,25,44,0.25);}
+.mt-g{background:rgba(255,255,255,0.04);color:var(--muted);border:1px solid var(--border);}
 
-    [data-theme="beige"] {
-      --bg: #F5F1E8;
-      --surface: #FBF9F4;
-      --card: #FBF9F4;
-      --card-2: #EAE4D7;
-      --border: #1A3C34;
-      --text: #1A3C34;
-      --muted: #3B524B;
-      --secondary: #1A3C34;
-      --secondary-soft: rgba(26, 60, 52, 0.12);
-      --accent: #1A3C34;
-      --accent-ink: #F5F1E8;
-      --accent-soft: rgba(26, 60, 52, 0.14);
-      --ok: #1A3C34;
-      --warn: #92400E;
-      --danger: #991B1B;
-      --code-bg: #1A3C34;
-      --code-text: #F5F1E8;
-      --code-border: #1A3C34;
-      --hero-bg: #1A3C34;
-      --hero-text: #F5F1E8;
-    }
+.author{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:18px;margin-top:4px;border-top:1px dashed var(--border);position:relative;}
+.author .nm{font-size:18px;font-weight:900;color:#fff;font-family:'JetBrains Mono',monospace;direction:ltr;}
+.author .role{font-size:12px;color:var(--green);font-family:'JetBrains Mono',monospace;direction:ltr;display:block;margin-top:2px;}
+.author .links{display:flex;flex-wrap:wrap;gap:8px;margin-right:auto;}
+.author a{display:inline-flex;align-items:center;gap:7px;font:12px 'JetBrains Mono',monospace;color:var(--cmd);text-decoration:none;background:var(--bg3);border:1px solid var(--border);padding:7px 12px;border-radius:8px;direction:ltr;transition:.2s;}
+.author a:hover{border-color:var(--cyan);color:var(--cyan);}
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      padding: 12px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      padding-bottom: 86px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
+/* SEARCH & FILTER BAR */
+.ctrl-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;background:var(--bg2);padding:12px;border-radius:14px;border:1px solid var(--border);}
+.search-in{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border2);color:#fff;border-radius:10px;padding:10px 14px;font:13px 'JetBrains Mono',monospace;outline:none;direction:ltr;text-align:left;}
+.search-in:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,0.12);}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.fpill{background:var(--bg3);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.15s;}
+.fpill.active,.fpill:hover{background:rgba(34,211,238,0.14);color:var(--cyan);border-color:var(--cyan);}
 
-    .login-wrap {
-      min-height: 88vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 16px;
-    }
-    .login-head {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 16px;
-    }
-    .login-err {
-      color: #FFFFFF;
-      background: var(--danger);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 12px;
-      margin-bottom: 10px;
-      display: none;
-    }
+/* VIEWS BAR */
+.views-bar{display:flex;gap:0;margin-bottom:28px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.view-item{flex:1;padding:15px 10px;text-align:center;border-left:1px solid var(--border);}
+.view-item:last-child{border-left:none;}
+.view-prompt{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;margin-bottom:4px;direction:ltr;}
+.view-name{font-size:11.5px;color:var(--text);font-weight:700;}
+.view-cmd{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px;direction:ltr;}
+.v1 .view-prompt{color:var(--green);}
+.v2 .view-prompt{color:var(--blue);}
+.v3 .view-prompt{color:var(--yellow);}
+.v4 .view-prompt{color:var(--purple);}
 
-    .app-shell { display: none; }
-    .app-shell.unlocked { display: block; }
+/* SECTION */
+.sec-label{display:flex;align-items:center;gap:14px;margin:26px 0 14px;}
+.sec-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);}
+.sec-title{font-size:14px;font-weight:800;letter-spacing:.3px;}
+.sec-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.sec-line{flex:1;height:1px;background:var(--border);}
 
-    .hero-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--hero-bg);
-      color: var(--hero-text);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-    }
-    .hero-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .logo-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1.5px solid var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .author-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: inherit;
-      direction: ltr;
-      text-align: right;
-    }
-    .app-tag {
-      font-size: 11px;
-      color: var(--accent);
-      margin-top: 2px;
-      font-weight: 700;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+/* CMD BLOCK */
+.cmd-block{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px;overflow-x:auto;}
+.cmd-block-title{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg3);border-bottom:1px solid var(--border);}
+.cmd-block-title span{font-size:10.5px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.9px;color:var(--cyan);}
+.dot-row{display:flex;gap:5px;}
+.dot{width:9px;height:9px;border-radius:50%;}
+.d1{background:#ff5f57;}.d2{background:#febc2e;}.d3{background:#28c840;}
 
-    .theme-switcher {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 8px;
-    }
-    .theme-pill {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .theme-pill.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
+.cmd-table{width:100%;border-collapse:collapse;}
+.cmd-table tr{border-bottom:1px solid var(--border);}
+.cmd-table tr:last-child{border-bottom:none;}
+.cmd-table tr:hover{background:rgba(34,211,238,0.025);}
+.cmd-table td{padding:10px 15px;vertical-align:top;}
 
-    .badge {
-      font-size: 10px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--secondary-soft);
-      color: var(--text);
-      font-weight: 700;
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .badge.accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-    .badge.ok { background: rgba(26, 60, 52, 0.16); color: var(--ok); border-color: var(--ok); }
-    .badge.warn { background: rgba(180, 83, 9, 0.16); color: var(--warn); border-color: var(--warn); }
-    .badge.high { background: rgba(185, 28, 28, 0.16); color: var(--danger); border-color: var(--danger); }
+.cc{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cmd);font-weight:600;min-width:260px;direction:ltr;text-align:left;cursor:copy;transition:.15s;}
+.cc:active{background:rgba(0,201,122,0.12);}
+.alt-line{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,0.08);font-size:11px;color:var(--alt);font-weight:400;}
+.alt-tag{color:var(--yellow);font-weight:700;margin-right:4px;}
 
-    .quick-bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-    }
-    .q-link {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .q-del { color: var(--danger); cursor: pointer; font-weight: 800; }
+.dc{font-size:12.5px;color:var(--muted);}
+.dc strong{color:var(--text);font-weight:700;display:block;margin-bottom:2px;}
+.ti{display:inline-block;font-size:10px;background:rgba(34,211,238,0.09);color:var(--cyan);border:1px solid rgba(34,211,238,0.2);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-top:4px;direction:ltr;}
+.tp{display:inline-block;font-size:10px;background:rgba(0,201,122,0.08);color:var(--green);border:1px solid rgba(0,201,122,0.2);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-right:3px;}
+.tw{display:inline-block;font-size:10px;background:rgba(245,197,24,0.08);color:var(--yellow);border:1px solid rgba(245,197,24,0.2);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-right:3px;}
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-    .tab-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 4px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--secondary);
-      color: #FFFFFF;
-      border-color: var(--secondary);
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+.g2>*{min-width:0;}
+@media(max-width:900px){.g2{grid-template-columns:1fr;}}
 
-    .card {
-      background: var(--card);
-      border: 1.2px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .cmd-title { font-weight: 800; font-size: 14px; }
-    .cmd-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
-    pre {
-      margin: 0 0 8px;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--code-bg);
-      border: 1px solid var(--code-border);
-      color: var(--code-text);
-      font-size: 12px;
-      line-height: 1.55;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-      direction: ltr;
-      text-align: left;
-    }
-    .tpl-box {
-      direction: rtl;
-      text-align: right;
-      font-family: inherit;
-      font-size: 12.5px;
-    }
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .chip {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-    button.btn {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    button.btn-ghost {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.btn-del {
-      background: rgba(185, 28, 28, 0.12);
-      color: var(--danger);
-      border: 1px solid var(--danger);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    input, textarea, select {
-      width: 100%;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 13px;
-      margin-bottom: 8px;
-      outline: none;
-    }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .meta-line {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-    .counter-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      font-size: 12px;
-    }
-    .cnt-controls { display: inline-flex; align-items: center; gap: 5px; }
-    .cnt-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mono { direction: ltr; font-family: monospace; color: var(--accent); font-weight: 700; }
-    .ref-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      margin-bottom: 6px;
-      font-size: 12px;
-    }
-    .chk-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      margin-bottom: 6px;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .chk-item input[type="checkbox"] {
-      width: auto;
-      margin: 2px 0 0 0;
-      accent-color: var(--accent);
-    }
-    .toast {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 800;
-      font-size: 13px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 50;
-    }
-    .toast.show { opacity: 1; }
-  </style>
+/* SCENARIO */
+.scenario{background:var(--bg2);border:1px solid var(--border);border-right:3px solid var(--cyan);border-radius:14px;padding:16px;margin-bottom:16px;}
+.scenario-title{font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:8px;}
+.code-block{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--cmd);line-height:1.9;overflow-x:auto;direction:ltr;text-align:left;white-space:pre;}
+
+/* LOGIN TERMINAL */
+#login{position:fixed;inset:0;z-index:999;background:#02060a;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .7s ease,visibility .7s;overflow:hidden;font-family:'JetBrains Mono',monospace;direction:ltr;}
+#login.out{opacity:0;visibility:hidden;}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.28;}
+#login::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none;}
+.term{position:relative;z-index:2;width:100%;max-width:460px;background:rgba(3,10,14,.93);border:1px solid rgba(0,255,156,.35);border-radius:12px;box-shadow:0 0 50px rgba(0,255,156,.12),inset 0 0 30px rgba(0,255,156,.03);overflow:hidden;}
+.term-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#06141a;border-bottom:1px solid rgba(0,255,156,.2);font-size:11px;color:#3f8f72;}
+.term-bar b{margin-left:auto;font-weight:400;}
+.term-body{padding:22px 22px 24px;}
+.boot{font-size:11.5px;color:#3f8f72;line-height:1.8;margin-bottom:16px;min-height:72px;}
+.boot .ok{color:var(--t);}
+.term h2{color:var(--t);font-size:20px;letter-spacing:2px;margin-bottom:4px;text-shadow:0 0 12px rgba(0,255,156,.5);}
+.term .sub{color:#3f8f72;font-size:11px;margin-bottom:18px;}
+.fld{margin-bottom:14px;}
+.fld label{display:block;font-size:11px;color:var(--t2);margin-bottom:5px;}
+.fld .in{display:flex;align-items:center;gap:8px;background:#010609;border:1px solid rgba(0,255,156,.25);border-radius:7px;padding:0 12px;}
+.fld .in:focus-within{border-color:var(--t);box-shadow:0 0 0 3px rgba(0,255,156,.12);}
+.fld .in span{color:var(--t);font-size:13px;}
+.fld input{flex:1;background:none;border:0;outline:0;color:#d8fff0;font:14px 'JetBrains Mono',monospace;padding:12px 0;min-width:0;}
+.btn-login{width:100%;margin-top:6px;padding:13px;background:rgba(0,255,156,.1);color:var(--t);border:1px solid var(--t);border-radius:7px;font:700 13px 'JetBrains Mono',monospace;letter-spacing:2px;cursor:pointer;transition:.2s;}
+.btn-login:hover{background:var(--t);color:#02060a;box-shadow:0 0 22px rgba(0,255,156,.5);}
+#err{min-height:18px;margin-top:12px;font-size:11.5px;color:#ff4d5e;text-align:center;}
+.term.shake{animation:sh .35s;}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.warn{margin-top:14px;font-size:10px;color:#2f6f58;text-align:center;}
+.cur{display:inline-block;width:8px;height:14px;background:var(--t);vertical-align:middle;animation:bl 1s steps(2) infinite;}
+@keyframes bl{50%{opacity:0}}
+
+#app{opacity:0;transition:opacity .7s ease;}
+#app.show{opacity:1;}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#02110b;font:700 12px 'JetBrains Mono',monospace;padding:9px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:60;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+footer{text-align:center;padding-top:32px;margin-top:24px;border-top:1px solid var(--border);font-size:12px;color:var(--dim);}
+
+@media(max-width:900px){header{grid-template-columns:auto 1fr}.header-meta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:flex-start}}
+@media(max-width:700px){
+  .page{padding:18px 12px 72px}
+  header{padding:20px 14px;gap:14px}
+  .views-bar{flex-wrap:wrap}.view-item{flex:1 1 50%;border-bottom:1px solid var(--border)}
+  .cmd-table,.cmd-table tbody,.cmd-table tr,.cmd-table td{display:block;width:100%}
+  .cc{min-width:0;white-space:pre-wrap;word-break:break-word;padding:10px 12px 4px !important}
+  .dc{padding:0 12px 10px !important}
+  .author .links{margin-right:0}
+}
+@media print{#login,.btn-out,.topbar{display:none!important}#app{opacity:1!important}}
+</style>
 </head>
-<body data-theme="blend">
-  <!-- شاشة تسجيل الدخول -->
-  <div class="login-wrap" id="loginScreen">
-    <div class="login-card">
-      <div class="login-head">
-        <div class="logo-box" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#FF6B00" stroke-width="2"/>
-            <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#1A3C34" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="20.5" cy="12.5" r="2" fill="#FF6B00"/>
-          </svg>
-        </div>
-        <div>
-          <div class="author-name">Ammar-dev-x</div>
-          <div class="app-tag">Blow The Dust · تسجيل الدخول</div>
-        </div>
-      </div>
+<body>
+<div id="login">
+  <canvas id="rain"></canvas>
+  <form class="term" id="lf" autocomplete="off" action="javascript:void(0)" onsubmit="return false">
+    <div class="term-bar"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><b>root@ammar-dev-x:~# ssh netsec-vrp</b></div>
+    <div class="term-body">
+      <div class="boot" id="boot"></div>
+      <h2>&gt; AMMAR-DEV-X HUB<span class="cur"></span></h2>
+      <div class="sub">Networks · Servers · Security · Huawei VRP</div>
+      <div class="fld"><label for="u">USERNAME</label><div class="in"><span>$</span><input id="u" type="text" placeholder="admin" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+      <div class="fld"><label for="p">PASSWORD</label><div class="in"><span>#</span><input id="p" type="password" placeholder="••••••••" autocomplete="off"></div></div>
+      <button class="btn-login" type="submit">[ LOGIN ]</button>
+      <div id="err"></div>
+      <div id="jsw" style="margin-top:12px;font-size:11px;color:#ff4d5e;text-align:center">⚠ JavaScript failed to load — re-upload the full file</div>
+      <div class="warn">⚠ اضغط على أي أمر داخل المنصة لنسخه فوراً</div>
+    </div>
+  </form>
+</div>
 
-      <div class="login-err" id="loginErr">اسم المستخدم أو كلمة المرور غير صحيحة.</div>
-      <input id="loginUser" type="text" placeholder="Username" autocomplete="username" />
-      <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" />
-      <button class="btn" id="loginBtn" style="width:100%;">دخول</button>
+<div class="page" id="app" hidden>
+  <div class="topbar">
+    <span class="st">SESSION: AUTHENTICATED · Ammar-dev-x</span>
+    <button class="btn-out" id="logout" type="button">⏻ LOGOUT</button>
+  </div>
+
+  <header>
+    <div class="hw-logo">X-SEC</div>
+    <div class="header-text">
+      <h1>Ammar-dev-x — Networks, Servers, Security &amp; Huawei VRP</h1>
+      <p>دمج كامل لمرجع Huawei VRP مع أوامر الشبكات، السيرفرات، والأمن السيبراني وبدائل كل أمر</p>
+    </div>
+    <div class="header-meta">
+      <span class="mtag mt-c">NetSec &amp; Servers</span>
+      <span class="mtag mt-r">Huawei VRP</span>
+      <span class="mtag mt-g">Fallback Ready</span>
+    </div>
+    <div class="author">
+      <div><div class="nm">Ammar-dev-x</div><span class="role">Ammar Sobhy Fadel · Network, Servers, Security &amp; Mobile</span></div>
+      <div class="links">
+        <a href="mailto:ammarsobhy791@gmail.com">✉ ammarsobhy791@gmail.com</a>
+        <a href="https://github.com/ammarsobhy791" target="_blank" rel="noopener">⌥ GitHub: ammarsobhy791</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="ctrl-bar">
+    <input id="cmdSearch" class="search-in" type="text" placeholder="Search commands: ping, ip, ss, vlan, ospf, ufw, openssl, system-view..." />
+    <div class="filter-pills" id="catPills">
+      <button class="fpill active" data-cat="all">الكل</button>
+      <button class="fpill" data-cat="vrp">Huawei VRP</button>
+      <button class="fpill" data-cat="net">الشبكات</button>
+      <button class="fpill" data-cat="srv">السيرفرات</button>
+      <button class="fpill" data-cat="sec">السكيورتي</button>
     </div>
   </div>
 
-  <!-- التطبيق الرئيسي -->
-  <div class="app-shell" id="mainApp">
-    <div class="hero-banner">
-      <div class="hero-left">
-        <div class="logo-box" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.8 19.4 24.8 14 26.2C8.6 24.8 4.5 19.8 4.5 13.8V6.5L14 2.5Z" stroke="#FF6B00" stroke-width="2"/>
-            <path d="M7.5 14.5C10.5 11.5 13.5 17.5 20.5 12.5" stroke="#F5F1E8" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="20.5" cy="12.5" r="2" fill="#FF6B00"/>
-          </svg>
-        </div>
-        <div>
-          <div class="author-name">Ammar-dev-x</div>
-          <div class="app-tag">Blow The Dust · الشبكات والتطوير التعليمي</div>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <button class="btn-ghost" id="logoutBtn">خروج</button>
-      </div>
+  <div class="views-bar">
+    <div class="view-item v1"><div class="view-prompt">&lt;Huawei&gt;</div><div class="view-name">User View</div><div class="view-cmd">عرض فقط</div></div>
+    <div class="view-item v2"><div class="view-prompt">[Huawei]</div><div class="view-name">System View</div><div class="view-cmd">system-view</div></div>
+    <div class="view-item v3"><div class="view-prompt">[Huawei-GE0/0/0]</div><div class="view-name">Interface View</div><div class="view-cmd">interface GE0/0/0</div></div>
+    <div class="view-item v4"><div class="view-prompt">[Huawei-ospf-1]</div><div class="view-name">Protocol / Shell</div><div class="view-cmd">ospf 1 / vlan 10 / ssh</div></div>
+  </div>
+
+  <div id="mergedSections"></div>
+
+  <div class="sec-label">
+    <div class="sec-icon">⚡</div>
+    <div><div class="sec-title" style="color:var(--cyan)">سيناريوهات تطبيقية مدمجة (VRP + Servers + Security)</div><div class="sec-sub">إعدادات سريعة قابلة للنسخ</div></div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="g2">
+    <div class="scenario">
+      <div class="scenario-title">Huawei VRP — تهيئة Switch وحفظ الإعدادات</div>
+      <div class="code-block">system-view
+sysname SW-CORE-01
+vlan batch 10 20
+interface GigabitEthernet0/0/1
+ port link-type access
+ port default vlan 10
+quit
+return
+save</div>
     </div>
-
-    <div class="theme-switcher" id="themeSwitcher">
-      <button class="theme-pill active" data-th="blend">دمج 60-30-10</button>
-      <button class="theme-pill" data-th="violet">أسود + بنفسجي</button>
-      <button class="theme-pill" data-th="orange">أبيض + أسود + أورانج</button>
-      <button class="theme-pill" data-th="beige">بيج + أخضر غامق</button>
-    </div>
-
-    <div class="quick-bar" id="quickBar"></div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="netedu">شبكات/تعليم</button>
-      <button class="tab-btn" data-tab="secops">سكيورتي/DevOps</button>
-      <button class="tab-btn" data-tab="labs">المعامل</button>
-      <button class="tab-btn" data-tab="ready">جاهزية</button>
-      <button class="tab-btn" data-tab="tpl">بلاغات</button>
-      <button class="tab-btn" data-tab="dev">التطوير</button>
-      <button class="tab-btn" data-tab="inc">أعطال</button>
-      <button class="tab-btn" data-tab="cli">أدوات</button>
-    </div>
-
-    <!-- تبويب أوامر الشبكات وقطاع التطوير التعليمي -->
-    <div class="panel active" id="tab-netedu">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">أوامر الشبكات الأساسية والتشخيص</div>
-        <div class="cmd-desc">أوامر فورية لفحص الاتصال، العناوين، التوجيه، DNS، المنافذ، وMAC.</div>
-
-        <div class="item-top"><span class="badge accent">Connectivity & Route</span><button class="btn copy-raw" data-c="ping -n 4 8.8.8.8&#10;tracert 8.8.8.8">نسخ</button></div>
-        <pre>ping -n 4 8.8.8.8
-tracert 8.8.8.8</pre>
-
-        <div class="item-top"><span class="badge accent">IP & Interfaces</span><button class="btn copy-raw" data-c="ipconfig /all&#10;ip addr show && ip route show">نسخ</button></div>
-        <pre>ipconfig /all
-ip addr show && ip route show</pre>
-
-        <div class="item-top"><span class="badge accent">DNS & ARP</span><button class="btn copy-raw" data-c="nslookup google.com&#10;dig +short google.com&#10;arp -a">نسخ</button></div>
-        <pre>nslookup google.com
-dig +short google.com
-arp -a</pre>
-
-        <div class="item-top"><span class="badge accent">Sockets & MAC</span><button class="btn copy-raw" data-c="netstat -ano&#10;ss -tulpn&#10;getmac /v">نسخ</button></div>
-        <pre>netstat -ano
-ss -tulpn
-getmac /v</pre>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">أوامر وإجراءات قطاع التطوير التعليمي</div>
-        <div class="cmd-desc">فحص جاهزية المعامل والقاعات، التحقق من بوابات المنصات التعليمية، وتوثيق التحديثات الدورية.</div>
-
-        <div class="item-top"><span class="badge">Edu Labs · Gateway & DNS</span><button class="btn copy-raw" data-c="ping -n 3 192.168.1.1&#10;nslookup LMS-Portal-Domain">نسخ</button></div>
-        <pre>ping -n 3 192.168.1.1
-nslookup LMS-Portal-Domain</pre>
-
-        <div class="item-top"><span class="badge">Edu Ops · Endpoint & Updates</span><button class="btn copy-raw" data-c="systeminfo | findstr /B /C:&quot;OS Name&quot; /C:&quot;System Boot Time&quot;&#10;gpresult /r">نسخ</button></div>
-        <pre>systeminfo | findstr /B /C:"OS Name" /C:"System Boot Time"
-gpresult /r</pre>
-      </div>
-    </div>
-
-    <!-- تبويب السكيورتي و DevOps -->
-    <div class="panel" id="tab-secops">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">أوامر فحص DevOps و Security</div>
-        <div class="item-top"><span class="badge accent">DevOps · System & Disk</span><button class="btn copy-raw" data-c="df -h && free -m && uptime">نسخ</button></div>
-        <pre>df -h && free -m && uptime</pre>
-
-        <div class="item-top"><span class="badge accent">DevOps · Services & Containers</span><button class="btn copy-raw" data-c="systemctl --failed&#10;docker ps -a">نسخ</button></div>
-        <pre>systemctl --failed
-docker ps -a</pre>
-
-        <div class="item-top"><span class="badge accent">Security · Ports & TLS</span><button class="btn copy-raw" data-c="ss -tulpn&#10;openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates">نسخ</button></div>
-        <pre>ss -tulpn
-openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates</pre>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">مولد تصعيد سكيورتي / DevOps</div>
-        <input id="sdSvc" type="text" placeholder="الخدمة أو السيرفر أو المعمل" />
-        <div class="grid-2">
-          <select id="sdSev">
-            <option value="SEV1 - Critical">SEV1 - Critical</option>
-            <option value="SEV2 - High">SEV2 - High</option>
-            <option value="SEV3 - Medium">SEV3 - Medium</option>
-          </select>
-          <select id="sdKind">
-            <option value="sec">حادث أمني / اشتباه اختراق</option>
-            <option value="ops">عطل خدمة / نشر / إتاحة DevOps</option>
-          </select>
-        </div>
-        <input id="sdAct" type="text" placeholder="الإجراء الفوري أو الفحص الأولي" />
-        <div class="grid-3">
-          <button class="btn" id="genSdBtn">توليد</button>
-          <button class="btn-ghost" id="copySdBtn">نسخ</button>
-          <button class="btn-ghost" id="shareSdBtn">مشاركة</button>
-        </div>
-        <div style="margin-top:10px;"><pre class="tpl-box" id="sdOut"></pre></div>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">مولد Secret / كلمة مرور عشوائية (محلي)</div>
-        <div class="grid-2">
-          <input id="secLen" type="number" min="8" max="64" value="20" placeholder="الطول (8-64)" />
-          <button class="btn" id="genSecretBtn">توليد Secret</button>
-        </div>
-        <div class="ref-row">
-          <span class="mono" id="secretVal" style="word-break:break-all;">--</span>
-          <button class="btn-ghost" id="copySecretBtn">نسخ</button>
-        </div>
-        <div class="ref-row"><span>تقييم القوة</span><span class="mono" id="secretStr">--</span></div>
-      </div>
-    </div>
-
-    <!-- المعامل -->
-    <div class="panel" id="tab-labs">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">إضافة معمل / قاعة / موقع</div>
-        <input id="labName" type="text" placeholder="اسم المعمل أو القاعة أو المبنى" />
-        <div class="grid-2">
-          <input id="labDev" type="text" placeholder="Switch / AP / Rack" />
-          <input id="labVlan" type="text" placeholder="VLAN / Subnet" />
-        </div>
-        <div class="grid-2">
-          <input id="labTotal" type="number" min="0" value="20" placeholder="إجمالي الأجهزة" />
-          <input id="labDown" type="number" min="0" value="0" placeholder="أجهزة فيها عطل" />
-        </div>
-        <input id="labNote" type="text" placeholder="ملاحظات تشغيلية..." />
-        <button class="btn" id="saveLabBtn">حفظ المعمل</button>
-      </div>
-      <input id="labSearch" type="text" placeholder="ابحث في المعامل..." />
-      <div id="labList"></div>
-    </div>
-
-    <!-- جاهزية -->
-    <div class="panel" id="tab-ready">
-      <div class="card">
-        <div class="item-top">
-          <div>
-            <div class="cmd-title">جاهزية المعامل والقاعات قبل التشغيل والاختبارات</div>
-            <div class="cmd-desc" id="readyPctText">نسبة الجاهزية: 0%</div>
-          </div>
-          <button class="btn-ghost" id="resetReadyBtn">إعادة ضبط</button>
-        </div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>سلامة الشبكة والـ Gateway و DNS والوصول للمنصات التعليمية.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>عمل منافذ الشبكة والـ Switch والـ Wi-Fi وتوزيع الـ IP تلقائياً.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>جاهزية الطابعات الشبكية وأجهزة العرض والبرمجيات التعليمية.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>صحة حسابات الدخول والصلاحيات للطلاب والمدربين.</span></div>
-        <div class="chk-item"><input type="checkbox" class="ready-chk" /><span>خلو الأجهزة من الأعطال أو التنبيهات قبل بدء الحصة أو التقييم.</span></div>
-      </div>
-    </div>
-
-    <!-- بلاغات -->
-    <div class="panel" id="tab-tpl">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">قوالب بلاغات وتطوير القطاع التعليمي</div>
-        <input id="eduLoc" type="text" placeholder="المعمل / القاعة / المبنى" />
-        <input id="eduImpact" type="text" placeholder="الأثر أو الحالة" />
-        <input id="eduAction" type="text" placeholder="الإجراء أو التطوير المنفذ" />
-        <select id="eduType">
-          <option value="lab_inc">بلاغ عطل في معمل أو قاعة أثناء التشغيل</option>
-          <option value="prep_req">طلب تجهيز شبكة أو منفذ أو اتصال</option>
-          <option value="dev_prog">تقرير متابعة تطوير أو صيانة دورية</option>
-        </select>
-        <div class="grid-3">
-          <button class="btn" id="genEduBtn">توليد النص</button>
-          <button class="btn-ghost" id="copyEduBtn">نسخ</button>
-          <button class="btn-ghost" id="shareEduBtn">مشاركة</button>
-        </div>
-        <div style="margin-top:10px;"><pre class="tpl-box" id="eduOutput"></pre></div>
-      </div>
-    </div>
-
-    <!-- التطوير -->
-    <div class="panel" id="tab-dev">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">إضافة مهمة تطوير أو تجهيز أو ترقية</div>
-        <input id="devTitle" type="text" placeholder="اسم المهمة" />
-        <div class="grid-2">
-          <select id="devStatus">
-            <option value="doing">قيد التنفيذ</option>
-            <option value="hold">معلق على طرف آخر</option>
-            <option value="done">مكتمل</option>
-          </select>
-          <input id="devOwner" type="text" placeholder="المعمل أو المسؤول" />
-        </div>
-        <textarea id="devDesc" rows="2" placeholder="تفاصيل التنفيذ..."></textarea>
-        <div class="grid-2">
-          <button class="btn" id="saveDevBtn">إضافة للسجل</button>
-          <button class="btn-del" id="clearDevBtn">مسح الكل</button>
-        </div>
-      </div>
-      <div class="filters" id="devFilters">
-        <button class="chip active" data-df="all">الكل</button>
-        <button class="chip" data-df="doing">قيد التنفيذ</button>
-        <button class="chip" data-df="hold">معلق</button>
-        <button class="chip" data-df="done">مكتمل</button>
-      </div>
-      <div id="devList"></div>
-    </div>
-
-    <!-- أعطال -->
-    <div class="panel" id="tab-inc">
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">تسجيل عطل سريع</div>
-        <input id="incTitle" type="text" placeholder="العطل / المعمل / IP..." />
-        <select id="incPrio">
-          <option value="high">عالية (High)</option>
-          <option value="med" selected>متوسطة (Medium)</option>
-          <option value="low">منخفضة (Low)</option>
-        </select>
-        <textarea id="incNote" rows="2" placeholder="تفاصيل الفحص والحالة..."></textarea>
-        <div class="grid-2">
-          <button class="btn" id="saveIncBtn">حفظ العطل</button>
-          <button class="btn-del" id="clearIncBtn">مسح الكل</button>
-        </div>
-      </div>
-      <div class="filters" id="incFilters">
-        <button class="chip active" data-if="all">الكل</button>
-        <button class="chip" data-if="high">عالية (High)</button>
-        <button class="chip" data-if="med">متوسطة (Med)</button>
-        <button class="chip" data-if="low">منخفضة (Low)</button>
-      </div>
-      <div id="incList"></div>
-    </div>
-
-    <!-- أدوات -->
-    <div class="panel" id="tab-cli">
-      <div class="card">
-        <div class="item-top">
-          <div class="cmd-title">فحص مباشر للشبكة والمتصفح</div>
-          <button class="btn-ghost" id="probeBtn">إعادة قياس</button>
-        </div>
-        <div class="ref-row"><span>حالة الاتصال</span><span class="mono" id="probeNet">--</span></div>
-        <div class="ref-row"><span>زمن الاستجابة</span><span class="mono" id="probeLat">--</span></div>
-        <div class="ref-row"><span>أبعاد الشاشة</span><span class="mono" id="probeScr">--</span></div>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">حاسبة Subnet السريعة</div>
-        <div class="grid-2">
-          <input id="cIp" type="text" value="192.168.10.1" />
-          <input id="cMask" type="number" min="1" max="32" value="24" />
-        </div>
-        <button class="btn" id="cBtn">احسب</button>
-        <div id="cOut" style="margin-top:10px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:8px;">إضافة اختصار رابط سريع</div>
-        <div class="grid-2">
-          <input id="qTitle" type="text" placeholder="اسم الرابط" />
-          <input id="qUrl" type="text" placeholder="https://..." />
-        </div>
-        <button class="btn-ghost" id="saveQuickBtn">إضافة للشريط العلوي</button>
-      </div>
-
-      <div class="card">
-        <div class="cmd-title" style="margin-bottom:6px;">تقرير شامل للنسخ والمشاركة</div>
-        <div class="grid-3">
-          <button class="btn" id="genFullRepBtn">توليد</button>
-          <button class="btn-ghost" id="copyFullRepBtn">نسخ</button>
-          <button class="btn-ghost" id="shareFullRepBtn">مشاركة</button>
-        </div>
-        <div style="margin-top:10px;"><pre class="tpl-box" id="fullRepOut">اضغط "توليد" لتجميع المعامل والتطوير والأعطال.</pre></div>
-      </div>
+    <div class="scenario">
+      <div class="scenario-title">Server &amp; Security — فحص المنافذ والخدمات والسجلات والبدائل</div>
+      <div class="code-block">ss -tulpn || netstat -tulnp
+systemctl --failed || service --status-all
+journalctl -n 50 --no-pager || tail -n 50 /var/log/syslog
+ufw status verbose || iptables -L -n -v</div>
     </div>
   </div>
 
-  <div class="toast" id="toast">تم النسخ</div>
+  <footer>Ammar-dev-x · Full Merged Networks, Servers, Security &amp; Huawei VRP Hub</footer>
+</div>
 
-  <script>
-    // تسجيل الدخول
-    const AUTH_KEY = "btd_auth_session_v1";
-    const loginScreen = document.getElementById("loginScreen");
-    const mainApp = document.getElementById("mainApp");
-    const loginUser = document.getElementById("loginUser");
-    const loginPass = document.getElementById("loginPass");
-    const loginErr = document.getElementById("loginErr");
+<div class="toast" id="toast">COPIED</div>
 
-    function unlockApp() {
-      sessionStorage.setItem(AUTH_KEY, "1");
-      loginScreen.style.display = "none";
-      mainApp.classList.add("unlocked");
-      loginErr.style.display = "none";
-    }
+<script>
+document.getElementById("jsw").style.display = "none";
 
-    function attemptLogin() {
-      if (loginUser.value.trim() === "admin" && loginPass.value === "error404") unlockApp();
-      else loginErr.style.display = "block";
-    }
+const AUTH_KEY = "ammar_dev_x_merged_auth_v1";
+const loginEl = document.getElementById("login");
+const appEl = document.getElementById("app");
+const uIn = document.getElementById("u");
+const pIn = document.getElementById("p");
+const errEl = document.getElementById("err");
+const termCard = document.querySelector(".term");
 
-    document.getElementById("loginBtn").addEventListener("click", attemptLogin);
-    [loginUser, loginPass].forEach((el) => el.addEventListener("keydown", (e) => { if (e.key === "Enter") attemptLogin(); }));
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem(AUTH_KEY);
-      mainApp.classList.remove("unlocked");
-      loginScreen.style.display = "flex";
-      loginPass.value = "";
-    });
-    if (sessionStorage.getItem(AUTH_KEY) === "1") unlockApp();
+const bootSeq = [
+  "[OK] Booting Ammar-dev-x Merged Console...",
+  "[OK] Mounting VRP & NetSec Command Tables...",
+  "[READY] Authenticate to continue."
+];
+let bStep = 0;
+const bootBox = document.getElementById("boot");
+function runBoot() {
+  if (bStep < bootSeq.length) {
+    const line = document.createElement("div");
+    line.innerHTML = bootSeq[bStep].replace("[OK]", '<span class="ok">[OK]</span>').replace("[READY]", '<span class="ok">[READY]</span>');
+    bootBox.appendChild(line);
+    bStep++;
+    setTimeout(runBoot, 200);
+  }
+}
+runBoot();
 
-    // مبدل الثيمات (60-30-10 + الباليتات الثلاث)
-    const THEME_KEY = "btd_theme_v1";
-    function applyTheme(th) {
-      document.body.setAttribute("data-theme", th);
-      localStorage.setItem(THEME_KEY, th);
-      document.querySelectorAll(".theme-pill").forEach((p) => p.classList.toggle("active", p.dataset.th === th));
-    }
-    document.querySelectorAll(".theme-pill").forEach((p) => p.addEventListener("click", () => applyTheme(p.dataset.th)));
-    applyTheme(localStorage.getItem(THEME_KEY) || "blend");
+function unlockConsole() {
+  sessionStorage.setItem(AUTH_KEY, "1");
+  loginEl.classList.add("out");
+  appEl.hidden = false;
+  requestAnimationFrame(() => appEl.classList.add("show"));
+  setTimeout(() => { loginEl.style.display = "none"; }, 650);
+}
 
-    const toast = document.getElementById("toast");
-    function showToast(msg = "تم النسخ") {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1500);
-    }
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("تم النسخ")).catch(() => fallbackCopy(text));
-      } else fallbackCopy(text);
-    }
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("تم النسخ");
-    }
-    function shareText(text) {
-      if (navigator.share) navigator.share({ text }).catch(() => {});
-      else copyText(text);
-    }
+document.getElementById("lf").addEventListener("submit", () => {
+  if (uIn.value.trim() === "admin" && pIn.value === "error404") {
+    errEl.textContent = "";
+    unlockConsole();
+  } else {
+    errEl.textContent = "ACCESS DENIED: Invalid credentials";
+    termCard.classList.remove("shake");
+    void termCard.offsetWidth;
+    termCard.classList.add("shake");
+  }
+});
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
-    });
+document.getElementById("logout").addEventListener("click", () => {
+  sessionStorage.removeItem(AUTH_KEY);
+  location.reload();
+});
 
-    document.querySelectorAll(".copy-raw").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.c)));
+if (sessionStorage.getItem(AUTH_KEY) === "1") unlockConsole();
 
-    const sdOut = document.getElementById("sdOut");
-    function genSd() {
-      const svc = document.getElementById("sdSvc").value.trim() || "غير محدد";
-      const sev = document.getElementById("sdSev").value;
-      const act = document.getElementById("sdAct").value.trim() || "فحص السجلات والحالة الفورية";
-      const kind = document.getElementById("sdKind").value;
-      sdOut.textContent = kind === "sec"
-        ? `تصعيد حادث أمني [${sev}]\nالنظام/الموقع: ${svc}\nالإجراء الفوري: ${act}\nالمطلوب: مراجعة السجلات والاتصالات وتأكيد الاحتواء.`
-        : `تصعيد تشغيلي DevOps [${sev}]\nالخدمة/البيئة: ${svc}\nالفحص المنفذ: ${act}\nالمطلوب: متابعة الخدمة/النشر وتأكيد الاستقرار.`;
-    }
-    document.getElementById("genSdBtn").addEventListener("click", genSd);
-    document.getElementById("copySdBtn").addEventListener("click", () => copyText(sdOut.textContent));
-    document.getElementById("shareSdBtn").addEventListener("click", () => shareText(sdOut.textContent));
-    genSd();
+// Matrix Rain
+const rainCanvas = document.getElementById("rain");
+const rCtx = rainCanvas.getContext("2d");
+let rainDrops = [];
+function resizeRain() {
+  rainCanvas.width = window.innerWidth;
+  rainCanvas.height = window.innerHeight;
+  rainDrops = Array(Math.floor(rainCanvas.width / 16)).fill(1);
+}
+resizeRain();
+window.addEventListener("resize", resizeRain);
+const glyphs = "01VRPSEC#$/+-*<>[]{}";
+setInterval(() => {
+  rCtx.fillStyle = "rgba(2, 6, 10, 0.08)";
+  rCtx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
+  rCtx.fillStyle = "#00ff9c";
+  rCtx.font = "13px 'JetBrains Mono', monospace";
+  for (let i = 0; i < rainDrops.length; i++) {
+    const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+    rCtx.fillText(ch, i * 16, rainDrops[i] * 16);
+    if (rainDrops[i] * 16 > rainCanvas.height && Math.random() > 0.975) rainDrops[i] = 0;
+    rainDrops[i]++;
+  }
+}, 45);
 
-    const secretVal = document.getElementById("secretVal");
-    const secretStr = document.getElementById("secretStr");
-    function genSecret() {
-      const len = Math.max(8, Math.min(64, Number(document.getElementById("secLen").value) || 20));
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=";
-      const arr = new Uint32Array(len);
-      crypto.getRandomValues(arr);
-      let out = "";
-      for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
-      secretVal.textContent = out;
-      secretStr.textContent = len >= 16 ? "STRONG" : "MEDIUM";
-    }
-    document.getElementById("genSecretBtn").addEventListener("click", genSecret);
-    document.getElementById("copySecretBtn").addEventListener("click", () => { if (secretVal.textContent !== "--") copyText(secretVal.textContent); });
-    genSecret();
+// Copy & Toast
+const toastBox = document.getElementById("toast");
+function notifyCopy(msg) {
+  toastBox.textContent = "COPIED: " + msg;
+  toastBox.classList.add("on");
+  setTimeout(() => toastBox.classList.remove("on"), 1500);
+}
+function copyCommand(str) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(str).then(() => notifyCopy(str.split("\n")[0])).catch(() => fallbackCopyStr(str));
+  } else fallbackCopyStr(str);
+}
+function fallbackCopyStr(str) {
+  const ta = document.createElement("textarea");
+  ta.value = str;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  notifyCopy(str.split("\n")[0]);
+}
 
-    const QUICK_KEY = "btd_ops_quick_v3";
-    const quickBar = document.getElementById("quickBar");
-    function getQuick() { try { return JSON.parse(localStorage.getItem(QUICK_KEY) || "[]"); } catch { return []; } }
-    function setQuick(v) { localStorage.setItem(QUICK_KEY, JSON.stringify(v)); renderQuick(); }
-    function renderQuick() {
-      const list = getQuick();
-      quickBar.innerHTML = "";
-      list.forEach((item, idx) => {
-        const wrap = document.createElement("span");
-        wrap.className = "q-link";
-        wrap.innerHTML = `<a href="${item.url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${item.title}</a><span class="q-del" title="حذف">×</span>`;
-        wrap.querySelector(".q-del").addEventListener("click", () => setQuick(list.filter((_, i) => i !== idx)));
-        quickBar.appendChild(wrap);
-      });
-    }
-    document.getElementById("saveQuickBtn").addEventListener("click", () => {
-      const title = document.getElementById("qTitle").value.trim();
-      let url = document.getElementById("qUrl").value.trim();
-      if (!title || !url) return;
-      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
-      setQuick([...getQuick(), { title, url }]);
-      document.getElementById("qTitle").value = "";
-      document.getElementById("qUrl").value = "";
-      showToast("تمت إضافة الرابط");
-    });
-    renderQuick();
-
-    const LAB_KEY = "btd_ops_labs_v3";
-    const labList = document.getElementById("labList");
-    const labSearch = document.getElementById("labSearch");
-    function getLabs() { try { return JSON.parse(localStorage.getItem(LAB_KEY) || "[]"); } catch { return []; } }
-    function setLabs(v) { localStorage.setItem(LAB_KEY, JSON.stringify(v)); renderLabs(); }
-    function renderLabs() {
-      const q = labSearch.value.trim().toLowerCase();
-      const all = getLabs();
-      const list = all.filter((x) => !q || `${x.name} ${x.dev} ${x.vlan} ${x.note}`.toLowerCase().includes(q));
-      labList.innerHTML = "";
-      list.forEach((x) => {
-        const realIdx = all.indexOf(x);
-        const total = Math.max(0, Number(x.total || 0));
-        const down = Math.min(total, Math.max(0, Number(x.down || 0)));
-        const healthy = Math.max(0, total - down);
-        const card = document.createElement("div");
-        card.className = "card";
-        const txt = `${x.name} | ${x.dev} | ${x.vlan} | سليم: ${healthy}/${total} (أعطال: ${down})${x.note ? " | " + x.note : ""}`;
-        card.innerHTML = `
-          <div class="item-top">
-            <strong>${x.name}</strong>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-ghost c-btn">نسخ</button>
-              <button class="btn-del d-btn">حذف</button>
-            </div>
-          </div>
-          <div class="meta-line">الجهاز: <span class="mono">${x.dev || "-"}</span> · الشبكة: <span class="mono">${x.vlan || "-"}</span></div>
-          ${x.note ? `<div class="cmd-desc" style="margin:6px 0 0;">${x.note}</div>` : ""}
-          <div class="counter-bar">
-            <span>سليم: <strong>${healthy}</strong> / إجمالي: <strong>${total}</strong> · أعطال: <strong>${down}</strong></span>
-            <span class="cnt-controls">
-              <button class="cnt-btn minus-down">- عطل</button>
-              <button class="cnt-btn plus-down">+ عطل</button>
-            </span>
-          </div>
-        `;
-        card.querySelector(".c-btn").addEventListener("click", () => copyText(txt));
-        card.querySelector(".d-btn").addEventListener("click", () => setLabs(all.filter((_, i) => i !== realIdx)));
-        card.querySelector(".minus-down").addEventListener("click", () => {
-          const copy = [...all];
-          copy[realIdx] = { ...x, down: Math.max(0, down - 1) };
-          setLabs(copy);
-        });
-        card.querySelector(".plus-down").addEventListener("click", () => {
-          const copy = [...all];
-          copy[realIdx] = { ...x, down: Math.min(total || 999, down + 1) };
-          setLabs(copy);
-        });
-        labList.appendChild(card);
-      });
-    }
-    document.getElementById("saveLabBtn").addEventListener("click", () => {
-      const name = document.getElementById("labName").value.trim();
-      if (!name) return;
-      setLabs([{
-        name,
-        dev: document.getElementById("labDev").value.trim(),
-        vlan: document.getElementById("labVlan").value.trim(),
-        total: Number(document.getElementById("labTotal").value || 0),
-        down: Number(document.getElementById("labDown").value || 0),
-        note: document.getElementById("labNote").value.trim()
-      }, ...getLabs()]);
-      ["labName", "labDev", "labVlan", "labNote"].forEach((id) => (document.getElementById(id).value = ""));
-    });
-    labSearch.addEventListener("input", renderLabs);
-    renderLabs();
-
-    const readyChks = document.querySelectorAll(".ready-chk");
-    const readyPctText = document.getElementById("readyPctText");
-    function updateReady() {
-      const checked = [...readyChks].filter((c) => c.checked).length;
-      const pct = Math.round((checked / readyChks.length) * 100);
-      readyPctText.textContent = `نسبة الجاهزية: ${pct}% (${checked}/${readyChks.length})`;
-    }
-    readyChks.forEach((c) => c.addEventListener("change", updateReady));
-    document.getElementById("resetReadyBtn").addEventListener("click", () => {
-      readyChks.forEach((c) => (c.checked = false));
-      updateReady();
-      showToast("تمت إعادة الضبط");
-    });
-    updateReady();
-
-    const eduOutput = document.getElementById("eduOutput");
-    function genEdu() {
-      const loc = document.getElementById("eduLoc").value.trim() || "غير محدد";
-      const imp = document.getElementById("eduImpact").value.trim() || "غير محدد";
-      const act = document.getElementById("eduAction").value.trim() || "جاري الفحص والمتابعة";
-      const t = document.getElementById("eduType").value;
-      if (t === "lab_inc") eduOutput.textContent = `بلاغ عطل تشغيل تعليمي\nالمعمل/القاعة: ${loc}\nالأثر والحالة: ${imp}\nالإجراء الحالي: ${act}`;
-      else if (t === "prep_req") eduOutput.textContent = `طلب تجهيز شبكي وتعليمي\nالمعمل/القاعة: ${loc}\nالمتطلبات/الاستخدام: ${imp}\nالتفاصيل: ${act}`;
-      else eduOutput.textContent = `تقرير متابعة تطوير وصيانة تعليمية\nالنطاق/المعمل: ${loc}\nالحالة/الأثر: ${imp}\nما تم إنجازه: ${act}`;
-    }
-    document.getElementById("genEduBtn").addEventListener("click", genEdu);
-    document.getElementById("copyEduBtn").addEventListener("click", () => copyText(eduOutput.textContent));
-    document.getElementById("shareEduBtn").addEventListener("click", () => shareText(eduOutput.textContent));
-    genEdu();
-
-    const DEV_KEY = "btd_ops_dev_v3";
-    const devList = document.getElementById("devList");
-    let devFilter = "all";
-    function getDevs() { try { return JSON.parse(localStorage.getItem(DEV_KEY) || "[]"); } catch { return []; } }
-    function setDevs(v) { localStorage.setItem(DEV_KEY, JSON.stringify(v)); renderDevs(); }
-    const stMap = { doing: ["قيد التنفيذ", "warn"], hold: ["معلق", "high"], done: ["مكتمل", "ok"] };
-    function renderDevs() {
-      const all = getDevs();
-      const list = all.filter((d) => devFilter === "all" || d.status === devFilter);
-      devList.innerHTML = "";
-      list.forEach((d) => {
-        const realIdx = all.indexOf(d);
-        const [lbl, cls] = stMap[d.status] || ["قيد التنفيذ", "warn"];
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="item-top">
-            <span class="badge ${cls}">${lbl}</span>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-ghost next-st">تبديل الحالة</button>
-              <button class="btn-del del-d">حذف</button>
-            </div>
-          </div>
-          <div class="cmd-title">${d.title}</div>
-          ${d.owner ? `<div class="meta-line">المعمل/المسؤول: ${d.owner}</div>` : ""}
-          ${d.desc ? `<div class="cmd-desc" style="margin:6px 0 0;">${d.desc}</div>` : ""}
-        `;
-        const order = ["doing", "hold", "done"];
-        card.querySelector(".next-st").addEventListener("click", () => {
-          const next = order[(order.indexOf(d.status) + 1) % order.length];
-          const copy = [...all];
-          copy[realIdx] = { ...d, status: next };
-          setDevs(copy);
-        });
-        card.querySelector(".del-d").addEventListener("click", () => setDevs(all.filter((_, i) => i !== realIdx)));
-        devList.appendChild(card);
-      });
-    }
-    document.querySelectorAll("#devFilters .chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#devFilters .chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        devFilter = chip.dataset.df;
-        renderDevs();
-      });
-    });
-    document.getElementById("saveDevBtn").addEventListener("click", () => {
-      const title = document.getElementById("devTitle").value.trim();
-      if (!title) return;
-      setDevs([{
-        title,
-        status: document.getElementById("devStatus").value,
-        owner: document.getElementById("devOwner").value.trim(),
-        desc: document.getElementById("devDesc").value.trim()
-      }, ...getDevs()]);
-      ["devTitle", "devOwner", "devDesc"].forEach((id) => (document.getElementById(id).value = ""));
-    });
-    document.getElementById("clearDevBtn").addEventListener("click", () => {
-      if (confirm("هل تريد مسح جميع مهام التطوير المسجلة؟")) { setDevs([]); showToast("تم المسح"); }
-    });
-    renderDevs();
-
-    const INC_KEY = "btd_ops_inc_v3";
-    const incList = document.getElementById("incList");
-    let incFilter = "all";
-    function getIncs() { try { return JSON.parse(localStorage.getItem(INC_KEY) || "[]"); } catch { return []; } }
-    function setIncs(v) { localStorage.setItem(INC_KEY, JSON.stringify(v)); renderIncs(); }
-    function renderIncs() {
-      const all = getIncs();
-      const list = all.filter((item) => incFilter === "all" || item.prio === incFilter);
-      incList.innerHTML = "";
-      list.forEach((item) => {
-        const realIdx = all.indexOf(item);
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="item-top">
-            <span class="badge ${item.prio === "high" ? "high" : item.prio === "med" ? "warn" : "ok"}">${item.prio.toUpperCase()}</span>
-            <button class="btn-del">حذف</button>
-          </div>
-          <div class="cmd-title">${item.title}</div>
-          <div class="cmd-desc" style="margin:4px 0 0;white-space:pre-wrap;">${item.note}</div>
-        `;
-        card.querySelector(".btn-del").addEventListener("click", () => setIncs(all.filter((_, i) => i !== realIdx)));
-        incList.appendChild(card);
-      });
-    }
-    document.querySelectorAll("#incFilters .chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#incFilters .chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        incFilter = chip.dataset.if;
-        renderIncs();
-      });
-    });
-    document.getElementById("saveIncBtn").addEventListener("click", () => {
-      const title = document.getElementById("incTitle").value.trim();
-      const note = document.getElementById("incNote").value.trim();
-      if (!title && !note) return;
-      setIncs([{ title: title || "عطل", prio: document.getElementById("incPrio").value, note }, ...getIncs()]);
-      document.getElementById("incTitle").value = "";
-      document.getElementById("incNote").value = "";
-    });
-    document.getElementById("clearIncBtn").addEventListener("click", () => {
-      if (confirm("هل تريد مسح سجل الأعطال بالكامل؟")) { setIncs([]); showToast("تم المسح"); }
-    });
-    renderIncs();
-
-    function runProbe() {
-      document.getElementById("probeNet").textContent = navigator.onLine ? "ONLINE" : "OFFLINE";
-      document.getElementById("probeScr").textContent = `${window.innerWidth}x${window.innerHeight}`;
-      const start = performance.now();
-      fetch(location.href, { cache: "no-store" })
-        .then(() => { document.getElementById("probeLat").textContent = Math.round(performance.now() - start) + " ms"; })
-        .catch(() => { document.getElementById("probeLat").textContent = "LOCAL"; });
-    }
-    document.getElementById("probeBtn").addEventListener("click", runProbe);
-    runProbe();
-
-    function calcC() {
-      const parts = document.getElementById("cIp").value.trim().split(".");
-      const p = Number(document.getElementById("cMask").value);
-      if (parts.length !== 4 || isNaN(p) || p < 1 || p > 32) {
-        document.getElementById("cOut").innerHTML = `<div class="ref-row">تحقق من IP و Prefix</div>`;
-        return;
+const SECTIONS = [
+  {
+    cat: "vrp", icon: "🐉", title: "Huawei VRP — الأوامر الأساسية والتشخيص مع بدائلها", sub: "من كود VRP Hub مدمج مع البدائل المختصرة وصيغ العرض",
+    blocks: [
+      {
+        title: "VRP NAVIGATION, SAVE & SYSTEM",
+        rows: [
+          { cmd: "system-view", alt: "sys  |  quit (مستوى أعلى)  |  return (العودة لـ User View)", title: "الدخول إلى System View والخروج", desc: "الانتقال من User View إلى وضع الإعدادات.", badge: "VRP Core" },
+          { cmd: "sysname SW-CORE-01", alt: "undo sysname  |  display current-configuration | include sysname", title: "تعيين اسم الجهاز", desc: "تسمية الراوتر أو السويتش بوضوح.", badge: "VRP System" },
+          { cmd: "save", alt: "save force  |  display saved-configuration", title: "حفظ الإعدادات الدائمة", desc: "حفظ التعديلات في الذاكرة قبل إعادة التشغيل.", badge: "⭐ Save" },
+          { cmd: "undo [command]", alt: "reset saved-configuration (تحذير: مسح المحفوظ)  |  reboot", title: "إلغاء أمر أو إعادة ضبط/تشغيل", desc: "استخدام undo لإلغاء أي إعداد (مقابل no في Cisco).", badge: "VRP Control" }
+        ]
+      },
+      {
+        title: "VRP DISPLAY, INTERFACES & VLANs",
+        rows: [
+          { cmd: "display version", alt: "dis ver  |  display device", title: "إصدار VRP والعتاد", desc: "عرض نسخة النظام ومكونات الجهاز.", badge: "VRP Info" },
+          { cmd: "display current-configuration", alt: "dis cur  |  dis cur | include vlan  |  dis cur | section ospf", title: "عرض الإعدادات الحالية أو فلترتها", desc: "مراجعة الـ Running Config أو جزء محدد.", badge: "VRP Config" },
+          { cmd: "display ip interface brief", alt: "dis ip int b  |  dis interface brief", title: "حالة المنافذ وعناوين IP", desc: "فحص حالة الواجهات UP/DOWN بسرعة.", badge: "VRP Interfaces" },
+          { cmd: "display vlan brief", alt: "dis vlan  |  display stp brief  |  display logbuffer", title: "فحص VLANs و STP وسجل الأحداث", desc: "متابعة المنافذ وحلقات الشبكة والسجلات.", badge: "VRP L2/Logs" }
+        ]
       }
-      const ipInt = parts.reduce((acc, n) => ((acc << 8) + Number(n)) >>> 0, 0);
-      const maskInt = ((0xffffffff << (32 - p)) >>> 0);
-      const netInt = (ipInt & maskInt) >>> 0;
-      const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
-      const toIp = (x) => [(x >>> 24) & 255, (x >>> 16) & 255, (x >>> 8) & 255, x & 255].join(".");
-      const usable = p >= 31 ? Math.pow(2, 32 - p) : Math.max(0, Math.pow(2, 32 - p) - 2);
-      document.getElementById("cOut").innerHTML = `
-        <div class="ref-row"><span>Network</span><span class="mono">${toIp(netInt)}/${p}</span></div>
-        <div class="ref-row"><span>Mask</span><span class="mono">${toIp(maskInt)}</span></div>
-        <div class="ref-row"><span>Broadcast</span><span class="mono">${toIp(bcastInt)}</span></div>
-        <div class="ref-row"><span>Usable Hosts</span><span class="mono">${usable}</span></div>
-      `;
-    }
-    document.getElementById("cBtn").addEventListener("click", calcC);
-    calcC();
+    ]
+  },
+  {
+    cat: "net", icon: "🌐", title: "أوامر الشبكات والتشخيص (Networks)", sub: "اتصال، توجيه، عناوين، DNS، ومنافذ مع بدائل لكل أمر",
+    blocks: [
+      {
+        title: "CONNECTIVITY, IP & ROUTES",
+        rows: [
+          { cmd: "ping -c 4 8.8.8.8", alt: "ping -n 4 8.8.8.8  |  fping -a 192.168.1.0/24", title: "اختبار الوصول والـ Latency", desc: "فحص استجابة العقدة أو البوابة.", badge: "ICMP" },
+          { cmd: "ip a && ip r", alt: "ifconfig -a && route -n  |  ipconfig /all && route print", title: "الـ IP والواجهات وجدول التوجيه", desc: "عرض العناوين والـ Default Gateway.", badge: "IP / Route" },
+          { cmd: "traceroute -n 8.8.8.8", alt: "mtr -rwzc 5 8.8.8.8  |  tracert -d 8.8.8.8", title: "تتبع مسار الحزم", desc: "رصد التأخير أو الفقدان بين القفزات.", badge: "Trace" },
+          { cmd: "ip neigh show", alt: "arp -a  |  arp -an", title: "جدول ARP و MAC", desc: "مطابقة عناوين IP مع عناوين MAC.", badge: "ARP / L2" }
+        ]
+      },
+      {
+        title: "DNS, SOCKETS & PACKETS",
+        rows: [
+          { cmd: "dig +short example.com A", alt: "nslookup example.com  |  host example.com  |  Resolve-DnsName example.com", title: "استعلام DNS", desc: "التحقق من سجلات النطاق وخادم DNS.", badge: "DNS" },
+          { cmd: "ss -tulpn", alt: "netstat -tulnp  |  lsof -i -P -n | grep LISTEN  |  netstat -ano", title: "المنافذ المفتوحة والعمليات", desc: "عرض البورتات المستمعة والعملية المرتبطة.", badge: "Sockets" },
+          { cmd: "nc -zv 10.0.0.1 443", alt: "timeout 3 bash -c '</dev/tcp/10.0.0.1/443'  |  Test-NetConnection 10.0.0.1 -Port 443", title: "فحص فتح منفذ على مضيف", desc: "التحقق من إمكانية الوصول لبورت محدد.", badge: "Port Check" },
+          { cmd: "tcpdump -i eth0 -nn port 53", alt: "tshark -i eth0 -f 'port 53'  |  tcpdump -i any -c 30", title: "التقاط حزم الشبكة", desc: "تحليل حركة البيانات على الواجهة.", badge: "PCAP" }
+        ]
+      }
+    ]
+  },
+  {
+    cat: "srv", icon: "🖧", title: "أوامر السيرفرات والأنظمة (Servers)", sub: "موارد، خدمات، أقراص، وسجلات مع بدائل لكل أمر",
+    blocks: [
+      {
+        title: "RESOURCES, PROCESSES & DISK",
+        rows: [
+          { cmd: "uptime && free -h && df -hT", alt: "top -bn1 | head -n 15  |  vmstat 1 3  |  Get-ComputerInfo", title: "الحالة العامة والذاكرة والمساحات", desc: "فحص الحمل والرام ومساحة الأقراص.", badge: "System" },
+          { cmd: "ps aux --sort=-%mem | head -n 15", alt: "top -o %MEM  |  htop  |  Get-Process | Sort-Object WorkingSet -Descending", title: "أعلى العمليات استهلاكاً للموارد", desc: "تحديد العمليات الأكثر استهلاكاً.", badge: "Processes" },
+          { cmd: "lsblk -f && iostat -xz 1 3", alt: "fdisk -l  |  blkid  |  df -h", title: "الأقراص ونقاط الربط و I/O", desc: "فحص وحدات التخزين ومعدل الإدخال/الإخراج.", badge: "Storage" },
+          { cmd: "last -n 15 && who -a", alt: "lastlog  |  w  |  Get-EventLog -LogName Security -Newest 15", title: "سجل الدخول والجلسات", desc: "مراجعة الدخول الأخير والمستخدمين.", badge: "Audit" }
+        ]
+      },
+      {
+        title: "SERVICES & LOGS",
+        rows: [
+          { cmd: "systemctl status nginx --no-pager", alt: "service nginx status  |  systemctl is-active nginx", title: "حالة الخدمة", desc: "التحقق من تشغيل أو توقف خدمة.", badge: "Service" },
+          { cmd: "systemctl restart nginx", alt: "systemctl reload nginx  |  service nginx restart", title: "إعادة تشغيل أو تحميل الخدمة", desc: "تطبيق التغييرات أو استعادة الخدمة.", badge: "Control" },
+          { cmd: "journalctl -u ssh -n 60 --no-pager", alt: "tail -n 60 /var/log/auth.log  |  tail -n 60 /var/log/secure", title: "قراءة سجلات النظام والخدمة", desc: "فحص الأخطاء وسجل الدخول.", badge: "Logs" },
+          { cmd: "find /var/log -type f -mtime -1", alt: "ls -lt /var/log | head -n 20  |  du -sh /var/* 2>/dev/null", title: "الملفات الحديثة أو المستهلكة للمساحة", desc: "تتبع التغييرات الأخيرة أو تضخم المساحة.", badge: "Files" }
+        ]
+      }
+    ]
+  },
+  {
+    cat: "sec", icon: "🛡️", title: "أوامر الأمن السيبراني والـ Hardening (Security)", sub: "جدران نارية، SSH، TLS، التحقق من السلامة والفحص مع بدائل",
+    blocks: [
+      {
+        title: "FIREWALL & ACCESS MONITORING",
+        rows: [
+          { cmd: "ufw status numbered", alt: "iptables -L -n --line-numbers  |  nft list ruleset  |  firewall-cmd --list-all", title: "عرض قواعد الجدار الناري", desc: "مراجعة السياسات والمنافذ المسموحة.", badge: "Firewall" },
+          { cmd: "ufw allow 22/tcp && ufw enable", alt: "iptables -A INPUT -p tcp --dport 22 -j ACCEPT  |  firewall-cmd --add-port=22/tcp --permanent", title: "تطبيق قاعدة جدار ناري", desc: "سماح أو تقييد منفذ محدد بدقة.", badge: "ACL / FW" },
+          { cmd: "grep -E 'Failed password|Invalid user' /var/log/auth.log | tail -n 20", alt: "journalctl _SYSTEMD_UNIT=ssh.service | grep -i fail  |  ausearch -m USER_LOGIN -sv no", title: "رصد محاولات الدخول الفاشلة", desc: "مراجعة محاولات المصادقة الفاشلة.", badge: "SOC / Auth" },
+          { cmd: "fail2ban-client status sshd", alt: "ss -tn state established '( dport = :22 or sport = :22 )'  |  lastb -n 20", title: "متابعة SSH والحظر", desc: "فحص جلسات SSH وحالة الحظر.", badge: "SSH" }
+        ]
+      },
+      {
+        title: "TLS, INTEGRITY & SCANNING",
+        rows: [
+          { cmd: "openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates -subject", alt: "curl -vI https://example.com 2>&1 | grep -iE 'expire|issuer|ssl'  |  nmap --script ssl-cert -p 443 example.com", title: "فحص شهادة SSL/TLS", desc: "التحقق من صلاحية الشهادة وتاريخ الانتهاء.", badge: "TLS / PKI" },
+          { cmd: "find / -perm -4000 -type f 2>/dev/null", alt: "find / -perm -2000 -type f 2>/dev/null  |  getcap -r / 2>/dev/null", title: "فحص ملفات SUID و Capabilities", desc: "تدقيق الصلاحيات الحساسة على النظام.", badge: "Hardening" },
+          { cmd: "sha256sum file.iso", alt: "md5sum file.iso  |  b2sum file.iso  |  Get-FileHash file.iso -Algorithm SHA256", title: "التحقق من سلامة الملفات (Hash)", desc: "مقارنة البصمة الرقمية للملفات.", badge: "Integrity" },
+          { cmd: "nmap -sV -T4 192.168.1.0/24", alt: "masscan 192.168.1.0/24 -p 80,443,22 --rate=1000  |  nmap -sn 192.168.1.0/24", title: "فحص الشبكة والخدمات", desc: "حصر المضيفات والخدمات (ضمن النطاق المصرح به).", badge: "Audit" }
+        ]
+      }
+    ]
+  }
+];
 
-    const fullRepOut = document.getElementById("fullRepOut");
-    document.getElementById("genFullRepBtn").addEventListener("click", () => {
-      const labs = getLabs();
-      const devs = getDevs();
-      const incs = getIncs();
-      const parts = [
-        `تقرير الشبكات والتطوير التعليمي — Ammar-dev-x`,
-        `المعامل: ${labs.length} | التطوير: ${devs.length} | الأعطال: ${incs.length}`
-      ];
-      if (labs.length) {
-        parts.push(`\n[المعامل]\n` + labs.map((x) => {
-          const t = Number(x.total || 0), d = Number(x.down || 0);
-          return `- ${x.name}: سليم ${Math.max(0, t - d)}/${t} (أعطال ${d})`;
-        }).join("\n"));
-      }
-      if (devs.length) {
-        parts.push(`\n[التطوير]\n` + devs.map((d) => `- (${stMap[d.status]?.[0] || d.status}) ${d.title}`).join("\n"));
-      }
-      if (incs.length) {
-        parts.push(`\n[الأعطال]\n` + incs.map((i) => `- [${i.prio.toUpperCase()}] ${i.title}${i.note ? ": " + i.note : ""}`).join("\n"));
-      }
-      fullRepOut.textContent = parts.join("\n");
+const listContainer = document.getElementById("mergedSections");
+const searchBox = document.getElementById("cmdSearch");
+let selectedCat = "all";
+
+function escHtml(val) {
+  return String(val).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function drawSections() {
+  const q = searchBox.value.trim().toLowerCase();
+  listContainer.innerHTML = "";
+  let visibleCount = 0;
+
+  SECTIONS.forEach((sec) => {
+    if (selectedCat !== "all" && sec.cat !== selectedCat) return;
+    const filteredBlocks = sec.blocks.map((blk) => {
+      const rows = blk.rows.filter((r) => {
+        if (!q) return true;
+        return `${r.cmd} ${r.alt} ${r.title} ${r.desc} ${r.badge}`.toLowerCase().includes(q);
+      });
+      return { ...blk, rows };
+    }).filter((blk) => blk.rows.length > 0);
+
+    if (!filteredBlocks.length) return;
+
+    const hdr = document.createElement("div");
+    hdr.className = "sec-label";
+    hdr.innerHTML = `<div class="sec-icon">${sec.icon}</div><div><div class="sec-title">${sec.title}</div><div class="sec-sub">${sec.sub}</div></div><div class="sec-line"></div>`;
+    listContainer.appendChild(hdr);
+
+    const grid = document.createElement("div");
+    grid.className = "g2";
+
+    filteredBlocks.forEach((blk) => {
+      const card = document.createElement("div");
+      card.className = "cmd-block";
+      card.innerHTML = `<div class="cmd-block-title"><div class="dot-row"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div><span>${blk.title}</span></div>`;
+      const tbl = document.createElement("table");
+      tbl.className = "cmd-table";
+
+      blk.rows.forEach((r) => {
+        visibleCount++;
+        const tr = document.createElement("tr");
+        const tdCmd = document.createElement("td");
+        tdCmd.className = "cc";
+        tdCmd.title = "اضغط لنسخ الأمر الأساسي";
+        tdCmd.innerHTML = `${escHtml(r.cmd)}<span class="alt-line"><span class="alt-tag">بديل:</span>${escHtml(r.alt)}</span>`;
+        tdCmd.addEventListener("click", () => copyCommand(r.cmd));
+
+        const tdDesc = document.createElement("td");
+        tdDesc.className = "dc";
+        tdDesc.innerHTML = `<strong>${escHtml(r.title)}</strong>${escHtml(r.desc)}<br><span class="ti">${escHtml(r.badge)}</span>`;
+
+        tr.appendChild(tdCmd);
+        tr.appendChild(tdDesc);
+        tbl.appendChild(tr);
+      });
+
+      card.appendChild(tbl);
+      grid.appendChild(card);
     });
-    document.getElementById("copyFullRepBtn").addEventListener("click", () => copyText(fullRepOut.textContent));
-    document.getElementById("shareFullRepBtn").addEventListener("click", () => shareText(fullRepOut.textContent));
-  </script>
+
+    listContainer.appendChild(grid);
+  });
+
+  if (visibleCount === 0) {
+    listContainer.innerHTML = `<div class="scenario"><div class="scenario-title">لا توجد نتائج مطابقة</div><div style="font-size:12.5px;color:var(--muted);">جرّب كلمة أخرى مثل: system-view, save, ping, ss, ufw, openssl, journalctl</div></div>`;
+  }
+}
+
+document.querySelectorAll("#catPills .fpill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#catPills .fpill").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedCat = btn.dataset.cat;
+    drawSections();
+  });
+});
+
+searchBox.addEventListener("input", drawSections);
+drawSections();
+</script>
 </body>
 </html>
