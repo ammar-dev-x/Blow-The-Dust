@@ -143,6 +143,26 @@ header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2
 .btn-sec{background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;}
 .hd-out{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--cmd);white-space:pre-wrap;line-height:1.8;}
 
+/* PERSONAL ASSISTANT CHAT */
+.ai-box{background:var(--bg2);border:1px solid var(--border2);border-right:3px solid var(--green);border-radius:16px;padding:18px;margin-bottom:28px;}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.ai-title{font-size:14.5px;font-weight:900;color:var(--green);}
+.ai-key-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.ai-key-in{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:8px 12px;color:#fff;font:12px 'JetBrains Mono',monospace;outline:none;direction:ltr;text-align:left;}
+.ai-key-in:focus{border-color:var(--green);}
+.ai-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.ai-qbtn{background:var(--bg3);color:var(--cmd);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;}
+.ai-qbtn:hover{border-color:var(--green);color:var(--green);}
+.ai-log{max-height:320px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
+.ai-msg{padding:10px 13px;border-radius:10px;font-size:12.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;}
+.ai-msg.user{background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.25);color:#e0f2fe;align-self:flex-start;max-width:92%;}
+.ai-msg.bot{background:var(--bg3);border:1px solid var(--border);color:var(--text);align-self:stretch;}
+.ai-send-row{display:flex;gap:8px;flex-wrap:wrap;}
+.ai-in{flex:1;min-width:210px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:10px 13px;color:#fff;font-size:13px;outline:none;font-family:'Tajawal',sans-serif;}
+.ai-in:focus{border-color:var(--green);}
+.btn-ai{background:var(--green);color:#03150e;border:none;border-radius:10px;padding:10px 16px;font-size:12.5px;font-weight:900;cursor:pointer;}
+.btn-ai:disabled{opacity:.55;cursor:not-allowed;}
+
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--green);color:#03150e;font:700 12px 'JetBrains Mono',monospace;padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:60;}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 footer{text-align:center;padding-top:28px;border-top:1px solid var(--border);font-size:12px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:10px;}
@@ -207,12 +227,12 @@ footer{text-align:center;padding-top:28px;border-top:1px solid var(--border);fon
     <div class="brand-box">SEC</div>
     <div class="header-text">
       <h1>Ammar-dev-x — Networks, Servers, Security &amp; Helpdesk</h1>
-      <p>مرجع عملي لـ Huawei VRP و OSPF/BGP/ACL والشبكات والسيرفرات والأمن السيبراني وأدوات الهيلب ديسك</p>
+      <p>أوامر Huawei VRP و OSPF/BGP/ACL والشبكات والسيرفرات والأمن السيبراني وأدوات الهيلب ديسك وبدائل الأوامر</p>
     </div>
     <div class="header-meta">
       <span class="mtag mt-b">VRP · OSPF/BGP/ACL</span>
       <span class="mtag mt-r">Security &amp; Servers</span>
-      <span class="mtag mt-g">Helpdesk Ready</span>
+      <span class="mtag mt-g">Helpdesk &amp; AI Chat</span>
     </div>
     <div class="author">
       <div><div class="nm">Ammar-dev-x (Ammar Sobhy Fadel)</div><span class="role">Network · Servers · Security · Helpdesk</span></div>
@@ -441,6 +461,35 @@ footer{text-align:center;padding-top:28px;border-top:1px solid var(--border);fon
     </div>
   </div>
 
+  <!-- PERSONAL ASSISTANT CHAT -->
+  <div class="ai-box" id="personalAssistant">
+    <div class="ai-head">
+      <div class="ai-title">🤖 المساعد الشخصي الذكي (Network · VRP · Servers · Security · Helpdesk)</div>
+      <button class="btn-sec" id="aiClearBtn" type="button">مسح المحادثة</button>
+    </div>
+
+    <div class="ai-key-row">
+      <input id="aiKeyInput" class="ai-key-in" type="password" placeholder="Gemini API Key (يُحفظ مؤقتاً في الجلسة فقط)" autocomplete="off" />
+      <button class="btn-sec" id="aiSaveKeyBtn" type="button">حفظ المفتاح للجلسة</button>
+      <button class="btn-sec" id="aiSendTicketBtn" type="button">إرسال نص التذكرة للمساعد</button>
+    </div>
+
+    <div class="ai-quick">
+      <button class="ai-qbtn" type="button" data-q="اعطني بدائل للأمر ss -tulpn و ip a مع شرح مختصر">بدائل أوامر شبكة</button>
+      <button class="ai-qbtn" type="button" data-q="اكتب خطوات فحص جيرة OSPF و BGP على Huawei VRP مع بدائل الأوامر">فحص OSPF / BGP في VRP</button>
+      <button class="ai-qbtn" type="button" data-q="صغ رد احترافي لمستخدم الهيلب ديسك يطلب بيانات إضافية لتشخيص مشكلة اتصال">قالب رد هيلب ديسك</button>
+    </div>
+
+    <div class="ai-log" id="aiLog">
+      <div class="ai-msg bot">أهلاً يا عمار! أنا مساعدك الشخصي جوه الصفحة. اسألني في أوامر Huawei VRP (OSPF / BGP / ACL)، الشبكات، السيرفرات، الأمن السيبراني، أو صياغة ردود وتصعيدات الهيلب ديسك.</div>
+    </div>
+
+    <div class="ai-send-row">
+      <input id="aiPromptInput" class="ai-in" type="text" placeholder="اكتب سؤالك أو الأمر أو وصف البلاغ هنا..." />
+      <button class="btn-ai" id="aiSendBtn" type="button">إرسال</button>
+    </div>
+  </div>
+
   <!-- SCENARIOS -->
   <div class="section-block" data-cat="all">
     <div class="sec-label">
@@ -552,7 +601,7 @@ let activeCat = "all";
 
 function applyFilters() {
   const q = searchBox.value.trim().toLowerCase();
-  document.querySelectorAll(".section-block").forEach((sec) => {
+  document.querySelectorAll(".section-block, .views-bar").forEach((sec) => {
     const secCat = sec.dataset.cat;
     const catMatch = activeCat === "all" || secCat === activeCat || secCat === "all";
     const rows = sec.querySelectorAll(".cmd-table tr");
@@ -595,6 +644,102 @@ document.getElementById("hdGenBtn").addEventListener("click", buildHdTicket);
 document.getElementById("hdCopyBtn").addEventListener("click", () => copyText(hdOut.textContent));
 document.getElementById("hdShareBtn").addEventListener("click", () => shareText(hdOut.textContent));
 buildHdTicket();
+
+// Personal Assistant Chat
+const AI_KEY_STORAGE = "ammar_dev_x_gemini_key_session";
+const aiKeyInput = document.getElementById("aiKeyInput");
+const aiLog = document.getElementById("aiLog");
+const aiPromptInput = document.getElementById("aiPromptInput");
+const aiSendBtn = document.getElementById("aiSendBtn");
+
+const savedKey = sessionStorage.getItem(AI_KEY_STORAGE);
+if (savedKey) aiKeyInput.value = savedKey;
+
+document.getElementById("aiSaveKeyBtn").addEventListener("click", () => {
+  const k = aiKeyInput.value.trim();
+  if (!k) return showToast("أدخل مفتاح API أولاً");
+  sessionStorage.setItem(AI_KEY_STORAGE, k);
+  showToast("تم حفظ المفتاح للجلسة");
+});
+
+function appendAiMsg(role, text) {
+  const div = document.createElement("div");
+  div.className = `ai-msg ${role}`;
+  div.textContent = text;
+  aiLog.appendChild(div);
+  aiLog.scrollTop = aiLog.scrollHeight;
+  return div;
+}
+
+async function askPersonalAssistant(promptText) {
+  const q = (promptText || "").trim();
+  if (!q) return;
+  const apiKey = (aiKeyInput.value || sessionStorage.getItem(AI_KEY_STORAGE) || "").trim();
+  if (!apiKey) {
+    appendAiMsg("bot", "من فضلك أدخل مفتاح Gemini API في الخانة بالأعلى واضغط (حفظ المفتاح للجلسة) عشان أقدر أتصل بالنموذج وأرد عليك.");
+    return;
+  }
+
+  appendAiMsg("user", q);
+  aiPromptInput.value = "";
+  aiSendBtn.disabled = true;
+  const thinkingMsg = appendAiMsg("bot", "جاري التحليل والرد...");
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{
+              text: "أنت مساعد شخصي تقني لعمار في مجالات الشبكات، السيرفرات، الأمن السيبراني، Huawei VRP (بما في ذلك OSPF و BGP و ACL)، ودعم الهيلب ديسك. قدّم إجابات عملية ومباشرة بالعربية، واذكر بدائل الأوامر عند الإمكان."
+            }]
+          },
+          contents: [{ role: "user", parts: [{ text: q }] }]
+        })
+      }
+    );
+
+    const data = await res.json();
+    if (!res.ok) {
+      thinkingMsg.textContent = "تعذر الحصول على رد: " + (data.error?.message || `HTTP ${res.status}`);
+    } else {
+      const reply =
+        data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() ||
+        "لم يظهر نص في الرد.";
+      thinkingMsg.textContent = reply;
+    }
+  } catch (err) {
+    thinkingMsg.textContent = "حدث خطأ في الاتصال بالشبكة أثناء مراسلة المساعد.";
+  } finally {
+    aiSendBtn.disabled = false;
+    aiLog.scrollTop = aiLog.scrollHeight;
+  }
+}
+
+aiSendBtn.addEventListener("click", () => askPersonalAssistant(aiPromptInput.value));
+aiPromptInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    askPersonalAssistant(aiPromptInput.value);
+  }
+});
+
+document.querySelectorAll("#personalAssistant .ai-qbtn").forEach((btn) => {
+  btn.addEventListener("click", () => askPersonalAssistant(btn.dataset.q));
+});
+
+document.getElementById("aiSendTicketBtn").addEventListener("click", () => {
+  const ticketText = document.getElementById("hdOut")?.textContent?.trim() || "";
+  if (!ticketText) return;
+  askPersonalAssistant("راجع بلاغ الهيلب ديسك التالي واقترح خطوات فحص سريعة وصياغة تصعيد واضحة:\n" + ticketText);
+});
+
+document.getElementById("aiClearBtn").addEventListener("click", () => {
+  aiLog.innerHTML = '<div class="ai-msg bot">تم مسح المحادثة. كيف أساعدك الآن؟</div>';
+});
 </script>
 </body>
 </html>
