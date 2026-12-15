@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Huawei VRP Hub"
+        android:label="VRP Shield Hub"
         android:theme="@style/NormalTheme">
         <activity
             android:name=".MainActivity"
